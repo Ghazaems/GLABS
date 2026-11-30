@@ -1,7 +1,7 @@
 # Autonomous screening recovery
 
 ## Findings and changes
-- Old freshness logic skipped only weekends, so a holiday could be selected as a nonexistent target session. The verified IDX/KSEI 2026 calendar now determines the last completed session in Asia/Jakarta, using 16:15 WIB as a conservative publication boundary.
+- Old freshness logic skipped only weekends, so a holiday could be selected as a nonexistent target session. The verified IDX/KSEI 2026 calendar now determines the last completed session in Asia/Jakarta, using 16:00 WIB as a conservative publication boundary (first slot 16:05 WIB).
 - The historical backtest (up to 180 minutes) shared one concurrency group with EOD screening. Their files are disjoint; backtest now has its own writer group, removing that avoidable queue dependency. Forward-test recovery remains serialized with screening.
 - Default checkout could retain the triggering SHA after waiting in a queue. Data writers now explicitly check out current main; screening freshness runs after checkout. Old recovery session requests cannot force an earlier session.
 - Old freshness checked only dates and set membership; an invalid same-session feed could look complete. It now checks quality gates, IHSG provenance, exact universe including duplicates, and accounting for processed/unprocessed names.

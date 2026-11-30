@@ -14,7 +14,7 @@ gh repo create stock-screener --private --source=. --push
 
 ## 2. Cron job otomatis (sudah dikonfigurasi)
 File `.github/workflows/daily-screening.yml` sudah ada — otomatis jalan
-target pertama tiap Senin-Jumat jam 16:15 WIB (GitHub dapat terlambat), generate `web/dashboard_data.json` baru,
+target pertama tiap Senin-Jumat jam 16:05 WIB (GitHub dapat terlambat), generate `web/dashboard_data.json` baru,
 lalu commit balik ke repo. Gratis (GitHub Actions free tier: 2000 menit/bulan
 untuk repo privat, unlimited untuk repo publik).
 
@@ -45,7 +45,7 @@ GitHub repo -> tab **Actions** -> pilih "Daily Stock Screening" -> **Run workflo
 
 ## Pemicu screening yang andal (opsional, disarankan)
 Cron GitHub Actions bersifat best-effort: pada repo ini hanya 1-2 dari 16 slot
-per hari yang benar-benar jalan, dan sering baru malam WIB. Untuk target 16:15 WIB,
+per hari yang benar-benar jalan, dan sering baru malam WIB. Untuk target 16:05 WIB,
 aktifkan pemicu dari Vercel:
 
 1. Buat fine-grained PAT (GitHub -> Settings -> Developer settings) untuk repo

@@ -3,14 +3,16 @@ name: Published Data Reconciliation
 run-name: Published Data Reconciliation
 on:
   schedule:
-    # 17:23-03:53 WIB, every day: also recover Friday after midnight / holidays.
-    - cron: "23,53 10-20 * * *"
+    # Every 30 minutes from 17:23 WIB through 11:53 WIB next day, so recovery
+    # continues across the provider's early-morning publication window.
+    - cron: "23,53 10-23,0-4 * * *"
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - "automation/**"
       - "tests/test_pipeline_recovery.py"
+      - "tests/test_provider_freshness.py"
       - ".github/workflows/data-reconciliation.yml"
 permissions:
   contents: read
@@ -27,7 +29,9 @@ jobs:
         with:
           ref: main
       - name: Test recovery decisions without dispatching
-        run: python -m unittest discover -s tests -p test_pipeline_recovery.py -v
+        run: |
+          python -m unittest discover -s tests -p test_pipeline_recovery.py -v
+          python -m unittest discover -s tests -p test_provider_freshness.py -v
       - name: Reconcile publication from latest main
         env:
           GH_TOKEN: ${{ github.token }}

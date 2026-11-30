@@ -129,8 +129,11 @@ class DashboardContractTests(unittest.TestCase):
             self.assertIn(marker, self.main)
 
         for marker in (
-            'cron: "15,45 9-16 * * 1-5"',
+            'cron: "5,35 9-16 * * 1-5"',
             "python -m automation.pipeline_health",
+            "python -m automation.provider_freshness",
+            "EXPECTED_SESSION_DATE:",
+            "steps.probe.outputs.ready",
             "RECOVERY_SESSION:",
             "ref: main",
             "SCREENING_SESSION_DATE:",
@@ -145,7 +148,7 @@ class DashboardContractTests(unittest.TestCase):
         calendar = (ROOT / "automation" / "market_calendar.py").read_text(encoding="utf-8")
         for marker in ("completed_session", "screening_errors", "session-already-complete", "obsolete-recovery-request"):
             self.assertIn(marker, health)
-        for marker in ('ZoneInfo("Asia/Jakarta")', "time(16, 15)", "HOLIDAYS", "calendar not verified"):
+        for marker in ('ZoneInfo("Asia/Jakarta")', "time(16, 0)", "HOLIDAYS", "calendar not verified"):
             self.assertIn(marker, calendar)
 
         self.assertNotIn(

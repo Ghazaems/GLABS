@@ -3,9 +3,9 @@ run-name: ${{ inputs.recovery_session && format('Recovery screening {0}', inputs
 
 on:
   schedule:
-    # 09:15 UTC = 16:15 WIB; later slots are idempotent recovery.
-    # GitHub may delay schedules; this target is not a runner-start guarantee.
-    - cron: "15,45 9-16 * * 1-5"
+    # 09:05 UTC = 16:05 WIB; later slots are idempotent recovery.
+    # GitHub may delay schedules; reconciliation retries through the night.
+    - cron: "5,35 9-16 * * 1-5"
   workflow_dispatch:
     inputs:
       recovery_session:
@@ -75,13 +75,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run unit tests
+      - name: Probe upstream session
+        id: probe
         if: steps.freshness.outputs.run == 'true'
+        env:
+          EXPECTED_SESSION_DATE: ${{ steps.freshness.outputs.session_date }}
+          PROVIDER_WAIT_MINUTES: "5"
+        run: python -m automation.provider_freshness
+
+      - name: Run unit tests
+        if: steps.freshness.outputs.run == 'true' && steps.probe.outputs.ready == 'true'
         run: |
           python -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Validate ticker universe
-        if: steps.freshness.outputs.run == 'true'
+        if: steps.freshness.outputs.run == 'true' && steps.probe.outputs.ready == 'true'
         run: |
           python - <<'PY'
           from idx_tickers_500 import IDX_SCREENING_TICKERS, REQUESTED_SCREENING_TICKERS
@@ -94,7 +102,7 @@ jobs:
           PY
 
       - name: Run screening
-        if: steps.freshness.outputs.run == 'true'
+        if: steps.freshness.outputs.run == 'true' && steps.probe.outputs.ready == 'true'
         env:
           SCREENING_SESSION_DATE: ${{ steps.freshness.outputs.session_date }}
         run: |
@@ -108,14 +116,14 @@ jobs:
           done
 
       - name: Update forward test
-        if: steps.freshness.outputs.run == 'true'
+        if: steps.freshness.outputs.run == 'true' && steps.probe.outputs.ready == 'true'
         env:
           DB_PATH: storage/screener.db
           FORWARD_REPORT_PATH: web/forward_test_data.json
         run: python forward_test.py
 
       - name: Validate generated signals
-        if: steps.freshness.outputs.run == 'true'
+        if: steps.freshness.outputs.run == 'true' && steps.probe.outputs.ready == 'true'
         env:
           EXPECTED_SESSION_DATE: ${{ steps.freshness.outputs.session_date }}
         run: |
@@ -211,7 +219,7 @@ jobs:
           PY
 
       - name: Commit generated data
-        if: steps.freshness.outputs.run == 'true'
+        if: steps.freshness.outputs.run == 'true' && steps.probe.outputs.ready == 'true'
         env:
           SCREENING_SESSION_DATE: ${{ steps.freshness.outputs.session_date }}
         run: |
@@ -241,8 +249,13 @@ jobs:
           RUN_REQUIRED: ${{ steps.freshness.outputs.run }}
           SESSION: ${{ steps.freshness.outputs.session_date }}
           REASON: ${{ steps.freshness.outputs.reason }}
+          PROVIDER_READY: ${{ steps.probe.outputs.ready }}
+          PROVIDER_LAGGING: ${{ steps.probe.outputs.lagging }}
         run: |
-          echo "Session: $SESSION | Screening required: $RUN_REQUIRED | Reason: $REASON | Job: $JOB_STATUS" >> "$GITHUB_STEP_SUMMARY"
+          echo "Session: $SESSION | Screening required: $RUN_REQUIRED | Reason: $REASON | Provider ready: $PROVIDER_READY | Lagging: $PROVIDER_LAGGING | Job: $JOB_STATUS" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$RUN_REQUIRED" = "true" ] && [ "$PROVIDER_READY" = "false" ]; then
+            echo "Provider has not published session $SESSION yet; retained previous data. Later slots and reconciliation will retry." >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ "$JOB_STATUS" != "success" ]; then
             echo "::error::Screening/publication failed. The website retains its previous dataset."
           fi

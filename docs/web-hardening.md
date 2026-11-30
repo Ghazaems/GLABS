@@ -1,6 +1,9 @@
 # Screening and web hardening
 
-The first screening target is 09:15 UTC / 16:15 WIB, followed by idempotent half-hour slots. The existing completed-session calendar and bounded reconciler remain authoritative; GitHub schedules may be delayed or dropped, so this does not guarantee runner start at exactly 16:15. An independent scheduler requires separate service/account authorization. No Codex heartbeat is needed or enabled.
+The first screening target is 09:05 UTC / 16:05 WIB, followed by idempotent half-hour slots.
+If the upstream provider has not published the completed session yet, the run
+probes cheaply and exits without publishing; later slots and the extended
+reconciler retry automatically. The existing completed-session calendar and bounded reconciler remain authoritative; GitHub schedules may be delayed or dropped, so this does not guarantee runner start at exactly 16:15. An independent scheduler requires separate service/account authorization. No Codex heartbeat is needed or enabled.
 
 Vercel builds deployment-local UI assets with `node build-data.cjs` when the project root is `web` (see `web/vercel.json`), or `node web/build-data.cjs` from the repository root. No extra packages or services are required. The build writes only runtime assets to `web/dist`, which `outputDirectory` publishes; build-only feeds (`dashboard_data.json`, `ic_data.json`, `wyckoff_ic_data.json`, `radar_snapshot.json`) and the server entries (`api/`, `middleware.js`, `vercel.json`) stay out of the static output. For a local static preview, run the build command before serving `web/dist`.
 

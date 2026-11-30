@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "functions": { "api/chat.js": { "maxDuration": 60 } },
   "crons": [
-    { "path": "/api/cron-screening", "schedule": "45 9 * * 1-5" },
+    { "path": "/api/cron-screening", "schedule": "5 9 * * 1-5" },
     { "path": "/api/cron-screening", "schedule": "50 10 * * 1-5" }
   ]
 }

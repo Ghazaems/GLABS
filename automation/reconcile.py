@@ -11,10 +11,18 @@ WORKFLOWS = {
     "radar":"radar-signals.yml", "activity":"purbaya-activity.yml", "ihsg":"ihsg-card.yml",
 }
 ACTIVE = {"queued","in_progress","waiting","requested","pending"}
-MAX_DISPATCHES = 2  # Independent stages only; never two runs of the same stage.
+MAX_DISPATCHES = 2  # Stages dispatched in one reconcile pass.
+# A provider can publish a completed session many hours after the close. Keep
+# retrying recovery for a bounded window instead of giving up after one try.
+RECOVERY_COOLDOWN = timedelta(minutes=40)
+RECOVERY_MAX_AGE = timedelta(hours=14)
+RECOVERY_MAX_ATTEMPTS = 30
 
 def marker(stage,session):
     return f"Recovery {stage} {session}"
+
+def _stamp(run):
+    return datetime.fromisoformat(run["created_at"].replace("Z","+00:00"))
 
 def run_targets(report):
     if not report["recovery_eligible"]:
@@ -28,23 +36,37 @@ def run_targets(report):
         stages.append("radar")
     return stages
 
-def plan(report,runs):
+def plan(report,runs,now=None):
+    now=now or datetime.now(WIB)
     result={"dispatch":[],"waiting":[],"exhausted":[]}
     for stage in run_targets(report):
         path=".github/workflows/"+WORKFLOWS[stage]
         relevant=[r for r in runs if r.get("path")==path and r.get("head_branch")=="main"]
         if any(r.get("status") in ACTIVE for r in relevant):
             result["waiting"].append(stage);continue
-        used=any(r.get("display_title")==marker(stage,report["session"]) for r in relevant)
-        if stage=="screening":
+        attempts=[]
+        for run in relevant:
+            if run.get("status") in ACTIVE:
+                continue
+            if run.get("display_title")==marker(stage,report["session"]):
+                attempts.append(run);continue
             # Respect prior human/agent recovery dispatches made before these markers existed.
-            for run in relevant:
-                if run.get("event")=="workflow_dispatch":
-                    stamp=datetime.fromisoformat(run["created_at"].replace("Z","+00:00"))
-                    if completed_session(stamp).isoformat()==report["session"]:
-                        used=True
-        if used:
-            result["exhausted"].append(stage);continue
+            if run.get("event")=="workflow_dispatch":
+                try:
+                    stamp=_stamp(run)
+                    session_for_run=completed_session(stamp).isoformat()
+                except (KeyError,ValueError):
+                    continue
+                if session_for_run==report["session"]:
+                    attempts.append(run)
+        if attempts:
+            newest=max(_stamp(run) for run in attempts)
+            oldest=min(_stamp(run) for run in attempts)
+            if now-newest < RECOVERY_COOLDOWN:
+                # Let the just-dispatched run finish before asking again.
+                result["waiting"].append(stage);continue
+            if now-oldest > RECOVERY_MAX_AGE or len(attempts)>=RECOVERY_MAX_ATTEMPTS:
+                result["exhausted"].append(stage);continue
         if len(result["dispatch"])<MAX_DISPATCHES:
             result["dispatch"].append(stage)
     return result
@@ -83,7 +105,7 @@ def main():
     report=assess(".",IDX_SCREENING_TICKERS,now)
     operations={"dispatch":[],"waiting":[],"exhausted":[]}
     if not report["healthy"] and report["recovery_eligible"]:
-        operations=plan(report,recent_runs(now))
+        operations=plan(report,recent_runs(now),now)
         for stage in operations["dispatch"]:
             # Only known data workflows; never validation/backtest or a stale ref.
             api("actions/workflows/"+WORKFLOWS[stage]+"/dispatches",

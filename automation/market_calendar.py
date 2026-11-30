@@ -3,8 +3,9 @@ from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 WIB = ZoneInfo("Asia/Jakarta")
-# Conservative publication boundary, after the closing phases.
-PUBLICATION_CLOSE = time(16, 15)
+# Conservative publication boundary: IDX closing phases end at 15:49:59 WIB,
+# so the 16:05 WIB publication slot is safely after the final close.
+PUBLICATION_CLOSE = time(16, 0)
 RECOVERY_DEADLINE = time(18)
 CALENDAR_SOURCES = (
     "https://www.idx.id/id/berita/jadwal-libur-bursa",

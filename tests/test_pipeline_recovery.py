@@ -67,19 +67,32 @@ class RecoveryTests(unittest.TestCase):
             r=plan(self.report(screening="stale"),[self.workflow_run("screening",status=status)])
             self.assertEqual(r["dispatch"],[])
             self.assertEqual(r["waiting"],["screening"])
-    def test_recovery_once_per_session_even_after_failure(self):
+    def test_failed_recovery_is_retried_after_cooldown(self):
+        # A provider can publish many hours after the close; one failed
+        # attempt must not permanently exhaust recovery for the session.
+        now=self.now("2026-10-16T01:00:00")
         for stage in WORKFLOWS:
-            r=plan(self.report(**{stage:"stale"}),[self.workflow_run(stage,event="workflow_dispatch",
-                title=marker(stage,"2026-10-15"),conclusion="failure",run_attempt=2)])
-            self.assertEqual(r["dispatch"],[])
-            self.assertEqual(r["exhausted"],[stage])
+            run=self.workflow_run(stage,event="workflow_dispatch",
+                title=marker(stage,"2026-10-15"),conclusion="failure",
+                created="2026-10-15T17:40:00Z")
+            r=plan(self.report(**{stage:"stale"}),[run],now)
+            self.assertEqual(r["dispatch"],[stage])
         previous=self.workflow_run("screening",event="workflow_dispatch",created="2026-10-14T14:00:00Z")
-        self.assertEqual(plan(self.report(screening="stale"),[previous])["dispatch"],["screening"])
-    def test_old_manual_recovery_is_not_repeated(self):
-        run=self.workflow_run("screening",event="workflow_dispatch",created="2026-10-15T14:00:00Z")
-        self.assertEqual(plan(self.report(screening="stale"),[run])["exhausted"],["screening"])
-        late=self.workflow_run("screening",event="workflow_dispatch",created="2026-10-15T18:00:00Z")
-        self.assertEqual(plan(self.report(screening="stale"),[late])["exhausted"],["screening"])
+        self.assertEqual(plan(self.report(screening="stale"),[previous],now)["dispatch"],["screening"])
+    def test_recent_recovery_waits_for_cooldown(self):
+        now=self.now("2026-10-16T01:00:00")
+        recent=self.workflow_run("screening",event="workflow_dispatch",
+            title=marker("screening","2026-10-15"),created="2026-10-15T17:40:00Z")
+        r=plan(self.report(screening="stale"),[recent],now)
+        self.assertEqual(r["dispatch"],[])
+        self.assertEqual(r["waiting"],["screening"])
+    def test_stale_recovery_attempts_are_bounded(self):
+        now=self.now("2026-10-16T12:00:00")
+        run=self.workflow_run("screening",event="workflow_dispatch",
+            title=marker("screening","2026-10-15"),created="2026-10-15T18:00:00Z")
+        r=plan(self.report(screening="stale"),[run],now)
+        self.assertEqual(r["dispatch"],[])
+        self.assertEqual(r["exhausted"],["screening"])
     def test_allowlist_never_contains_validation(self):
         self.assertEqual(set(WORKFLOWS),{"screening","activity","ihsg","rotation","radar"})
         self.assertFalse(any("validation" in path or "backtest" in path for path in WORKFLOWS.values()))
