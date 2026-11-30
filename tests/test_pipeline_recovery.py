@@ -74,7 +74,7 @@ class RecoveryTests(unittest.TestCase):
         for stage in WORKFLOWS:
             run=self.workflow_run(stage,event="workflow_dispatch",
                 title=marker(stage,"2026-10-15"),conclusion="failure",
-                created="2026-10-15T17:40:00Z")
+                created="2026-10-15T17:00:00Z")
             r=plan(self.report(**{stage:"stale"}),[run],now)
             self.assertEqual(r["dispatch"],[stage])
         previous=self.workflow_run("screening",event="workflow_dispatch",created="2026-10-14T14:00:00Z")
@@ -89,7 +89,7 @@ class RecoveryTests(unittest.TestCase):
     def test_stale_recovery_attempts_are_bounded(self):
         now=self.now("2026-10-16T12:00:00")
         run=self.workflow_run("screening",event="workflow_dispatch",
-            title=marker("screening","2026-10-15"),created="2026-10-15T18:00:00Z")
+            title=marker("screening","2026-10-15"),created="2026-10-15T09:00:00Z")
         r=plan(self.report(screening="stale"),[run],now)
         self.assertEqual(r["dispatch"],[])
         self.assertEqual(r["exhausted"],["screening"])
