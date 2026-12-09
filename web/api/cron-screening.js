@@ -2,8 +2,8 @@
 //
 // Kenapa ada: cron GitHub Actions bersifat best-effort dan sering di-drop
 // (terbukti hanya 1-2 dari 16 slot per hari yang benar-benar jalan), sehingga
-// data sering baru terbit malam. Endpoint ini memberi pemicu yang dijamin
-// jalan pada jam tetap, lalu workflow tetap memakai gate freshness sendiri
+// data sering baru terbit malam. Endpoint ini memberi jalur pemicu tambahan.
+// Presisi jadwal mengikuti paket Vercel; workflow tetap memakai gate freshness
 // (idempoten: kalau sesi sudah lengkap, run hanya skip dan tidak menulis ulang).
 //
 // Env vars di Vercel (Project Settings -> Environment Variables):

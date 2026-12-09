@@ -1,7 +1,7 @@
 # Autonomous screening recovery
 
 ## Findings and changes
-- Old freshness logic skipped only weekends, so a holiday could be selected as a nonexistent target session. The verified IDX/KSEI 2026 calendar now determines the last completed session in Asia/Jakarta, using 16:00 WIB as a conservative publication boundary (first slot 16:05 WIB).
+- Old freshness logic skipped only weekends, so a holiday could be selected as a nonexistent target session. The verified IDX/KSEI 2026 calendar now determines the last completed session in Asia/Jakarta, using 16:00 WIB as a conservative publication boundary (first slot 16:10 WIB).
 - The historical backtest (up to 180 minutes) shared one concurrency group with EOD screening. Their files are disjoint; backtest now has its own writer group, removing that avoidable queue dependency. Forward-test recovery remains serialized with screening.
 - Default checkout could retain the triggering SHA after waiting in a queue. Data writers now explicitly check out current main; screening freshness runs after checkout. Old recovery session requests cannot force an earlier session.
 - Old freshness checked only dates and set membership; an invalid same-session feed could look complete. It now checks quality gates, IHSG provenance, exact universe including duplicates, and accounting for processed/unprocessed names.
@@ -9,8 +9,8 @@
 - Independent Published Data Reconciliation checks screening, IHSG, Purbaya, rotation/history, Radar source hashes, and GitHub's Vercel status. It requests only the missing stage, never old-run retries or validation workflows.
 
 ## Recovery limits
-Primary EOD checks run at :11/:41 from 16:11 to 23:41 WIB on weekdays.
-The independent reconciler runs at :23/:53 between 17:23 and 03:53 WIB daily.
+Primary EOD checks are scheduled at :10/:40 from 16:10 to 23:40 WIB on weekdays.
+The independent reconciler is scheduled at :23/:53 from 17:23 to 11:53 WIB the next day.
 No stale-session recovery is dispatched before 18:00 WIB for that day's session.
 The prior completed session can be recovered on weekends/holidays or after midnight.
 A valid primary feed is never rebuilt just because a component is missing.
@@ -36,9 +36,9 @@ new markup for both readers.
 
 ## Vercel Cron trigger
 `web/api/cron-screening.js` is a Vercel Cron endpoint that dispatches the screening
-workflow at 09:05 UTC (16:05 WIB) and again at 10:50 UTC (17:50 WIB), Monday to
-Friday, via workflow_dispatch. The second slot is a safety net because Vercel
-Hobby cron guarantees a daily run but not minute precision. It only triggers; the
+workflow at 09:10 UTC (16:10 WIB) and again at 10:50 UTC (17:50 WIB), Monday to
+Friday, via workflow_dispatch. Vercel Hobby can invoke within the scheduled
+hour. Pro and Enterprise provide minute-level precision. It only triggers; the
 workflow keeps its own idempotent freshness gate, so an extra dispatch is a cheap
 skip, never a rewrite. It needs `CRON_SECRET` and a fine-grained `GH_DISPATCH_TOKEN`
 in Vercel env; without them it answers 503 and does nothing. GitHub-side recovery,

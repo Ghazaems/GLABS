@@ -53,7 +53,8 @@ class SymbolMappingTests(unittest.TestCase):
     def test_period_mapping_is_bounded(self):
         self.assertEqual(tv.period_to_range("1y"), 260)
         self.assertEqual(tv.period_to_range("6mo"), 132)
-        self.assertEqual(tv.period_to_range("10y"), tv.MAX_RANGE)
+        self.assertEqual(tv.period_to_range("10y"), 2600)
+        self.assertEqual(tv.period_to_range("30y"), tv.MAX_RANGE)
         self.assertEqual(tv.period_to_range(""), 260)
 
 

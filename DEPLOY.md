@@ -14,7 +14,7 @@ gh repo create stock-screener --private --source=. --push
 
 ## 2. Cron job otomatis (sudah dikonfigurasi)
 File `.github/workflows/daily-screening.yml` sudah ada — otomatis jalan
-target pertama tiap Senin-Jumat jam 16:05 WIB (GitHub dapat terlambat), generate `web/dashboard_data.json` baru,
+target pertama tiap Senin-Jumat jam 16:10 WIB (GitHub dapat terlambat), generate `web/dashboard_data.json` baru,
 lalu commit balik ke repo. Gratis (GitHub Actions free tier: 2000 menit/bulan
 untuk repo privat, unlimited untuk repo publik).
 
@@ -37,7 +37,7 @@ GitHub repo -> tab **Actions** -> pilih "Daily Stock Screening" -> **Run workflo
 
 ## Pemicu screening yang andal (opsional, disarankan)
 Cron GitHub Actions bersifat best-effort: pada repo ini hanya 1-2 dari 16 slot
-per hari yang benar-benar jalan, dan sering baru malam WIB. Untuk target 16:05 WIB,
+per hari yang benar-benar jalan, dan sering baru malam WIB. Untuk target 16:10 WIB,
 aktifkan pemicu dari Vercel:
 
 1. Buat fine-grained PAT (GitHub -> Settings -> Developer settings) untuk repo
@@ -46,10 +46,12 @@ aktifkan pemicu dari Vercel:
    - `GH_DISPATCH_TOKEN` = PAT di atas
    - `CRON_SECRET` = teks acak panjang
 3. Deploy ulang. `web/vercel.json` menjadwalkan `/api/cron-screening`
-   Senin-Jumat 09:05 UTC (16:05 WIB) dan 10:50 UTC (17:50 WIB). Slot kedua
+   Senin-Jumat 09:10 UTC (16:10 WIB) dan 10:50 UTC (17:50 WIB). Slot kedua
    adalah jaring pengaman kalau slot pertama meleset; dispatch ganda aman
    karena gate freshness di workflow tetap menentukan perlu-tidaknya screening.
    Endpoint hanya memicu `workflow_dispatch`; tidak mengubah skor/ticker/histori.
+   Vercel Hobby dapat memicu kapan saja dalam jam terjadwal. Pro dan Enterprise
+   memiliki presisi per menit, tetapi workflow masih bisa menunggu runner atau data.
 4. Uji manual:
    `curl -H "Authorization: Bearer <CRON_SECRET>" https://glabs-ghazaems.vercel.app/api/cron-screening`
    harus menjawab `200 {"ok":true,...}`. Tanpa env var, jawabannya `503`.

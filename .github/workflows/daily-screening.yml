@@ -3,9 +3,9 @@ run-name: ${{ inputs.recovery_session && format('Recovery screening {0}', inputs
 
 on:
   schedule:
-    # 09:05 UTC = 16:05 WIB; later slots are idempotent recovery.
+    # 09:10 UTC = 16:10 WIB; later slots retry when data is missing.
     # GitHub may delay schedules; reconciliation retries through the night.
-    - cron: "5,35 9-16 * * 1-5"
+    - cron: "10,40 9-16 * * 1-5"
   workflow_dispatch:
     inputs:
       recovery_session:
