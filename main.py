@@ -14,7 +14,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from data.yfinance_fetcher import fetch_batch, fetch_daily
+from automation.market_calendar import completed_session
+from data.screening_prices import fetch_screening_prices
+from data.yfinance_fetcher import fetch_daily
 from idx_tickers_500 import IDX_SCREENING_TICKERS
 from screener.scoring import classify_signal, compute_score
 from screener.trend import (
@@ -770,16 +772,11 @@ def run_screening() -> None:
         f"{len(tickers)} emiten IDX..."
     )
 
-    price_data = fetch_batch(
+    screening_session = os.environ.get("SCREENING_SESSION_DATE") or completed_session().isoformat()
+    price_data, price_sources = fetch_screening_prices(
         tickers,
-        period="1y",
+        screening_session,
     )
-
-    price_data = {
-        ticker: completed_session_frame(frame)
-        for ticker, frame in price_data.items()
-    }
-    price_data = {ticker: frame for ticker, frame in price_data.items() if not frame.empty}
 
     failed_fetch = [
         ticker
@@ -806,11 +803,8 @@ def run_screening() -> None:
     validate_available_universe(price_data, tickers)
 
     print("Mengambil data IHSG...")
-    from collections import Counter
     from data.ihsg_fetcher import fetch_ihsg
-    ihsg_session = os.environ.get("SCREENING_SESSION_DATE") or Counter(
-        frame.index[-1].strftime("%Y-%m-%d") for frame in price_data.values()
-    ).most_common(1)[0][0]
+    ihsg_session = screening_session
     ihsg, ihsg_source = fetch_ihsg(ihsg_session)
     print(f"IHSG source: {ihsg_source['provider']}; session={ihsg_session}; bars={len(ihsg)}")
     ihsg = completed_session_frame(ihsg)
@@ -826,7 +820,8 @@ def run_screening() -> None:
         period="1y",
     )
 
-    lq45 = completed_session_frame(lq45)
+    if lq45 is not None:
+        lq45 = lq45.loc[lq45.index.strftime("%Y-%m-%d") <= screening_session]
 
     volatility_items = [
         (ticker, dataframe)
@@ -894,6 +889,7 @@ def run_screening() -> None:
                 wyckoff_calibration,
             )
 
+            result["price_source"] = price_sources[ticker]
             results.append(result)
 
             print(
@@ -957,14 +953,14 @@ def run_screening() -> None:
         raise RuntimeError(
             f"Analysis completion too low: {analysis_completion_pct:.1f}% of eligible tickers"
         )
-    expected_session = os.environ.get("SCREENING_SESSION_DATE")
-    if expected_session and dominant_date != expected_session:
+    if dominant_date != screening_session:
         raise RuntimeError(
-            f"Market data stale: expected {expected_session}, received {dominant_date}"
+            f"Market data stale: expected {screening_session}, received {dominant_date}"
         )
 
     coverage = {
         "ihsg_source": ihsg_source,
+        "stock_price_sources": dict(Counter(item["price_source"] for item in results)),
         "analysis_completion_pct": round(analysis_completion_pct, 2),
         "coverage_status": "partial" if len(results) < len(tickers) else "complete",
         "requested": len(tickers),

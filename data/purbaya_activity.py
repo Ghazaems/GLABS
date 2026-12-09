@@ -60,16 +60,16 @@ def validate_frame(frame, session):
         raise ValueError("stale_history")
     return frame
 
-def fetch_stock(ticker, session):
+def fetch_stock(ticker, session, *, deadline=float("inf")):
     global LAST_REQUEST
     for attempt in range(2):
-        if time.monotonic()>DEADLINE:
-            STOP.set()
-        if STOP.is_set():
+        if time.monotonic() >= min(DEADLINE, deadline) or STOP.is_set():
             raise ValueError("provider_temporarily_unavailable")
         # Shared pacing: at most two requests/second across both workers.
         with FETCH_LOCK:
             time.sleep(max(0, 0.5 - (time.monotonic()-LAST_REQUEST)))
+            if time.monotonic() >= min(DEADLINE, deadline) or STOP.is_set():
+                raise ValueError("provider_temporarily_unavailable")
             LAST_REQUEST = time.monotonic()
         try:
             req = Request(source_url(ticker), headers={"User-Agent":"GLABS-PriceVolume/1.0","Accept":"text/html"})

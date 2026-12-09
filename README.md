@@ -17,7 +17,7 @@ memperbarui hasil screening lokal, lalu jalankan build lagi.
 
 ## Sumber data
 
-- Screening saham utama memakai Yahoo Finance. Daftar saham mencakup ticker yang diminta pemilik dan daftar ticker dari Purbaya.
+- Screening saham mencoba Purbaya terlebih dahulu. Yahoo Finance mengisi ticker dengan data Purbaya yang gagal, belum mencapai sesi target, atau punya kurang dari 120 candle. Satu ticker memakai satu seri harga utuh. Hasil mencatat sumber per ticker dan jumlah ticker menurut sumber.
 - Purbaya (`purbayasadewa.id`) memasok riwayat IHSG dan data harga-volume untuk panel aktivitas saham. IHSG punya fallback Yahoo Finance. Panel aktivitas membutuhkan data Purbaya dari sesi yang sama dengan hasil screening.
 - `web/purbaya_activity_data.json` adalah input build. Vercel menyajikan hasilnya per ticker dari `web/dist/ui-data/`.
 

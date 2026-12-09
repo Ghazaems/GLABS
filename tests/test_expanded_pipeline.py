@@ -18,7 +18,9 @@ class ExpandedPipelineTests(unittest.TestCase):
                     "signal": "pantau", "vwap_signal": "WAIT", "volatility": {"status": "ok"}}
         with patch.dict(os.environ, {"SCREENING_SESSION_DATE": "2026-10-08"}), \
              patch("main.init_db"), patch("main.add_to_watchlist") as add, \
-             patch("main.fetch_batch", return_value=prices) as fetch, \
+             patch("main.fetch_screening_prices", return_value=(
+                 prices, dict.fromkeys(prices, "purbayasadewa.id")
+             )) as fetch, \
              patch("main.fetch_daily", return_value=frame), \
              patch("data.ihsg_fetcher.fetch_ihsg", return_value=(frame, {"provider": "test"})), \
              patch("main.forecast_volatility_batch", return_value={}) as volatility, \
@@ -27,12 +29,13 @@ class ExpandedPipelineTests(unittest.TestCase):
              patch("main.export_dashboard_json") as export, redirect_stdout(io.StringIO()):
             main.run_screening()
         add.assert_called_once_with(list(IDX_SCREENING_TICKERS))
-        fetch.assert_called_once_with(list(IDX_SCREENING_TICKERS), period="1y")
+        fetch.assert_called_once_with(list(IDX_SCREENING_TICKERS), "2026-10-08")
         self.assertEqual([call.args[0] for call in process.call_args_list], list(IDX_SCREENING_TICKERS))
         self.assertEqual({t for t, _ in volatility.call_args.args[0]}, set(IDX_SCREENING_TICKERS))
         rows, coverage = export.call_args.args
         self.assertEqual({row["ticker"] for row in rows}, set(IDX_SCREENING_TICKERS))
         self.assertEqual(coverage["requested"], len(IDX_SCREENING_TICKERS))
+        self.assertEqual(coverage["stock_price_sources"], {"purbayasadewa.id": len(IDX_SCREENING_TICKERS)})
         self.assertEqual(coverage["analysis_completion_pct"], 100)
         self.assertEqual(coverage["failed_fetch"], [])
         self.assertEqual(coverage["analysis_failed"], [])

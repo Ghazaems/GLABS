@@ -29,9 +29,19 @@ def last_session(frame):
 def probe_once(session, fetch=None):
     """Return readiness for ``session`` without modifying any published file."""
     if fetch is None:
+        from data.purbaya_activity import fetch_stock
+        from data.screening_prices import MINIMUM_PRIMARY_ROWS
         from data.yfinance_fetcher import fetch_daily
 
+        deadline = time.monotonic() + 45
+
         def fetch(ticker):
+            try:
+                frame = fetch_stock(ticker, session, deadline=deadline)
+                if len(frame) >= MINIMUM_PRIMARY_ROWS:
+                    return frame
+            except ValueError:
+                pass
             # clean_price_frame requires more than 30 rows, so one month is
             # too short for a reliable probe.
             return fetch_daily(ticker, period="3mo")
