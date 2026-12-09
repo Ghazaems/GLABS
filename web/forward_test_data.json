@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T02:10:08.974084+00:00",
+  "generated_at": "2026-12-09T09:05:58.339993+00:00",
   "jenis": "forward_test",
   "catatan": "Sinyal diamati pada penutupan sesi dan dieksekusi pada pembukaan sesi berikutnya. Return sudah dikurangi friction 0.70%.",
   "execution": "next_session_open",
@@ -13,34 +13,34 @@
     "round_trip_slippage_pct": 0.2,
     "total_friction_pct": 0.7
   },
-  "total_sampel_terdaftar": 30282,
-  "total_sampel_matang": 25926,
+  "total_sampel_terdaftar": 31117,
+  "total_sampel_matang": 27590,
   "by_signal": {
     "5": [
       {
         "signal": "beli",
-        "jumlah_sampel": 1286,
-        "rata_rata_return_pct": -2.5748,
-        "median_return_pct": -3.4498,
-        "persen_untung": 27.29,
+        "jumlah_sampel": 1369,
+        "rata_rata_return_pct": -2.5613,
+        "median_return_pct": -3.4523,
+        "persen_untung": 26.73,
         "return_terburuk": -44.0555,
         "return_terbaik": 1997.759
       },
       {
         "signal": "jual",
-        "jumlah_sampel": 4591,
-        "rata_rata_return_pct": -3.1258,
-        "median_return_pct": -2.8739,
-        "persen_untung": 36.88,
+        "jumlah_sampel": 4751,
+        "rata_rata_return_pct": -3.0801,
+        "median_return_pct": -2.8053,
+        "persen_untung": 36.5,
         "return_terburuk": -43.4451,
         "return_terbaik": 72.0273
       },
       {
         "signal": "pantau",
-        "jumlah_sampel": 20049,
-        "rata_rata_return_pct": -0.1619,
-        "median_return_pct": -2.5519,
-        "persen_untung": 31.95,
+        "jumlah_sampel": 21470,
+        "rata_rata_return_pct": -0.2907,
+        "median_return_pct": -2.4857,
+        "persen_untung": 31.59,
         "return_terburuk": -99.7509,
         "return_terbaik": 30255.478
       }
@@ -48,28 +48,28 @@
     "20": [
       {
         "signal": "beli",
-        "jumlah_sampel": 1043,
-        "rata_rata_return_pct": -11.1267,
-        "median_return_pct": -10.5361,
-        "persen_untung": 20.33,
+        "jumlah_sampel": 1071,
+        "rata_rata_return_pct": -11.0474,
+        "median_return_pct": -10.397,
+        "persen_untung": 20.54,
         "return_terburuk": -64.9105,
         "return_terbaik": 1788.5878
       },
       {
         "signal": "jual",
-        "jumlah_sampel": 3453,
-        "rata_rata_return_pct": -7.762,
-        "median_return_pct": -6.9918,
-        "persen_untung": 30.76,
+        "jumlah_sampel": 3723,
+        "rata_rata_return_pct": -6.8184,
+        "median_return_pct": -6.0191,
+        "persen_untung": 33.2,
         "return_terburuk": -73.4273,
         "return_terbaik": 129.3
       },
       {
         "signal": "pantau",
-        "jumlah_sampel": 16344,
-        "rata_rata_return_pct": -5.617,
-        "median_return_pct": -7.535,
-        "persen_untung": 23.18,
+        "jumlah_sampel": 16891,
+        "rata_rata_return_pct": -5.348,
+        "median_return_pct": -7.1516,
+        "persen_untung": 24.25,
         "return_terburuk": -95.8336,
         "return_terbaik": 27557.1511
       }
@@ -77,30 +77,30 @@
     "60": [
       {
         "signal": "beli",
-        "jumlah_sampel": 6,
-        "rata_rata_return_pct": -22.6174,
-        "median_return_pct": -20.4536,
-        "persen_untung": 0.0,
-        "return_terburuk": -33.0232,
-        "return_terbaik": -15.2062
+        "jumlah_sampel": 86,
+        "rata_rata_return_pct": -20.5493,
+        "median_return_pct": -17.9858,
+        "persen_untung": 9.3,
+        "return_terburuk": -66.8765,
+        "return_terbaik": 13.9759
       },
       {
         "signal": "jual",
-        "jumlah_sampel": 6,
-        "rata_rata_return_pct": -15.1794,
-        "median_return_pct": -7.6254,
-        "persen_untung": 50.0,
-        "return_terburuk": -57.2982,
-        "return_terbaik": 4.7422
+        "jumlah_sampel": 73,
+        "rata_rata_return_pct": -22.9784,
+        "median_return_pct": -22.4593,
+        "persen_untung": 19.18,
+        "return_terburuk": -72.6824,
+        "return_terbaik": 39.3
       },
       {
         "signal": "pantau",
-        "jumlah_sampel": 37,
-        "rata_rata_return_pct": -19.7747,
-        "median_return_pct": -19.4739,
-        "persen_untung": 10.81,
-        "return_terburuk": -60.0617,
-        "return_terbaik": 17.804
+        "jumlah_sampel": 581,
+        "rata_rata_return_pct": 16.7641,
+        "median_return_pct": -22.1497,
+        "persen_untung": 9.81,
+        "return_terburuk": -77.893,
+        "return_terbaik": 22177.1801
       }
     ]
   },
@@ -108,55 +108,55 @@
     "5": [
       {
         "vwap_signal": "AVOID",
-        "jumlah_sampel": 11803,
-        "rata_rata_return_pct": -2.671,
-        "median_return_pct": -2.2873,
-        "persen_untung": 36.75,
+        "jumlah_sampel": 12247,
+        "rata_rata_return_pct": -2.6465,
+        "median_return_pct": -2.2385,
+        "persen_untung": 36.45,
         "return_terburuk": -50.0421,
         "return_terbaik": 125.2615
       },
       {
         "vwap_signal": "BUY",
-        "jumlah_sampel": 149,
-        "rata_rata_return_pct": -1.2801,
+        "jumlah_sampel": 154,
+        "rata_rata_return_pct": -1.4578,
         "median_return_pct": -3.0529,
-        "persen_untung": 32.89,
+        "persen_untung": 32.47,
         "return_terburuk": -44.0555,
         "return_terbaik": 142.8065
       },
       {
         "vwap_signal": "EXIT",
-        "jumlah_sampel": 7070,
-        "rata_rata_return_pct": -4.1054,
-        "median_return_pct": -3.139,
-        "persen_untung": 30.59,
+        "jumlah_sampel": 7380,
+        "rata_rata_return_pct": -4.033,
+        "median_return_pct": -3.0426,
+        "persen_untung": 30.46,
         "return_terburuk": -99.7509,
         "return_terbaik": 141.7242
       },
       {
         "vwap_signal": "HOLD",
-        "jumlah_sampel": 1093,
-        "rata_rata_return_pct": -3.6794,
-        "median_return_pct": -3.4888,
-        "persen_untung": 25.8,
+        "jumlah_sampel": 1161,
+        "rata_rata_return_pct": -3.531,
+        "median_return_pct": -3.3667,
+        "persen_untung": 26.27,
         "return_terburuk": -54.5462,
         "return_terbaik": 174.8102
       },
       {
         "vwap_signal": "REDUCE",
-        "jumlah_sampel": 3347,
-        "rata_rata_return_pct": -3.6292,
-        "median_return_pct": -2.5349,
-        "persen_untung": 28.14,
+        "jumlah_sampel": 3747,
+        "rata_rata_return_pct": -3.3999,
+        "median_return_pct": -2.4699,
+        "persen_untung": 27.94,
         "return_terburuk": -47.6466,
         "return_terbaik": 143.7444
       },
       {
         "vwap_signal": "WAIT",
-        "jumlah_sampel": 1078,
-        "rata_rata_return_pct": -2.6759,
-        "median_return_pct": -1.6741,
-        "persen_untung": 34.6,
+        "jumlah_sampel": 1515,
+        "rata_rata_return_pct": -2.6593,
+        "median_return_pct": -2.0333,
+        "persen_untung": 30.69,
         "return_terburuk": -47.4262,
         "return_terbaik": 77.637
       }
@@ -164,55 +164,55 @@
     "20": [
       {
         "vwap_signal": "AVOID",
-        "jumlah_sampel": 9474,
-        "rata_rata_return_pct": -6.7536,
-        "median_return_pct": -5.9372,
-        "persen_untung": 29.67,
+        "jumlah_sampel": 10015,
+        "rata_rata_return_pct": -6.1598,
+        "median_return_pct": -5.3154,
+        "persen_untung": 31.41,
         "return_terburuk": -74.1973,
         "return_terbaik": 184.1485
       },
       {
         "vwap_signal": "BUY",
-        "jumlah_sampel": 126,
-        "rata_rata_return_pct": -11.025,
-        "median_return_pct": -9.5527,
-        "persen_untung": 24.6,
+        "jumlah_sampel": 130,
+        "rata_rata_return_pct": -10.6974,
+        "median_return_pct": -9.116,
+        "persen_untung": 26.15,
         "return_terburuk": -69.3957,
         "return_terbaik": 83.2827
       },
       {
         "vwap_signal": "EXIT",
-        "jumlah_sampel": 6187,
-        "rata_rata_return_pct": -11.3124,
-        "median_return_pct": -9.7909,
-        "persen_untung": 18.49,
+        "jumlah_sampel": 6343,
+        "rata_rata_return_pct": -10.9809,
+        "median_return_pct": -9.5106,
+        "persen_untung": 19.28,
         "return_terburuk": -72.1286,
-        "return_terbaik": 177.0778
+        "return_terbaik": 186.8
       },
       {
         "vwap_signal": "HOLD",
-        "jumlah_sampel": 912,
-        "rata_rata_return_pct": -13.0441,
-        "median_return_pct": -9.633,
-        "persen_untung": 22.26,
+        "jumlah_sampel": 930,
+        "rata_rata_return_pct": -12.9669,
+        "median_return_pct": -9.4942,
+        "persen_untung": 22.58,
         "return_terburuk": -72.1815,
         "return_terbaik": 384.3
       },
       {
         "vwap_signal": "REDUCE",
-        "jumlah_sampel": 2226,
-        "rata_rata_return_pct": -9.4968,
-        "median_return_pct": -6.4584,
-        "persen_untung": 23.36,
+        "jumlah_sampel": 2324,
+        "rata_rata_return_pct": -8.9713,
+        "median_return_pct": -6.111,
+        "persen_untung": 24.66,
         "return_terburuk": -68.3471,
         "return_terbaik": 138.6939
       },
       {
         "vwap_signal": "WAIT",
-        "jumlah_sampel": 536,
-        "rata_rata_return_pct": -8.4932,
-        "median_return_pct": -6.6855,
-        "persen_untung": 26.49,
+        "jumlah_sampel": 564,
+        "rata_rata_return_pct": -8.2421,
+        "median_return_pct": -6.3583,
+        "persen_untung": 27.3,
         "return_terburuk": -60.0023,
         "return_terbaik": 139.704
       }
@@ -249,34 +249,34 @@
   },
   "by_timeframe": {
     "daily": {
-      "total_sampel_terdaftar": 28746,
-      "total_sampel_matang": 24540,
+      "total_sampel_terdaftar": 29581,
+      "total_sampel_matang": 26204,
       "by_signal": {
         "5": [
           {
             "signal": "beli",
-            "jumlah_sampel": 1202,
-            "rata_rata_return_pct": -4.0377,
-            "median_return_pct": -3.1194,
-            "persen_untung": 28.87,
+            "jumlah_sampel": 1264,
+            "rata_rata_return_pct": -3.9298,
+            "median_return_pct": -3.0393,
+            "persen_untung": 29.11,
             "return_terburuk": -54.5462,
             "return_terbaik": 142.8065
           },
           {
             "signal": "jual",
-            "jumlah_sampel": 3431,
-            "rata_rata_return_pct": -3.139,
-            "median_return_pct": -2.8898,
-            "persen_untung": 36.61,
+            "jumlah_sampel": 3528,
+            "rata_rata_return_pct": -3.0939,
+            "median_return_pct": -2.8277,
+            "persen_untung": 36.54,
             "return_terburuk": -50.0421,
             "return_terbaik": 125.2615
           },
           {
             "signal": "pantau",
-            "jumlah_sampel": 19907,
-            "rata_rata_return_pct": -3.2236,
-            "median_return_pct": -2.5293,
-            "persen_untung": 32.87,
+            "jumlah_sampel": 21412,
+            "rata_rata_return_pct": -3.1471,
+            "median_return_pct": -2.4822,
+            "persen_untung": 32.33,
             "return_terburuk": -99.7509,
             "return_terbaik": 174.8102
           }
@@ -284,28 +284,28 @@
         "20": [
           {
             "signal": "beli",
-            "jumlah_sampel": 905,
-            "rata_rata_return_pct": -11.7553,
-            "median_return_pct": -8.1074,
-            "persen_untung": 19.12,
+            "jumlah_sampel": 928,
+            "rata_rata_return_pct": -11.4305,
+            "median_return_pct": -7.9728,
+            "persen_untung": 19.83,
             "return_terburuk": -72.1815,
             "return_terbaik": 384.3
           },
           {
             "signal": "jual",
-            "jumlah_sampel": 2931,
-            "rata_rata_return_pct": -8.0518,
-            "median_return_pct": -6.7811,
-            "persen_untung": 31.12,
+            "jumlah_sampel": 3108,
+            "rata_rata_return_pct": -7.1804,
+            "median_return_pct": -5.9632,
+            "persen_untung": 33.17,
             "return_terburuk": -65.4493,
-            "return_terbaik": 119.5703
+            "return_terbaik": 186.8
           },
           {
             "signal": "pantau",
-            "jumlah_sampel": 15625,
-            "rata_rata_return_pct": -8.8776,
-            "median_return_pct": -7.4227,
-            "persen_untung": 24.1,
+            "jumlah_sampel": 16270,
+            "rata_rata_return_pct": -8.4428,
+            "median_return_pct": -7.0028,
+            "persen_untung": 25.35,
             "return_terburuk": -74.1973,
             "return_terbaik": 184.1485
           }
@@ -324,34 +324,34 @@
       }
     },
     "weekly": {
-      "total_sampel_terdaftar": 30282,
-      "total_sampel_matang": 25926,
+      "total_sampel_terdaftar": 31117,
+      "total_sampel_matang": 27590,
       "by_signal": {
         "5": [
           {
             "signal": "beli",
-            "jumlah_sampel": 1286,
-            "rata_rata_return_pct": -2.5748,
-            "median_return_pct": -3.4498,
-            "persen_untung": 27.29,
+            "jumlah_sampel": 1369,
+            "rata_rata_return_pct": -2.5613,
+            "median_return_pct": -3.4523,
+            "persen_untung": 26.73,
             "return_terburuk": -44.0555,
             "return_terbaik": 1997.759
           },
           {
             "signal": "jual",
-            "jumlah_sampel": 4591,
-            "rata_rata_return_pct": -3.1258,
-            "median_return_pct": -2.8739,
-            "persen_untung": 36.88,
+            "jumlah_sampel": 4751,
+            "rata_rata_return_pct": -3.0801,
+            "median_return_pct": -2.8053,
+            "persen_untung": 36.5,
             "return_terburuk": -43.4451,
             "return_terbaik": 72.0273
           },
           {
             "signal": "pantau",
-            "jumlah_sampel": 20049,
-            "rata_rata_return_pct": -0.1619,
-            "median_return_pct": -2.5519,
-            "persen_untung": 31.95,
+            "jumlah_sampel": 21470,
+            "rata_rata_return_pct": -0.2907,
+            "median_return_pct": -2.4857,
+            "persen_untung": 31.59,
             "return_terburuk": -99.7509,
             "return_terbaik": 30255.478
           }
@@ -359,28 +359,28 @@
         "20": [
           {
             "signal": "beli",
-            "jumlah_sampel": 1043,
-            "rata_rata_return_pct": -11.1267,
-            "median_return_pct": -10.5361,
-            "persen_untung": 20.33,
+            "jumlah_sampel": 1071,
+            "rata_rata_return_pct": -11.0474,
+            "median_return_pct": -10.397,
+            "persen_untung": 20.54,
             "return_terburuk": -64.9105,
             "return_terbaik": 1788.5878
           },
           {
             "signal": "jual",
-            "jumlah_sampel": 3453,
-            "rata_rata_return_pct": -7.762,
-            "median_return_pct": -6.9918,
-            "persen_untung": 30.76,
+            "jumlah_sampel": 3723,
+            "rata_rata_return_pct": -6.8184,
+            "median_return_pct": -6.0191,
+            "persen_untung": 33.2,
             "return_terburuk": -73.4273,
             "return_terbaik": 129.3
           },
           {
             "signal": "pantau",
-            "jumlah_sampel": 16344,
-            "rata_rata_return_pct": -5.617,
-            "median_return_pct": -7.535,
-            "persen_untung": 23.18,
+            "jumlah_sampel": 16891,
+            "rata_rata_return_pct": -5.348,
+            "median_return_pct": -7.1516,
+            "persen_untung": 24.25,
             "return_terburuk": -95.8336,
             "return_terbaik": 27557.1511
           }
@@ -388,63 +388,63 @@
         "60": [
           {
             "signal": "beli",
-            "jumlah_sampel": 6,
-            "rata_rata_return_pct": -22.6174,
-            "median_return_pct": -20.4536,
-            "persen_untung": 0.0,
-            "return_terburuk": -33.0232,
-            "return_terbaik": -15.2062
+            "jumlah_sampel": 86,
+            "rata_rata_return_pct": -20.5493,
+            "median_return_pct": -17.9858,
+            "persen_untung": 9.3,
+            "return_terburuk": -66.8765,
+            "return_terbaik": 13.9759
           },
           {
             "signal": "jual",
-            "jumlah_sampel": 6,
-            "rata_rata_return_pct": -15.1794,
-            "median_return_pct": -7.6254,
-            "persen_untung": 50.0,
-            "return_terburuk": -57.2982,
-            "return_terbaik": 4.7422
+            "jumlah_sampel": 73,
+            "rata_rata_return_pct": -22.9784,
+            "median_return_pct": -22.4593,
+            "persen_untung": 19.18,
+            "return_terburuk": -72.6824,
+            "return_terbaik": 39.3
           },
           {
             "signal": "pantau",
-            "jumlah_sampel": 37,
-            "rata_rata_return_pct": -19.7747,
-            "median_return_pct": -19.4739,
-            "persen_untung": 10.81,
-            "return_terburuk": -60.0617,
-            "return_terbaik": 17.804
+            "jumlah_sampel": 581,
+            "rata_rata_return_pct": 16.7641,
+            "median_return_pct": -22.1497,
+            "persen_untung": 9.81,
+            "return_terburuk": -77.893,
+            "return_terbaik": 22177.1801
           }
         ]
       }
     },
     "swing": {
-      "total_sampel_terdaftar": 28746,
-      "total_sampel_matang": 24540,
+      "total_sampel_terdaftar": 29581,
+      "total_sampel_matang": 26204,
       "by_signal": {
         "5": [
           {
             "signal": "beli",
-            "jumlah_sampel": 823,
-            "rata_rata_return_pct": -3.0554,
-            "median_return_pct": -2.6608,
-            "persen_untung": 28.19,
+            "jumlah_sampel": 884,
+            "rata_rata_return_pct": -3.0085,
+            "median_return_pct": -2.5692,
+            "persen_untung": 27.6,
             "return_terburuk": -43.2532,
             "return_terbaik": 142.0536
           },
           {
             "signal": "jual",
-            "jumlah_sampel": 2515,
-            "rata_rata_return_pct": -3.0439,
-            "median_return_pct": -2.4442,
-            "persen_untung": 35.67,
+            "jumlah_sampel": 2747,
+            "rata_rata_return_pct": -2.9963,
+            "median_return_pct": -2.4544,
+            "persen_untung": 34.66,
             "return_terburuk": -42.7155,
             "return_terbaik": 65.4972
           },
           {
             "signal": "pantau",
-            "jumlah_sampel": 21202,
-            "rata_rata_return_pct": -3.2839,
-            "median_return_pct": -2.6048,
-            "persen_untung": 33.1,
+            "jumlah_sampel": 22573,
+            "rata_rata_return_pct": -3.2064,
+            "median_return_pct": -2.5293,
+            "persen_untung": 32.71,
             "return_terburuk": -99.7509,
             "return_terbaik": 174.8102
           }
@@ -452,28 +452,28 @@
         "20": [
           {
             "signal": "beli",
-            "jumlah_sampel": 645,
-            "rata_rata_return_pct": -8.7697,
-            "median_return_pct": -6.4522,
-            "persen_untung": 25.89,
+            "jumlah_sampel": 666,
+            "rata_rata_return_pct": -8.6122,
+            "median_return_pct": -6.216,
+            "persen_untung": 26.73,
             "return_terburuk": -64.7969,
             "return_terbaik": 73.213
           },
           {
             "signal": "jual",
-            "jumlah_sampel": 1894,
-            "rata_rata_return_pct": -8.8104,
-            "median_return_pct": -8.9763,
-            "persen_untung": 26.29,
+            "jumlah_sampel": 1987,
+            "rata_rata_return_pct": -8.1721,
+            "median_return_pct": -8.2472,
+            "persen_untung": 28.23,
             "return_terburuk": -72.1286,
             "return_terbaik": 85.0143
           },
           {
             "signal": "pantau",
-            "jumlah_sampel": 16922,
-            "rata_rata_return_pct": -8.9001,
-            "median_return_pct": -7.2833,
-            "persen_untung": 24.74,
+            "jumlah_sampel": 17653,
+            "rata_rata_return_pct": -8.4017,
+            "median_return_pct": -6.8475,
+            "persen_untung": 26.06,
             "return_terburuk": -74.1973,
             "return_terbaik": 384.3
           }
@@ -495,7 +495,7 @@
   "detail_terbaru": [
     {
       "ticker": "AADI",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -30.0,
@@ -512,10 +512,10 @@
     },
     {
       "ticker": "AALI",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
-      "score": -5.0,
+      "score": -20.0,
       "returns": {
         "5": null,
         "20": null,
@@ -523,13 +523,13 @@
       },
       "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
-      "comp_vwap": 15.0,
+      "comp_vwap": -15.0,
       "comp_comparative_strength": -15.0,
-      "comp_support_resistance": -5.0
+      "comp_support_resistance": 10.0
     },
     {
       "ticker": "ABDA",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -30.0,
@@ -546,10 +546,10 @@
     },
     {
       "ticker": "ABMM",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "beli",
       "entry_price": null,
-      "score": 60.0,
+      "score": 55.0,
       "returns": {
         "5": null,
         "20": null,
@@ -559,28 +559,28 @@
       "comp_wyckoff": 0.0,
       "comp_vwap": 15.0,
       "comp_comparative_strength": 15.0,
-      "comp_support_resistance": 0.0
+      "comp_support_resistance": -5.0
     },
     {
       "ticker": "ACES",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
-      "score": 30.0,
+      "score": -20.0,
       "returns": {
         "5": null,
         "20": null,
         "60": null
       },
-      "comp_trend": 30.0,
+      "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
-      "comp_vwap": 15.0,
+      "comp_vwap": -15.0,
       "comp_comparative_strength": -15.0,
-      "comp_support_resistance": 0.0
+      "comp_support_resistance": 10.0
     },
     {
       "ticker": "ACRO",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -20.0,
@@ -597,24 +597,7 @@
     },
     {
       "ticker": "ACST",
-      "date": "2026-12-04",
-      "signal": "pantau",
-      "entry_price": null,
-      "score": -20.0,
-      "returns": {
-        "5": null,
-        "20": null,
-        "60": null
-      },
-      "comp_trend": 0.0,
-      "comp_wyckoff": 0.0,
-      "comp_vwap": -15.0,
-      "comp_comparative_strength": -15.0,
-      "comp_support_resistance": 10.0
-    },
-    {
-      "ticker": "ADES",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -30.0,
@@ -623,18 +606,18 @@
         "20": null,
         "60": null
       },
-      "comp_trend": -30.0,
+      "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
-      "comp_vwap": 15.0,
+      "comp_vwap": -15.0,
       "comp_comparative_strength": -15.0,
       "comp_support_resistance": 0.0
     },
     {
-      "ticker": "ADMF",
-      "date": "2026-12-04",
+      "ticker": "ADES",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
-      "score": -25.0,
+      "score": 10.0,
       "returns": {
         "5": null,
         "20": null,
@@ -642,13 +625,30 @@
       },
       "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
-      "comp_vwap": -15.0,
+      "comp_vwap": 15.0,
+      "comp_comparative_strength": -15.0,
+      "comp_support_resistance": 10.0
+    },
+    {
+      "ticker": "ADMF",
+      "date": "2026-12-08",
+      "signal": "pantau",
+      "entry_price": null,
+      "score": 5.0,
+      "returns": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "comp_trend": 0.0,
+      "comp_wyckoff": 0.0,
+      "comp_vwap": 15.0,
       "comp_comparative_strength": -15.0,
       "comp_support_resistance": 5.0
     },
     {
       "ticker": "ADMG",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -30.0,
@@ -665,10 +665,10 @@
     },
     {
       "ticker": "ADMR",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
-      "score": 10.0,
+      "score": -20.0,
       "returns": {
         "5": null,
         "20": null,
@@ -676,13 +676,13 @@
       },
       "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
-      "comp_vwap": 15.0,
+      "comp_vwap": -15.0,
       "comp_comparative_strength": -15.0,
       "comp_support_resistance": 10.0
     },
     {
       "ticker": "ADRO",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": 25.0,
@@ -699,44 +699,10 @@
     },
     {
       "ticker": "AEGS",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
-      "score": -35.0,
-      "returns": {
-        "5": null,
-        "20": null,
-        "60": null
-      },
-      "comp_trend": 0.0,
-      "comp_wyckoff": 0.0,
-      "comp_vwap": -15.0,
-      "comp_comparative_strength": -15.0,
-      "comp_support_resistance": -5.0
-    },
-    {
-      "ticker": "AGAR",
-      "date": "2026-12-04",
-      "signal": "pantau",
-      "entry_price": null,
-      "score": 0.0,
-      "returns": {
-        "5": null,
-        "20": null,
-        "60": null
-      },
-      "comp_trend": 0.0,
-      "comp_wyckoff": 0.0,
-      "comp_vwap": -15.0,
-      "comp_comparative_strength": 15.0,
-      "comp_support_resistance": 0.0
-    },
-    {
-      "ticker": "AGII",
-      "date": "2026-12-04",
-      "signal": "pantau",
-      "entry_price": null,
-      "score": -5.0,
+      "score": 30.0,
       "returns": {
         "5": null,
         "20": null,
@@ -745,12 +711,46 @@
       "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
       "comp_vwap": 15.0,
+      "comp_comparative_strength": 15.0,
+      "comp_support_resistance": 0.0
+    },
+    {
+      "ticker": "AGAR",
+      "date": "2026-12-08",
+      "signal": "pantau",
+      "entry_price": null,
+      "score": -30.0,
+      "returns": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "comp_trend": 0.0,
+      "comp_wyckoff": 0.0,
+      "comp_vwap": -15.0,
+      "comp_comparative_strength": -15.0,
+      "comp_support_resistance": 0.0
+    },
+    {
+      "ticker": "AGII",
+      "date": "2026-12-08",
+      "signal": "pantau",
+      "entry_price": null,
+      "score": 25.0,
+      "returns": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "comp_trend": 30.0,
+      "comp_wyckoff": 0.0,
+      "comp_vwap": 15.0,
       "comp_comparative_strength": -15.0,
       "comp_support_resistance": -5.0
     },
     {
       "ticker": "AGRO",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -30.0,
@@ -767,7 +767,7 @@
     },
     {
       "ticker": "AGRS",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": 0.0,
@@ -778,47 +778,13 @@
       },
       "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
-      "comp_vwap": 15.0,
-      "comp_comparative_strength": -15.0,
+      "comp_vwap": -15.0,
+      "comp_comparative_strength": 15.0,
       "comp_support_resistance": 0.0
     },
     {
       "ticker": "AHAP",
-      "date": "2026-12-04",
-      "signal": "pantau",
-      "entry_price": null,
-      "score": -20.0,
-      "returns": {
-        "5": null,
-        "20": null,
-        "60": null
-      },
-      "comp_trend": 0.0,
-      "comp_wyckoff": 0.0,
-      "comp_vwap": -15.0,
-      "comp_comparative_strength": -15.0,
-      "comp_support_resistance": 10.0
-    },
-    {
-      "ticker": "AIMS",
-      "date": "2026-12-04",
-      "signal": "pantau",
-      "entry_price": null,
-      "score": 0.0,
-      "returns": {
-        "5": null,
-        "20": null,
-        "60": null
-      },
-      "comp_trend": 30.0,
-      "comp_wyckoff": 0.0,
-      "comp_vwap": -15.0,
-      "comp_comparative_strength": -15.0,
-      "comp_support_resistance": 0.0
-    },
-    {
-      "ticker": "AISA",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -30.0,
@@ -834,8 +800,42 @@
       "comp_support_resistance": 0.0
     },
     {
+      "ticker": "AIMS",
+      "date": "2026-12-08",
+      "signal": "pantau",
+      "entry_price": null,
+      "score": 10.0,
+      "returns": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "comp_trend": 30.0,
+      "comp_wyckoff": 0.0,
+      "comp_vwap": -15.0,
+      "comp_comparative_strength": -15.0,
+      "comp_support_resistance": 10.0
+    },
+    {
+      "ticker": "AISA",
+      "date": "2026-12-08",
+      "signal": "pantau",
+      "entry_price": null,
+      "score": -20.0,
+      "returns": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "comp_trend": 0.0,
+      "comp_wyckoff": 0.0,
+      "comp_vwap": -15.0,
+      "comp_comparative_strength": -15.0,
+      "comp_support_resistance": 10.0
+    },
+    {
       "ticker": "AKPI",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": 0.0,
@@ -852,58 +852,24 @@
     },
     {
       "ticker": "AKRA",
-      "date": "2026-12-04",
-      "signal": "pantau",
+      "date": "2026-12-08",
+      "signal": "jual",
       "entry_price": null,
-      "score": -30.0,
+      "score": -50.0,
       "returns": {
         "5": null,
         "20": null,
         "60": null
       },
       "comp_trend": -30.0,
-      "comp_wyckoff": 0.0,
-      "comp_vwap": 15.0,
-      "comp_comparative_strength": -15.0,
-      "comp_support_resistance": 0.0
-    },
-    {
-      "ticker": "AKSI",
-      "date": "2026-12-04",
-      "signal": "pantau",
-      "entry_price": null,
-      "score": -30.0,
-      "returns": {
-        "5": null,
-        "20": null,
-        "60": null
-      },
-      "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
       "comp_vwap": -15.0,
       "comp_comparative_strength": -15.0,
-      "comp_support_resistance": 0.0
+      "comp_support_resistance": 10.0
     },
     {
-      "ticker": "ALDO",
-      "date": "2026-12-04",
-      "signal": "pantau",
-      "entry_price": null,
-      "score": 0.0,
-      "returns": {
-        "5": null,
-        "20": null,
-        "60": null
-      },
-      "comp_trend": -30.0,
-      "comp_wyckoff": 0.0,
-      "comp_vwap": 15.0,
-      "comp_comparative_strength": 15.0,
-      "comp_support_resistance": 0.0
-    },
-    {
-      "ticker": "ALII",
-      "date": "2026-12-04",
+      "ticker": "AKSI",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": 0.0,
@@ -919,8 +885,42 @@
       "comp_support_resistance": 0.0
     },
     {
+      "ticker": "ALDO",
+      "date": "2026-12-08",
+      "signal": "pantau",
+      "entry_price": null,
+      "score": -5.0,
+      "returns": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "comp_trend": -30.0,
+      "comp_wyckoff": 0.0,
+      "comp_vwap": 15.0,
+      "comp_comparative_strength": 15.0,
+      "comp_support_resistance": -5.0
+    },
+    {
+      "ticker": "ALII",
+      "date": "2026-12-08",
+      "signal": "pantau",
+      "entry_price": null,
+      "score": 10.0,
+      "returns": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "comp_trend": 30.0,
+      "comp_wyckoff": 0.0,
+      "comp_vwap": -15.0,
+      "comp_comparative_strength": -15.0,
+      "comp_support_resistance": 10.0
+    },
+    {
       "ticker": "ALKA",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "jual",
       "entry_price": null,
       "score": -60.0,
@@ -937,10 +937,10 @@
     },
     {
       "ticker": "AMAG",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
-      "score": 5.0,
+      "score": -25.0,
       "returns": {
         "5": null,
         "20": null,
@@ -948,13 +948,13 @@
       },
       "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
-      "comp_vwap": 15.0,
+      "comp_vwap": -15.0,
       "comp_comparative_strength": -15.0,
       "comp_support_resistance": 5.0
     },
     {
       "ticker": "AMAN",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -20.0,
@@ -971,10 +971,10 @@
     },
     {
       "ticker": "AMAR",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "jual",
       "entry_price": null,
-      "score": -50.0,
+      "score": -60.0,
       "returns": {
         "5": null,
         "20": null,
@@ -984,31 +984,14 @@
       "comp_wyckoff": 0.0,
       "comp_vwap": -15.0,
       "comp_comparative_strength": -15.0,
-      "comp_support_resistance": 10.0
+      "comp_support_resistance": 0.0
     },
     {
       "ticker": "AMFG",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
-      "score": -35.0,
-      "returns": {
-        "5": null,
-        "20": null,
-        "60": null
-      },
-      "comp_trend": -30.0,
-      "comp_wyckoff": 0.0,
-      "comp_vwap": 15.0,
-      "comp_comparative_strength": -15.0,
-      "comp_support_resistance": -5.0
-    },
-    {
-      "ticker": "AMIN",
-      "date": "2026-12-04",
-      "signal": "pantau",
-      "entry_price": null,
-      "score": 5.0,
+      "score": 25.0,
       "returns": {
         "5": null,
         "20": null,
@@ -1017,29 +1000,29 @@
       "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
       "comp_vwap": 15.0,
-      "comp_comparative_strength": -15.0,
-      "comp_support_resistance": 5.0
+      "comp_comparative_strength": 15.0,
+      "comp_support_resistance": -5.0
     },
     {
-      "ticker": "AMMN",
-      "date": "2026-12-04",
+      "ticker": "AMIN",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
-      "score": -30.0,
+      "score": -20.0,
       "returns": {
         "5": null,
         "20": null,
         "60": null
       },
-      "comp_trend": -30.0,
+      "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
-      "comp_vwap": 15.0,
+      "comp_vwap": -15.0,
       "comp_comparative_strength": -15.0,
-      "comp_support_resistance": 0.0
+      "comp_support_resistance": 10.0
     },
     {
-      "ticker": "AMMS",
-      "date": "2026-12-04",
+      "ticker": "AMMN",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -35.0,
@@ -1050,13 +1033,30 @@
       },
       "comp_trend": -30.0,
       "comp_wyckoff": 0.0,
-      "comp_vwap": -15.0,
-      "comp_comparative_strength": 15.0,
+      "comp_vwap": 15.0,
+      "comp_comparative_strength": -15.0,
       "comp_support_resistance": -5.0
     },
     {
+      "ticker": "AMMS",
+      "date": "2026-12-08",
+      "signal": "pantau",
+      "entry_price": null,
+      "score": -30.0,
+      "returns": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "comp_trend": 0.0,
+      "comp_wyckoff": 0.0,
+      "comp_vwap": -15.0,
+      "comp_comparative_strength": -15.0,
+      "comp_support_resistance": 0.0
+    },
+    {
       "ticker": "AMOR",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": 0.0,
@@ -1073,27 +1073,10 @@
     },
     {
       "ticker": "AMRT",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
-      "score": 30.0,
-      "returns": {
-        "5": null,
-        "20": null,
-        "60": null
-      },
-      "comp_trend": 0.0,
-      "comp_wyckoff": 0.0,
-      "comp_vwap": 15.0,
-      "comp_comparative_strength": 15.0,
-      "comp_support_resistance": 0.0
-    },
-    {
-      "ticker": "ANDI",
-      "date": "2026-12-04",
-      "signal": "pantau",
-      "entry_price": null,
-      "score": -30.0,
+      "score": 10.0,
       "returns": {
         "5": null,
         "20": null,
@@ -1102,15 +1085,32 @@
       "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
       "comp_vwap": -15.0,
+      "comp_comparative_strength": 15.0,
+      "comp_support_resistance": 10.0
+    },
+    {
+      "ticker": "ANDI",
+      "date": "2026-12-08",
+      "signal": "pantau",
+      "entry_price": null,
+      "score": 0.0,
+      "returns": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "comp_trend": 0.0,
+      "comp_wyckoff": 0.0,
+      "comp_vwap": 15.0,
       "comp_comparative_strength": -15.0,
       "comp_support_resistance": 0.0
     },
     {
       "ticker": "ANJT",
-      "date": "2026-12-04",
-      "signal": "pantau",
+      "date": "2026-12-08",
+      "signal": "jual",
       "entry_price": null,
-      "score": -30.0,
+      "score": -50.0,
       "returns": {
         "5": null,
         "20": null,
@@ -1118,13 +1118,13 @@
       },
       "comp_trend": -30.0,
       "comp_wyckoff": 0.0,
-      "comp_vwap": 15.0,
+      "comp_vwap": -15.0,
       "comp_comparative_strength": -15.0,
-      "comp_support_resistance": 0.0
+      "comp_support_resistance": 10.0
     },
     {
       "ticker": "ANTM",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -5.0,
@@ -1141,7 +1141,7 @@
     },
     {
       "ticker": "APEX",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -30.0,
@@ -1158,7 +1158,7 @@
     },
     {
       "ticker": "APIC",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "beli",
       "entry_price": null,
       "score": 55.0,
@@ -1175,10 +1175,27 @@
     },
     {
       "ticker": "APII",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
-      "score": -30.0,
+      "score": 30.0,
+      "returns": {
+        "5": null,
+        "20": null,
+        "60": null
+      },
+      "comp_trend": 30.0,
+      "comp_wyckoff": 0.0,
+      "comp_vwap": -15.0,
+      "comp_comparative_strength": 15.0,
+      "comp_support_resistance": 0.0
+    },
+    {
+      "ticker": "APLI",
+      "date": "2026-12-08",
+      "signal": "pantau",
+      "entry_price": null,
+      "score": 5.0,
       "returns": {
         "5": null,
         "20": null,
@@ -1186,13 +1203,13 @@
       },
       "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
-      "comp_vwap": -15.0,
+      "comp_vwap": 15.0,
       "comp_comparative_strength": -15.0,
-      "comp_support_resistance": 0.0
+      "comp_support_resistance": 5.0
     },
     {
-      "ticker": "APLI",
-      "date": "2026-12-04",
+      "ticker": "APLN",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -20.0,
@@ -1208,11 +1225,11 @@
       "comp_support_resistance": 10.0
     },
     {
-      "ticker": "APLN",
-      "date": "2026-12-04",
+      "ticker": "ARCI",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
-      "score": 25.0,
+      "score": 10.0,
       "returns": {
         "5": null,
         "20": null,
@@ -1221,29 +1238,12 @@
       "comp_trend": 0.0,
       "comp_wyckoff": 0.0,
       "comp_vwap": 15.0,
-      "comp_comparative_strength": 15.0,
-      "comp_support_resistance": -5.0
-    },
-    {
-      "ticker": "ARCI",
-      "date": "2026-12-04",
-      "signal": "pantau",
-      "entry_price": null,
-      "score": -30.0,
-      "returns": {
-        "5": null,
-        "20": null,
-        "60": null
-      },
-      "comp_trend": 0.0,
-      "comp_wyckoff": 0.0,
-      "comp_vwap": -15.0,
       "comp_comparative_strength": -15.0,
-      "comp_support_resistance": 0.0
+      "comp_support_resistance": 10.0
     },
     {
       "ticker": "AREA",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": 0.0,
@@ -1260,7 +1260,7 @@
     },
     {
       "ticker": "ARGO",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": 0.0,
@@ -1277,7 +1277,7 @@
     },
     {
       "ticker": "ARII",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": 30.0,
@@ -1294,7 +1294,7 @@
     },
     {
       "ticker": "ARKO",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": -30.0,
@@ -1311,7 +1311,7 @@
     },
     {
       "ticker": "ARNA",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "pantau",
       "entry_price": null,
       "score": 5.0,
@@ -1328,10 +1328,10 @@
     },
     {
       "ticker": "ARTA",
-      "date": "2026-12-04",
+      "date": "2026-12-08",
       "signal": "beli",
       "entry_price": null,
-      "score": 55.0,
+      "score": 60.0,
       "returns": {
         "5": null,
         "20": null,
@@ -1341,42 +1341,42 @@
       "comp_wyckoff": 0.0,
       "comp_vwap": 15.0,
       "comp_comparative_strength": 15.0,
-      "comp_support_resistance": -5.0
+      "comp_support_resistance": 0.0
     }
   ],
   "ic": {
     "5d": {
-      "mean": 0.032,
-      "median": 0.0397,
-      "positive_rate": 68.29,
-      "days": 41
+      "mean": 0.0273,
+      "median": 0.0388,
+      "positive_rate": 67.44,
+      "days": 43
     },
     "20d": {
-      "mean": 0.0804,
-      "median": 0.0993,
-      "positive_rate": 68.57,
-      "days": 35
+      "mean": 0.0734,
+      "median": 0.0995,
+      "positive_rate": 66.67,
+      "days": 36
     },
     "60d": {
-      "mean": -0.0682,
-      "median": -0.0682,
-      "positive_rate": 0.0,
-      "days": 1
+      "mean": 0.0503,
+      "median": 0.0511,
+      "positive_rate": 66.67,
+      "days": 3
     }
   },
   "ic_by_timeframe": {
     "daily": {
       "5d": {
-        "mean": 0.0023,
-        "median": -0.0139,
-        "positive_rate": 48.57,
-        "days": 35
+        "mean": -0.0013,
+        "median": -0.0176,
+        "positive_rate": 45.95,
+        "days": 37
       },
       "20d": {
-        "mean": 0.0681,
-        "median": 0.0604,
-        "positive_rate": 65.52,
-        "days": 29
+        "mean": 0.0622,
+        "median": 0.0581,
+        "positive_rate": 63.33,
+        "days": 30
       },
       "60d": {
         "mean": null,
@@ -1387,36 +1387,36 @@
     },
     "weekly": {
       "5d": {
-        "mean": 0.032,
-        "median": 0.0397,
-        "positive_rate": 68.29,
-        "days": 41
+        "mean": 0.0273,
+        "median": 0.0388,
+        "positive_rate": 67.44,
+        "days": 43
       },
       "20d": {
-        "mean": 0.0804,
-        "median": 0.0993,
-        "positive_rate": 68.57,
-        "days": 35
+        "mean": 0.0734,
+        "median": 0.0995,
+        "positive_rate": 66.67,
+        "days": 36
       },
       "60d": {
-        "mean": -0.0682,
-        "median": -0.0682,
-        "positive_rate": 0.0,
-        "days": 1
+        "mean": 0.0503,
+        "median": 0.0511,
+        "positive_rate": 66.67,
+        "days": 3
       }
     },
     "swing": {
       "5d": {
-        "mean": 0.0222,
+        "mean": 0.024,
         "median": 0.0459,
-        "positive_rate": 62.86,
-        "days": 35
+        "positive_rate": 62.16,
+        "days": 37
       },
       "20d": {
-        "mean": 0.0262,
-        "median": 0.0333,
-        "positive_rate": 72.41,
-        "days": 29
+        "mean": 0.0192,
+        "median": 0.0296,
+        "positive_rate": 70.0,
+        "days": 30
       },
       "60d": {
         "mean": null,
