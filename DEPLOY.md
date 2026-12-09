@@ -57,3 +57,16 @@ aktifkan pemicu dari Vercel:
    harus menjawab `200 {"ok":true,...}`. Tanpa env var, jawabannya `503`.
 
 Tanpa kedua env var, endpoint menjawab 503 dan tidak melakukan apa pun.
+
+## Konfigurasi batas percobaan login dan chat
+
+Hubungkan Redis ke proyek Vercel. Integrasi Marketplace mengisi
+`KV_REST_API_URL` dan `KV_REST_API_TOKEN`. Untuk koneksi manual, gunakan
+`UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN` sebagai pasangan.
+Pertahankan `ACCESS_CODE` dengan empat digit dan `SESSION_SECRET` yang sudah dipakai.
+Tanpa Redis yang dapat dijangkau, login baru dan chat menjawab 503.
+
+Tiga kesalahan beruntun dari IP yang sama mengunci percobaan baru selama 15 menit.
+Chat dibatasi 12 permintaan per menit per sesi dan 250 permintaan per hari UTC
+untuk semua pengguna. Batas harian menghitung permintaan chat yang diterima, termasuk
+yang gagal di penyedia. Retry internal masih dibatasi oleh handler yang sama.

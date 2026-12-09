@@ -78,7 +78,7 @@ const SKIP_FILES = new Set([
   'dashboard_data.json', 'dashboard_overview.json', 'purbaya_activity_data.json',
   'ic_data.json', 'wyckoff_ic_data.json', 'radar_snapshot.json',
 ]);
-const SKIP_DIRS = new Set(['api', 'ui-data', 'dist', 'node_modules', '.git']);
+const SKIP_DIRS = new Set(['api', 'lib', 'ui-data', 'dist', 'node_modules', '.git']);
 function deploy(web = __dirname, out = path.join(web, 'dist')) {
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });

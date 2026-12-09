@@ -6,7 +6,7 @@
 
 const crypto = require("crypto");
 
-const SESSION_DAYS = 7;
+const { SESSION_DAYS, sessionSignature, clientAddress, checkLogin } = require("../lib/security");
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -18,8 +18,9 @@ module.exports = async function handler(req, res) {
 
   const accessCode = process.env.ACCESS_CODE;
   const secret = process.env.SESSION_SECRET;
-  if (!accessCode || !secret) {
-    res.status(500).json({ error: "ACCESS_CODE / SESSION_SECRET belum diset di environment variables Vercel." });
+  const ip = clientAddress(req);
+  if (!/^\d{4}$/.test(accessCode || "") || !secret || !ip) {
+    res.status(503).json({ error: "Layanan akses belum tersedia." });
     return;
   }
 
@@ -28,7 +29,7 @@ module.exports = async function handler(req, res) {
     try { body = JSON.parse(body); } catch (e) { body = {}; }
   }
   const given = body && typeof body.code === "string" ? body.code : "";
-  if (!given || given.length > 128) {
+  if (!/^\d{4}$/.test(given)) {
     res.status(400).json({ ok: false });
     return;
   }
@@ -36,20 +37,31 @@ module.exports = async function handler(req, res) {
   // bandingkan lewat hash supaya waktu proses tidak membocorkan isi kode
   const a = crypto.createHash("sha256").update(given).digest();
   const b = crypto.createHash("sha256").update(accessCode).digest();
-  if (!crypto.timingSafeEqual(a, b)) {
-    // Mitigasi dasar brute-force. Rate limit terdistribusi tetap harus
-    // dikonfigurasi pada edge/WAF Vercel.
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    res.setHeader("Retry-After", "2");
-    res.status(401).json({ ok: false });
+  let decision;
+  try {
+    decision = await checkLogin(ip, crypto.timingSafeEqual(a, b), secret);
+  } catch {
+    res.status(503).json({ error: "Layanan akses belum tersedia." });
+    return;
+  }
+  const [allowed, remaining, retryMs] = decision;
+  if (allowed !== 1) {
+    if (remaining === 0) {
+      const retryAfter = Math.max(1, Math.ceil(retryMs / 1000));
+      res.setHeader("Retry-After", String(retryAfter));
+      res.status(429).json({ ok: false, remaining: 0, retry_after: retryAfter });
+      return;
+    }
+    res.status(401).json({ ok: false, remaining });
     return;
   }
 
   const exp = Math.floor(Date.now() / 1000) + SESSION_DAYS * 86400;
-  const sig = crypto.createHmac("sha256", secret).update(String(exp)).digest("hex");
+  const payload = `${exp}.${crypto.randomBytes(16).toString("hex")}`;
+  const sig = sessionSignature(secret, payload);
   res.setHeader(
     "Set-Cookie",
-    `gk_session=${exp}.${sig}; Path=/; Max-Age=${SESSION_DAYS * 86400}; HttpOnly; Secure; SameSite=Strict`
+    `gk_session=${payload}.${sig}; Path=/; Max-Age=${SESSION_DAYS * 86400}; HttpOnly; Secure; SameSite=Strict`
   );
   res.status(200).json({ ok: true });
 };

@@ -2,6 +2,8 @@
 // Taruh API key Gemini di Vercel: Project Settings -> Environment Variables -> GEMINI_API_KEY
 // JANGAN taruh API key di kode/frontend.
 
+const { verifiedSession, checkChat } = require("../lib/security");
+
 const SYSTEM_INSTRUCTION = `Kamu adalah asisten dashboard saham "Morning Ghazker" (GLABS).
 Kamu punya akses ke data screening watchlist (harga terakhir, trend, Wyckoff, VWAP mingguan,
 comparative strength vs IHSG, skor komposit, dan sinyal beli/pantau/jual) untuk saham-saham
@@ -86,6 +88,13 @@ module.exports = async function handler(req, res) {
     return;
   }
 
+  const secret = process.env.SESSION_SECRET;
+  const session = verifiedSession(req.headers?.cookie, secret);
+  if (!session) {
+    res.status(401).json({ error: "Sesi tidak berlaku. Buka ulang dashboard." });
+    return;
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     res.status(500).json({ error: "GEMINI_API_KEY belum diset di environment variables Vercel." });
@@ -142,6 +151,18 @@ module.exports = async function handler(req, res) {
       return;
     }
     parts.push({ inlineData: { mimeType: file.mimeType, data: file.data } });
+  }
+
+  try {
+    const [allowed, retryMs] = await checkChat(session, secret);
+    if (allowed !== 1) {
+      res.setHeader("Retry-After", String(Math.max(1, Math.ceil(retryMs / 1000))));
+      res.status(429).json({ error: "Batas pemakaian chat tercapai. Coba lagi nanti.", code: "rate_limited" });
+      return;
+    }
+  } catch {
+    res.status(503).json({ error: "Chat sementara tidak tersedia.", code: "limiter_unavailable" });
+    return;
   }
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;

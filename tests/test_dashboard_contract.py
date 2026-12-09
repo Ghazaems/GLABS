@@ -306,7 +306,8 @@ class DashboardContractTests(unittest.TestCase):
             "ALLOWED_FILE_TYPES",
         ):
             self.assertIn(marker, chat)
-        self.assertIn("SESSION_DAYS = 7", unlock)
+        security = (ROOT / "web" / "lib" / "security.js").read_text(encoding="utf-8")
+        self.assertIn("SESSION_DAYS = 7", security)
         self.assertIn("SameSite=Strict", unlock)
         self.assertIn("Retry-After", unlock)
 

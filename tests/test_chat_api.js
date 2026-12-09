@@ -4,10 +4,20 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const path = require("node:path");
 const source = fs.readFileSync(path.join(__dirname, "../web/api/chat.js"), "utf8");
-async function call(responses, question = "halo", watchlist = [], env = { GEMINI_API_KEY: "test-only" }, file, metadata = {}) {
+async function call(responses, question = "halo", watchlist = [], env = { GEMINI_API_KEY: "test-only" }, file, metadata = {}, security = {}) {
   const requests = [];
   const sandbox = {
     module: { exports: {} }, process: { env }, AbortController, TextEncoder,
+    require: (name) => {
+      assert.equal(name, "../lib/security");
+      return {
+        verifiedSession: () => security.unauthorized ? null : "mock-session",
+        checkChat: async () => {
+          if (security.storeDown) throw new Error("offline");
+          return security.limited ? [0, 42000] : [1, 0];
+        },
+      };
+    },
     setTimeout: (fn, ms) => ms === 600 ? setTimeout(fn, 0) : setTimeout(fn, ms),
     clearTimeout,
     fetch: async (url, options) => {
@@ -28,6 +38,11 @@ const ok = () => ({ status: 200, json: { candidates: [{ content: { parts: [{text
   let r = await call([ok()]);
   assert.equal(r.res.code, 200);
   assert.equal(r.res.data.answer, "Halo!\nSiap.");
+  for (const [controls, status] of [[{ unauthorized: true }, 401], [{ limited: true }, 429], [{ storeDown: true }, 503]]) {
+    const rejected = await call([], "halo", [], undefined, undefined, {}, controls);
+    assert.equal(rejected.res.code, status);
+    assert.equal(rejected.requests.length, 0);
+  }
   assert.ok(r.requests[0].url.includes("/gemini-3.5-flash-lite:generateContent"));
   assert.ok(!r.requests[0].url.includes("test-only"));
   assert.equal(r.requests[0].options.headers["x-goog-api-key"], "test-only");

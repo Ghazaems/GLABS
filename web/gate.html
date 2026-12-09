@@ -532,6 +532,7 @@ body.is-unlocked .unlocked { opacity: 1; visibility: visible; transition: opacit
   var msg = document.getElementById('gate-msg');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var busy = false;
+  var unlockAt = 0;
   var maskTimers = [];
   var spinAnims = [];
 
@@ -591,7 +592,14 @@ body.is-unlocked .unlocked { opacity: 1; visibility: visible; transition: opacit
       body: JSON.stringify({ code: value() })
     }).then(function (r) {
       if (r.ok) return { ok: true };
-      if (r.status === 401) return { ok: false, text: 'Kode salah. Coba lagi.' };
+      if (r.status === 429) {
+        var seconds = Math.max(1, Math.min(900, Number(r.headers.get('Retry-After')) || 900));
+        return { ok: false, text: 'Tiga percobaan gagal. Coba lagi dalam ' + Math.ceil(seconds / 60) + ' menit.', wait: seconds };
+      }
+      if (r.status === 401) return r.json().then(function (data) {
+        return { ok: false, text: 'Kode salah. Sisa percobaan: ' + data.remaining + '.' };
+      });
+      if (r.status === 400) return { ok: false, text: 'Masukkan empat digit.' };
       return { ok: false, text: 'Server bermasalah (' + r.status + '). Coba lagi.' };
     }).catch(function () {
       return { ok: false, text: 'Tidak bisa terhubung. Coba lagi.' };
@@ -605,7 +613,7 @@ body.is-unlocked .unlocked { opacity: 1; visibility: visible; transition: opacit
     // the ring spins while the server answers; the verdict lands when both are done
     Promise.all([spin(), check()]).then(function (r) {
       orbit.classList.remove('is-checking');
-      if (r[1].ok) verdictOk(); else verdictBad(r[1].text);
+      if (r[1].ok) verdictOk(); else verdictBad(r[1].text, r[1].wait);
     });
   }
   function verdictOk() {
@@ -614,18 +622,29 @@ body.is-unlocked .unlocked { opacity: 1; visibility: visible; transition: opacit
     setTimeout(function () { body.classList.add('is-unlocked'); }, 650);
     setTimeout(function () { location.replace('/'); }, 1250);
   }
-  function verdictBad(text) {
+  function verdictBad(text, wait) {
     orbit.classList.add('is-bad');
     orbit.classList.remove('shake');
     void orbit.offsetWidth;
     orbit.classList.add('shake');
     msg.textContent = text || 'Kode salah. Coba lagi.';
     msg.classList.add('show');
+    unlockAt = wait ? Date.now() + wait * 1000 : 0;
     setTimeout(function () {
       reset();
       orbit.classList.add('is-bad'); // keep the ring red until the next keystroke
-      busy = false;
-      focusCard(0);
+      if (unlockAt > Date.now()) {
+        cards.forEach(function (c) { c.disabled = true; });
+        setTimeout(function () {
+          clearMsg();
+          cards.forEach(function (c) { c.disabled = false; });
+          busy = false;
+          focusCard(0);
+        }, unlockAt - Date.now());
+      } else {
+        busy = false;
+        focusCard(0);
+      }
     }, 900);
   }
 

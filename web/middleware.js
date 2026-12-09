@@ -29,12 +29,12 @@ function safeEqual(a, b) {
 async function hasSession(request) {
   const secret = process.env.SESSION_SECRET;
   if (!secret) return false; // belum dikonfigurasi = tertutup
-  const m = (request.headers.get("cookie") || "").match(/(?:^|;\s*)gk_session=([^;]+)/);
-  if (!m) return false;
-  const [exp, sig] = m[1].split(".");
-  if (!exp || !sig) return false;
-  if (!(Number(exp) > Date.now() / 1000)) return false;
-  return safeEqual(sig, await hmacHex(secret, exp));
+  const match = (request.headers.get("cookie") || "").match(
+    /(?:^|;\s*)gk_session=(\d{10,11})(\.[a-f0-9]{32})?\.([a-f0-9]{64})(?=;|$)/
+  );
+  if (!match || Number(match[1]) <= Date.now() / 1000) return false;
+  const payload = match[1] + (match[2] || "");
+  return safeEqual(match[3], await hmacHex(secret, payload));
 }
 
 const NO_STORE = {
