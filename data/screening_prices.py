@@ -3,6 +3,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+from pathlib import Path
 import time
 
 import pandas as pd
@@ -43,12 +44,16 @@ def fetch_screening_prices(tickers, session, *, budget_seconds=720):
 
     pending = [ticker for ticker in tickers if ticker not in prices]
     if pending:
-        print("GLABS_PURBAYA_FALLBACK " + json.dumps({
+        report = json.dumps({
             "session": session,
             "purbaya_ok": len(prices),
             "fallback_requested": len(pending),
             "reasons": dict(errors),
-        }), flush=True)
+        })
+        print("GLABS_PURBAYA_FALLBACK " + report, flush=True)
+        report_path = os.environ.get("GLABS_FALLBACK_REPORT")
+        if report_path:
+            Path(report_path).write_text(report, encoding="utf-8")
         summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary_path:
             with open(summary_path, "a", encoding="utf-8") as summary:

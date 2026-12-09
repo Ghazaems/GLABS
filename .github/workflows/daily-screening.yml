@@ -101,9 +101,11 @@ jobs:
           PY
 
       - name: Run screening
+        id: screening
         if: steps.freshness.outputs.run == 'true' && steps.probe.outputs.ready == 'true'
         env:
           SCREENING_SESSION_DATE: ${{ steps.freshness.outputs.session_date }}
+          GLABS_FALLBACK_REPORT: ${{ runner.temp }}/glabs-purbaya-fallback.json
         run: |
           for attempt in 1 2; do
             python main.py && exit 0
@@ -240,6 +242,16 @@ jobs:
           else
             echo "Tidak ada perubahan data untuk di-commit."
           fi
+
+      - name: Email Purbaya fallback report
+        if: ${{ !cancelled() && (steps.screening.outcome == 'success' || steps.screening.outcome == 'failure') }}
+        env:
+          GLABS_FALLBACK_REPORT: ${{ runner.temp }}/glabs-purbaya-fallback.json
+          GLABS_SCREENING_STATUS: ${{ job.status }}
+          GLABS_EMAIL_FROM: ${{ secrets.GLABS_EMAIL_FROM }}
+          GLABS_EMAIL_TO: ${{ secrets.GLABS_EMAIL_TO }}
+          GLABS_EMAIL_APP_PASSWORD: ${{ secrets.GLABS_EMAIL_APP_PASSWORD }}
+        run: python -m automation.purbaya_email
 
       - name: Explain screening outcome
         if: always()
