@@ -36,7 +36,11 @@ class RecoveryTests(unittest.TestCase):
         self.assertFalse(in_recovery_window(self.now("2026-10-15T17:59:00")))
         self.assertTrue(in_recovery_window(self.now("2026-10-15T18:00:00")))
         self.assertTrue(in_recovery_window(self.now("2026-10-17T02:00:00")))
-        with self.assertRaises(ValueError):completed_session(self.now("2027-01-04T21:00:00"))
+        self.assertEqual(completed_session(self.now("2027-01-01T16:10:00")).isoformat(), "2026-12-30")
+        self.assertEqual(completed_session(self.now("2027-01-04T16:10:00")).isoformat(), "2027-01-04")
+        self.assertEqual(completed_session(self.now("2027-03-15T16:10:00")).isoformat(), "2027-03-05")
+        self.assertEqual(completed_session(self.now("2027-03-16T16:10:00")).isoformat(), "2027-03-16")
+        with self.assertRaises(ValueError):completed_session(self.now("2028-01-04T21:00:00"))
         with self.assertRaises(ValueError):completed_session(datetime(2026,10,15))
     def test_exact_universe_not_only_count(self):
         d=self.valid()

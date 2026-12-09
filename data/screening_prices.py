@@ -1,6 +1,8 @@
 """Choose a complete daily history from one provider per ticker."""
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+import json
+import os
 import time
 
 import pandas as pd
@@ -41,6 +43,18 @@ def fetch_screening_prices(tickers, session, *, budget_seconds=720):
 
     pending = [ticker for ticker in tickers if ticker not in prices]
     if pending:
+        print("GLABS_PURBAYA_FALLBACK " + json.dumps({
+            "session": session,
+            "purbaya_ok": len(prices),
+            "fallback_requested": len(pending),
+            "reasons": dict(errors),
+        }), flush=True)
+        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary_path:
+            with open(summary_path, "a", encoding="utf-8") as summary:
+                summary.write(f"### Purbaya fallback · {session}\n"
+                              f"Purbaya tersedia untuk {len(prices)}/{len(tickers)} ticker. "
+                              f"Yahoo Finance dicoba untuk {len(pending)} ticker.\n\n")
         for ticker, frame in fetch_batch(pending, period="1y").items():
             frame = frame.loc[frame.index.strftime("%Y-%m-%d") <= session]
             if not frame.empty:
