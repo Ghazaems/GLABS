@@ -46,7 +46,6 @@ jobs:
 
     env:
       PYTHONUNBUFFERED: "1"
-      JARVIS_API_TOKEN: ${{ secrets.JARVIS_API_TOKEN }}
 
     steps:
       - name: Checkout repository

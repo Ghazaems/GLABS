@@ -6,11 +6,20 @@ Dashboard decision-support untuk menyaring saham IDX secara otomatis. Sistem men
 
 ```powershell
 pip install -r requirements.txt
-python main.py
-python -m http.server 8000 --directory web
+node web/build-data.cjs
+python -m http.server 8000 --directory web/dist
 ```
 
 Lalu buka `http://localhost:8000`.
+
+Preview memakai data yang tersimpan di repo. Jalankan `python main.py` untuk
+memperbarui hasil screening lokal, lalu jalankan build lagi.
+
+## Sumber data
+
+- Screening saham utama memakai Yahoo Finance. Daftar saham mencakup ticker yang diminta pemilik dan daftar ticker dari Purbaya.
+- Purbaya (`purbayasadewa.id`) memasok riwayat IHSG dan data harga-volume untuk panel aktivitas saham. IHSG punya fallback Yahoo Finance. Panel aktivitas membutuhkan data Purbaya dari sesi yang sama dengan hasil screening.
+- `web/purbaya_activity_data.json` adalah input build. Vercel menyajikan hasilnya per ticker dari `web/dist/ui-data/`.
 
 ## Fitur cockpit
 

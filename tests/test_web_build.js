@@ -37,5 +37,8 @@ const dist = path.join(root,'dist');
 deploy(root, dist);
 assert.ok(fs.existsSync(path.join(dist,'dashboard_overview.json')),'overview published to dist');
 assert.ok(!fs.existsSync(path.join(dist,'dashboard_data.json')),'build-only dashboard feed is not published');
+assert.ok(!fs.existsSync(path.join(dist,'purbaya_activity_data.json')),'full Purbaya feed is not copied to dist');
+assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dist,assets.activity_base+'ABCD.json'),'utf8')).stocks.ABCD.history,history);
+assert.ok(fs.existsSync(path.join(root,'purbaya_activity_data.json')),'Purbaya input stays available for builds');
 assert.ok(fs.readFileSync(path.join(root,'dashboard_data.json'),'utf8'),'source feed untouched by deploy');
 console.log('Web build preserves exact universe, full histories, signals and real dates; compact overview deterministic; dist excludes build-only feeds.');

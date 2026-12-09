@@ -75,7 +75,7 @@ function build(web = __dirname, io = {}) {
 // entries and must stay at the project root, not in the static output.
 const SKIP_FILES = new Set([
   'build-data.cjs', 'vercel.json', 'middleware.js',
-  'dashboard_data.json', 'dashboard_overview.json',
+  'dashboard_data.json', 'dashboard_overview.json', 'purbaya_activity_data.json',
   'ic_data.json', 'wyckoff_ic_data.json', 'radar_snapshot.json',
 ]);
 const SKIP_DIRS = new Set(['api', 'ui-data', 'dist', 'node_modules', '.git']);

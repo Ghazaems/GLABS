@@ -3,6 +3,8 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+desktop.ini
+Thumbs.db
 web/dashboard_overview.json
 web/ui-data/
 web/dist/

@@ -34,9 +34,9 @@ fell back to Yahoo. `data/ihsg_fetcher.decode_bars` now accepts both shapes and
 still rejects malformed, partial or non-numeric arrays; regression tests cover the
 new markup for both readers.
 
-## Reliable 16:45 WIB trigger
+## Vercel Cron trigger
 `web/api/cron-screening.js` is a Vercel Cron endpoint that dispatches the screening
-workflow at 09:45 UTC (16:45 WIB) and again at 10:50 UTC (17:50 WIB), Monday to
+workflow at 09:05 UTC (16:05 WIB) and again at 10:50 UTC (17:50 WIB), Monday to
 Friday, via workflow_dispatch. The second slot is a safety net because Vercel
 Hobby cron guarantees a daily run but not minute precision. It only triggers; the
 workflow keeps its own idempotent freshness gate, so an extra dispatch is a cheap

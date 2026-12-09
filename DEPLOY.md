@@ -1,4 +1,4 @@
-# Deploy — 100% Gratis
+# Deploy GLABS ke Vercel
 
 ## 1. Push ke GitHub
 ```
@@ -21,17 +21,9 @@ untuk repo privat, unlimited untuk repo publik).
 Test manual dulu tanpa nunggu jadwal:
 GitHub repo -> tab **Actions** -> pilih "Daily Stock Screening" -> **Run workflow**
 
-## 3. Hosting dashboard (pilih salah satu)
+## 3. Hosting dashboard
 
-### Opsi A — GitHub Pages (paling simpel, satu ekosistem)
-1. Repo -> **Settings** -> **Pages**
-2. Source: **Deploy from branch** -> branch `main` -> folder `/web`
-3. Selesai. URL: `https://<username>.github.io/stock-screener/`
-4. Karena Actions commit `dashboard_data.json` ke repo yang sama, Pages
-   otomatis serve data terbaru tanpa rebuild manual.
-
-### Opsi B — Vercel/Netlify (kalau nanti mau custom domain/lebih cepat)
-1. Import repo di vercel.com atau netlify.com
+1. Import repo di Vercel.
 2. Root directory: `web`
 3. Build command: `node build-data.cjs` (diatur oleh `web/vercel.json`; hanya aset runtime ditulis ke `dist/` untuk menghemat Deployment Storage)
 4. Deploy otomatis tiap kali ada push baru ke `main`
@@ -54,7 +46,7 @@ aktifkan pemicu dari Vercel:
    - `GH_DISPATCH_TOKEN` = PAT di atas
    - `CRON_SECRET` = teks acak panjang
 3. Deploy ulang. `web/vercel.json` menjadwalkan `/api/cron-screening`
-   Senin-Jumat 09:45 UTC (16:45 WIB) dan 10:50 UTC (17:50 WIB). Slot kedua
+   Senin-Jumat 09:05 UTC (16:05 WIB) dan 10:50 UTC (17:50 WIB). Slot kedua
    adalah jaring pengaman kalau slot pertama meleset; dispatch ganda aman
    karena gate freshness di workflow tetap menentukan perlu-tidaknya screening.
    Endpoint hanya memicu `workflow_dispatch`; tidak mengubah skor/ticker/histori.
