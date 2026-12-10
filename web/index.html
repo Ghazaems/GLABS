@@ -16,7 +16,6 @@
 <link rel="stylesheet" href="radar.css">
 <link rel="stylesheet" href="support.css">
 <link rel="stylesheet" href="ihsg-card.css">
-<link rel="stylesheet" href="global-indices.css">
 <link rel="stylesheet" href="loading.css">
 <script src="loading.js"></script>
 <script src="data-loader.js?v=2"></script>
@@ -362,32 +361,14 @@ body {
   grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);
   align-items: stretch;
 }
-.vwap-card .card-body { min-height:0; display:flex; flex-direction:column; }
-.vwap-card .vwap-signal-list {
-  display:flex; flex-direction:column; margin-top:12px;
-  max-height:310px; min-height:0; overflow-y:hidden;
-  overscroll-behavior:contain; scrollbar-width:thin;
-  scrollbar-color:rgba(255,255,255,.22) transparent;
-}
-.vwap-card:hover .vwap-signal-list { overflow-y:auto; }
-.vwap-card .vwap-signal-list::-webkit-scrollbar { width:6px; }
-.vwap-card .vwap-signal-list::-webkit-scrollbar-track { background:transparent; }
-.vwap-card .vwap-signal-list::-webkit-scrollbar-thumb {
-  background:rgba(255,255,255,.18); border-radius:999px;
-}
+.market-overview-card { grid-column: span 2; min-width: 0; }
+.market-overview-card .label { margin: 0; }
+.market-overview-frame { display: block; width: 100%; height: 560px; border: 0; }
 @media (max-width:900px) {
-  .overview-analysis-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .overview-analysis-grid .vwap-card { grid-column:span 2; }
+  .overview-analysis-grid { grid-template-columns: minmax(0,1fr); }
+  .market-overview-card { grid-column: auto; }
 }
-@media (max-width:600px) {
-  .overview-analysis-grid { grid-template-columns:1fr; }
-  .overview-analysis-grid .vwap-card { grid-column:span 1; }
-}
-.vwap-signal-row { display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--border-soft); cursor:pointer; }
-.vwap-signal-row:first-child { border-top:0; }
-.vwap-signal-row:hover .vwap-row-ticker { color:var(--text-primary); }
-.vwap-row-ticker { min-width:54px; font-weight:650; color:var(--text-primary); }
-.vwap-row-price { flex:1; color:var(--text-muted); font-variant-numeric:tabular-nums; }
+
 .vwap-horizon-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:14px; }
 .vwap-horizon { padding:9px 10px; border:1px solid var(--border-soft); border-radius:10px; background:rgba(255,255,255,.025); min-width:0; }
 .vwap-horizon small { display:block; color:var(--text-muted); font-size:10px; margin-bottom:4px; }
@@ -885,30 +866,15 @@ html { overflow-x: hidden; }
           <div class="card-foot"><span></span><button type="button" class="link" onclick="openOverviewList('trend')">Lihat struktur</button></div>
         </div>
 
-        <section class="card global-indices-card" aria-label="Indeks global pilihan">
-          <div class="card-head"><div class="label">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5h14M5 17.5h14"/></svg>
-            Global Indices
-          </div></div>
-          <div class="card-body" id="global-indices-body" aria-live="polite">Memuat indeks global…</div>
-          <div class="card-foot"><span id="global-indices-note">Penutupan terakhir · tanggal tiap pasar berbeda</span><div class="global-source">Yahoo Finance · bukan real-time</div></div>
+        <section class="card market-overview-card" aria-labelledby="market-overview-title">
+          <div class="card-head"><h2 class="label" id="market-overview-title">Ikhtisar Pasar</h2></div>
+          <iframe class="market-overview-frame" title="Grafik dan daftar pasar TradingView" loading="lazy"
+            referrerpolicy="no-referrer"
+            src="https://www.tradingview-widget.com/embed-widget/market-overview/?locale=en#%7B%22colorTheme%22%3A%22dark%22%2C%22dateRange%22%3A%221M%22%2C%22isTransparent%22%3Atrue%2C%22showSymbolLogo%22%3Atrue%2C%22showChart%22%3Atrue%2C%22tabs%22%3A%5B%7B%22title%22%3A%22Indeks%22%2C%22symbols%22%3A%5B%7B%22s%22%3A%22IDX%3ACOMPOSITE%22%7D%2C%7B%22s%22%3A%22FTSE%3AUKX%22%7D%2C%7B%22s%22%3A%22SP%3ASPX%22%7D%2C%7B%22s%22%3A%22NASDAQ%3ANDX%22%7D%2C%7B%22s%22%3A%22XETR%3ADAX%22%7D%2C%7B%22s%22%3A%22TVC%3ANI225%22%7D%2C%7B%22s%22%3A%22HSI%3AHSI%22%7D%2C%7B%22s%22%3A%22SSE%3A000001%22%7D%2C%7B%22s%22%3A%22KRX%3AKOSPI%22%7D%5D%7D%2C%7B%22title%22%3A%22Saham%22%2C%22symbols%22%3A%5B%7B%22s%22%3A%22NASDAQ%3AAAPL%22%7D%2C%7B%22s%22%3A%22NASDAQ%3AADBE%22%7D%2C%7B%22s%22%3A%22NASDAQ%3ANVDA%22%7D%2C%7B%22s%22%3A%22NASDAQ%3ATSLA%22%7D%5D%7D%2C%7B%22title%22%3A%22Kripto%22%2C%22symbols%22%3A%5B%7B%22s%22%3A%22BITSTAMP%3ABTCUSD%22%7D%2C%7B%22s%22%3A%22BITSTAMP%3AETHUSD%22%7D%2C%7B%22s%22%3A%22CRYPTO%3AXRPUSD%22%7D%5D%7D%5D%7D"></iframe>
+          <div class="card-foot">
+            <a class="link" href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer">Data pasar dari TradingView</a>
+          </div>
         </section>
-
-        <div class="card vwap-card" id="vwap-card" tabindex="0" aria-label="Daftar analisis Rolling VWAP; arahkan pointer lalu gulir untuk melihat saham lain">
-          <div class="card-head">
-            <div class="label">
-              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
-              <span id="vwap-card-title">Rolling VWAP 5/20/60</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div id="vwap-text"><span class="gl-loading gl-loading-rows" role="status" aria-label="Memuat keputusan VWAP…"><span class="gl-loading-art" aria-hidden="true"><div class="gl-loading-rows"><i></i><i></i><i></i></div></span><span class="gl-loading-label" aria-hidden="true"><span style="--char-delay:0.0000s;--char-pause:1.10s">M</span><span style="--char-delay:0.0455s;--char-pause:1.10s">e</span><span style="--char-delay:0.0909s;--char-pause:1.10s">m</span><span style="--char-delay:0.1364s;--char-pause:1.10s">u</span><span style="--char-delay:0.1818s;--char-pause:1.10s">a</span><span style="--char-delay:0.2273s;--char-pause:1.10s">t</span><span style="--char-delay:0.2727s;--char-pause:1.10s"> </span><span style="--char-delay:0.3182s;--char-pause:1.10s">k</span><span style="--char-delay:0.3636s;--char-pause:1.10s">e</span><span style="--char-delay:0.4091s;--char-pause:1.10s">p</span><span style="--char-delay:0.4545s;--char-pause:1.10s">u</span><span style="--char-delay:0.5000s;--char-pause:1.10s">t</span><span style="--char-delay:0.5455s;--char-pause:1.10s">u</span><span style="--char-delay:0.5909s;--char-pause:1.10s">s</span><span style="--char-delay:0.6364s;--char-pause:1.10s">a</span><span style="--char-delay:0.6818s;--char-pause:1.10s">n</span><span style="--char-delay:0.7273s;--char-pause:1.10s"> </span><span style="--char-delay:0.7727s;--char-pause:1.10s">V</span><span style="--char-delay:0.8182s;--char-pause:1.10s">W</span><span style="--char-delay:0.8636s;--char-pause:1.10s">A</span><span style="--char-delay:0.9091s;--char-pause:1.10s">P</span><span style="--char-delay:0.9545s;--char-pause:1.10s">…</span></span></span></div>
-            <div class="vwap-signal-list" id="vwap-signal-list"></div>
-            <div class="vwap-meta" id="vwap-meta">Klik ticker untuk membuka detail Rolling VWAP 5/20/60.</div>
-          </div>
-          <div class="card-foot"><span></span><button type="button" class="link" onclick="openOverviewList('vwap')">Lihat semua VWAP</button></div>
-        </div>
-
       </div>
 
       <!-- PILLS -->
@@ -1970,7 +1936,7 @@ async function loadDashboard() {
     data = await window.GlabsData.overview();
   } catch (e) {
     document.getElementById("greet-sub").textContent = "Data belum dapat dimuat. Coba muat ulang; pembaruan screening berjalan di server.";
-    ["toppick-text","signal-bar-chart","watchlist-rows","trend-text","wyckoff-text","vwap-text","riwayat-chart-wrap"].forEach(id=>{
+    ["toppick-text","signal-bar-chart","watchlist-rows","trend-text","wyckoff-text","riwayat-chart-wrap"].forEach(id=>{
       const el=document.getElementById(id);if(el?.querySelector(".gl-loading"))el.textContent="Data belum dapat dimuat. Coba muat ulang.";
     });
     const ihsg=document.getElementById("ihsg-card");
@@ -2172,57 +2138,7 @@ function renderStyleDependent(style) {
   wyckoffButton.dataset.ticker = bestAccum?.ticker || "";
   wyckoffButton.disabled = !bestAccum;
 
-  const vwapTitleEl = document.getElementById("vwap-card-title");
-  if (vwapTitleEl) vwapTitleEl.textContent = `Rolling VWAP 5/20/60 · Fokus ${label} ${vwapFocus}`;
-  const counts = { BUY:0, HOLD:0, WAIT:0, REDUCE:0, EXIT:0, AVOID:0 };
-  const validVwapRows = styleRows.filter(r =>
-    r.vwap_analysis?.status === "ok" &&
-    Object.prototype.hasOwnProperty.call(VWAP_SIGNAL_PRIORITY, r.vwap_signal)
-  );
-  validVwapRows.forEach(r => { counts[r.vwap_signal] += 1; });
-  document.getElementById("vwap-text").innerHTML = validVwapRows.length
-    ? `<b>${counts.BUY} BUY</b> · ${counts.HOLD} HOLD · ${counts.WAIT} WAIT · ` +
-      `${counts.REDUCE} REDUCE · ${counts.EXIT} EXIT · ${counts.AVOID} AVOID.`
-    : waitingMessage;
-  const vwapRows = [...validVwapRows].sort((a, b) => compareVwapCandidates(a, b, style));
-  document.getElementById("vwap-signal-list").innerHTML = vwapRows.length
-    ? vwapRows.map(r => {
-        const focus = r.vwap_analysis?.[VWAP_FOCUS_KEY[style]];
-        const focusText = focus
-          ? `${label} ${vwapFocus}: ${focus.position || "-"}, slope ${focus.slope_pct ?? "-"}%`
-          : `${label} ${vwapFocus}: data belum cukup`;
-        return `
-          <div class="vwap-signal-row" onclick="event.stopPropagation(); openTickerAnalysis('${r.ticker}')"
-               title="${escapeHtml(focusText)}">
-            <span class="vwap-row-ticker">${r.ticker}${freshnessLabel(r)}</span>
-            <span class="vwap-row-price">${fmtNum(r.last_close)}</span>
-            ${vwapBadge(r.vwap_signal)}
-          </div>`;
-      }).join("")
-    : `<div class="vwap-meta">${waitingMessage}</div>`;
-  document.getElementById("vwap-meta").textContent =
-    `Badge = keputusan Rolling VWAP 5/20/60; urutan difokuskan ke ${label} ${vwapFocus}. Data historis diberi tanggal dan tetap masuk jumlah, bukan sinyal baru sesi ini.`;
-
-
 }
-
-function enableVwapCardWheel() {
-  const card = document.getElementById("vwap-card");
-  const list = document.getElementById("vwap-signal-list");
-  if (!card || !list || card.dataset.wheelReady === "true") return;
-  card.dataset.wheelReady = "true";
-  card.addEventListener("wheel", event => {
-    if (!card.matches(":hover") || list.scrollHeight <= list.clientHeight) return;
-    const atTop = list.scrollTop <= 0;
-    const atBottom = Math.ceil(list.scrollTop + list.clientHeight) >= list.scrollHeight;
-    const canScroll = (event.deltaY < 0 && !atTop) || (event.deltaY > 0 && !atBottom);
-    if (!canScroll) return;
-    list.scrollTop += event.deltaY;
-    event.preventDefault();
-  }, { passive:false });
-}
-
-enableVwapCardWheel();
 
 function setStyle(style) {
   if (!STYLE_CONFIG[style]) return;
@@ -2605,7 +2521,6 @@ function renderForwardICSummary(bodyId, selectId, data) {
 </section>
 <div class="toast" id="toast" role="status"></div>
 <script src="ihsg-card.js"></script>
-<script src="global-indices.js"></script>
 <script src="activity.js"></script>
 <script src="cockpit.js?v=3"></script>
 <script src="rotation-core.js"></script>

@@ -9,7 +9,7 @@ for(const day of [undefined,'2026-10-15','2026-10-17','invalid'])assert.equal(fr
 assert.equal(fresh.isCurrent({last_price_date:'2026-10-16'},{market_data_date:'2026-10-16'}),false);
 assert.ok(html.includes('const tp = sortedWl.find(isCurrentRow)'));
 assert.ok(html.includes('accum.filter(isCurrentRow)'));
-assert.ok((html.match(/freshnessLabel\(r\)/g)||[]).length>=4);
+assert.ok((html.match(/freshnessLabel\(r\)/g)||[]).length>=3, 'Remaining screening lists retain freshness labels');
 const rows=Array.from({length:879},(_,i)=>({ticker:'X'+i,score_daily:i,score:879-i}));
 const before=JSON.stringify(rows);rows.push({ticker:'ANTM',score_daily:-30});
 assert.equal(chat.select(rows,'ANTM').rows[0].ticker,'ANTM');
