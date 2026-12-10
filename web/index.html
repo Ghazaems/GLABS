@@ -167,6 +167,32 @@ body {
   display: flex; align-items: flex-end; justify-content: space-between;
   margin-bottom: 30px; flex-wrap: wrap; gap: 16px;
 }
+.overview-ticker {
+  container-type: inline-size;
+  margin: -8px 0 20px;
+}
+.overview-ticker-strip {
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.overview-ticker iframe {
+  display: block;
+  width: 100%;
+  height: 58px;
+  border: 0;
+}
+@container (max-width: 769px) {
+  .overview-ticker iframe { height: 84px; }
+}
+.overview-ticker figcaption {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  text-align: right;
+}
+.overview-ticker a { color: inherit; text-underline-offset: 2px; }
 .greet h1 {
   font-family: 'Fraunces', serif;
   font-weight: 400;
@@ -768,12 +794,13 @@ html { overflow-x: hidden; }
           </div>
         </div>
       </div>
-      <p class="loading-msg" style="margin-top:-18px; margin-bottom:22px">
-        Toggle ini mengganti <b>Top pick, Sinyal breakdown, Watchlist, Trend structure,
-        Rolling VWAP, dan Wyckoff</b>
-        sesuai Daily, Weekly, atau Swing. Komponen yang belum dikalibrasi untuk Daily
-        ditandai belum tersedia dan tidak diganti diam-diam dengan data Weekly.
-      </p>
+      <figure class="overview-ticker">
+        <div class="overview-ticker-strip">
+          <iframe title="Pergerakan pasar dari TradingView" referrerpolicy="no-referrer"
+            src="https://www.tradingview-widget.com/embed-widget/ticker-tape/?locale=en#%7B%22symbols%22%3A%5B%7B%22proName%22%3A%22FOREXCOM%3ASPXUSD%22%7D%2C%7B%22proName%22%3A%22BITSTAMP%3ABTCUSD%22%7D%2C%7B%22proName%22%3A%22CMCMARKETS%3AGOLD%22%7D%2C%7B%22proName%22%3A%22IDX%3ACOMPOSITE%22%7D%2C%7B%22proName%22%3A%22FX_IDC%3AIDRUSD%22%7D%2C%7B%22proName%22%3A%22SPREADEX%3ANIKKEI%22%7D%5D%2C%22colorTheme%22%3A%22dark%22%2C%22showSymbolLogo%22%3Atrue%2C%22displayMode%22%3A%22adaptive%22%2C%22isTransparent%22%3Atrue%7D"></iframe>
+        </div>
+        <figcaption><a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer">Ticker Tape by TradingView</a></figcaption>
+      </figure>
 
       <!-- ROW 1 -->
       <div class="grid">
