@@ -63,18 +63,25 @@ body {
     radial-gradient(ellipse 800px 700px at 50% 115%, rgba(255,255,255,0.035), transparent 60%);
   background-attachment: fixed;
 }
-.shell { display: flex; min-height: 100vh; padding-left: 88px; }
+.shell {
+  --sidebar-inset: 16px;
+  --sidebar-width: 84px;
+  --page-gutter: clamp(28px, 2.6vw, 56px);
+  display: flex;
+  min-height: 100vh;
+  padding-left: calc(var(--sidebar-inset) + var(--sidebar-width));
+}
 
 /* ---------- sidebar : floating glass rail ---------- */
 .sidebar {
-  --nav-item: clamp(26px, 8dvh, 40px);
-  --nav-gap: clamp(2px, 1dvh, 6px);
+  --nav-item: clamp(26px, 8dvh, 44px);
+  --nav-gap: clamp(3px, 1.2dvh, 9px);
   position: fixed;
   top: 50%;
-  left: 16px;
+  left: var(--sidebar-inset);
   transform: translateY(-50%);
   z-index: 12;
-  width: 72px;
+  width: var(--sidebar-width);
   border-radius: var(--radius-lg);
   background: linear-gradient(155deg, rgba(53,53,53,.72), rgba(18,18,18,.78));
   backdrop-filter: var(--blur);
@@ -85,7 +92,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: var(--nav-gap);
-  padding: clamp(5px, 2dvh, 12px) 0;
+  padding: clamp(6px, 2dvh, 16px) 0;
 }
 .sidebar .mark {
   width: var(--nav-item); height: var(--nav-item);
@@ -122,7 +129,7 @@ body {
   box-shadow: 0 1px 0 rgba(255,255,255,0.14) inset, 0 4px 14px -6px rgba(0,0,0,0.5);
 }
 .sidebar .icon-btn .tip {
-  position: absolute; left: 52px; top: 50%; transform: translateY(-50%);
+  position: absolute; left: calc(var(--nav-item) + 16px); top: 50%;
   background: rgba(28,28,30,0.92);
   backdrop-filter: blur(12px);
   color: var(--text-primary);
@@ -154,7 +161,7 @@ body {
 .main { flex: 1; min-width: 0; }
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 20px 32px 16px;
+  padding: 20px var(--page-gutter) 16px;
   position: sticky; top: 0; z-index: 4;
 }
 .search {
@@ -181,7 +188,7 @@ body {
   flex-shrink: 0;
 }
 
-.content { max-width: 1180px; margin: 0 auto; padding: 20px 32px 60px; }
+.content { padding: 20px var(--page-gutter) 60px; }
 
 .greet-row {
   display: flex; align-items: flex-end; justify-content: space-between;
@@ -280,9 +287,12 @@ body {
 /* ---------- grid / cards : glass surfaces ---------- */
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.25vw, 22px);
+  margin-bottom: clamp(14px, 1.25vw, 22px);
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  .overview-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .card {
   background: var(--bg-card);
@@ -351,7 +361,7 @@ body {
 .signal-breakdown-card .card-body{display:flex;align-items:center;min-height:210px}
 .signal-bar-chart{width:100%;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:12px 0}
 .signal-bar-item{min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
-.signal-bar-label{color:var(--text-secondary);font-size:12px;white-space:nowrap;text-align:center}
+.signal-bar-label{color:var(--text-secondary);font-size:12px;overflow-wrap:anywhere;text-align:center}
 .signal-bar-stage{height:180px;width:100%;position:relative;display:flex;align-items:flex-end;justify-content:center;background:transparent;box-shadow:none}
 .signal-bar-fill{display:block;width:clamp(22px,4vw,38px);height:var(--bar-height);border-radius:5px 5px 0 0;background:var(--bar-color);box-shadow:none;transition:height .4s var(--ease)}
 .signal-bar-value{position:absolute;bottom:calc(var(--bar-height) + 8px);left:0;right:0;text-align:center;font-size:14px;font-weight:650;color:var(--text-primary);font-variant-numeric:tabular-nums;transition:bottom .4s var(--ease)}
@@ -461,7 +471,7 @@ body {
 
 @media (max-width: 900px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
-  .shell { padding-left: 0; }
+  .shell { --page-gutter: 24px; padding-left: 0; }
   .sidebar { display: none; }
 }
 
@@ -809,7 +819,7 @@ html { overflow-x: hidden; }
 
       <!-- ROW 1 -->
       <p class="chart-note"><strong>Sinyal teknikal belum terbukti punya keunggulan yang konsisten.</strong> Forward test 20D per 9 Desember 2026 mencatat median Kandidat −10,4% sebelum audit data. Informasi ini bersifat riset dan bukan rekomendasi investasi.</p>
-      <div class="grid">
+      <div class="grid overview-summary-grid">
         <div class="card">
           <div class="card-head">
             <div class="label">
