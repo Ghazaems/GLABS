@@ -172,7 +172,10 @@ body {
   margin: -8px 0 20px;
 }
 .overview-ticker-strip {
+  --ticker-row-height: 44px;
+  --ticker-padding: 7px;
   overflow: hidden;
+  padding-block: var(--ticker-padding);
   background: linear-gradient(180deg, var(--bg-card-2), var(--bg-card));
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -180,11 +183,14 @@ body {
 .overview-ticker iframe {
   display: block;
   width: 100%;
-  height: 58px;
+  height: var(--ticker-row-height);
   border: 0;
 }
 @container (max-width: 769px) {
-  .overview-ticker iframe { height: 84px; }
+  .overview-ticker-strip {
+    --ticker-row-height: 72px;
+    --ticker-padding: 6px;
+  }
 }
 .overview-ticker figcaption {
   margin-top: 5px;
