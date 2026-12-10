@@ -63,15 +63,20 @@ body {
     radial-gradient(ellipse 800px 700px at 50% 115%, rgba(255,255,255,0.035), transparent 60%);
   background-attachment: fixed;
 }
-.shell { display: flex; min-height: 100vh; }
+.shell { display: flex; min-height: 100vh; padding-left: 88px; }
 
 /* ---------- sidebar : floating glass rail ---------- */
 .sidebar {
+  --nav-item: clamp(26px, 8dvh, 40px);
+  --nav-gap: clamp(2px, 1dvh, 6px);
+  position: fixed;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  z-index: 12;
   width: 72px;
-  flex-shrink: 0;
-  margin: 16px 0 16px 16px;
   border-radius: var(--radius-lg);
-  background: var(--bg-card);
+  background: linear-gradient(155deg, rgba(53,53,53,.72), rgba(18,18,18,.78));
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
   border: 1px solid var(--border);
@@ -79,20 +84,23 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 0;
+  gap: var(--nav-gap);
+  padding: clamp(5px, 2dvh, 12px) 0;
 }
 .sidebar .mark {
-  width: 36px; height: 36px;
+  width: var(--nav-item); height: var(--nav-item);
   display: flex; align-items: center; justify-content: center;
-  margin-bottom: 26px;
   border-radius: var(--radius-sm);
   background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
   border: 1px solid var(--border);
 }
 .sidebar .mark svg { width: 18px; height: 18px; stroke: var(--text-primary); }
-.sidebar nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.sidebar nav { display: flex; flex-direction: column; gap: var(--nav-gap); }
 .sidebar .icon-btn {
-  width: 40px; height: 40px;
+  width: var(--nav-item); height: var(--nav-item);
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
   display: flex; align-items: center; justify-content: center;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
@@ -101,7 +109,13 @@ body {
   transition: background .16s var(--ease), color .16s var(--ease), transform .16s var(--ease);
 }
 .sidebar .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; }
-.sidebar .icon-btn:hover { background: var(--bg-hover); color: var(--text-secondary); transform: translateY(-1px); }
+.sidebar .icon-btn:is(:hover, :focus-visible) {
+  background: var(--bg-hover);
+  border-color: var(--border);
+  color: var(--text-primary);
+  transform: translateX(2px);
+}
+.sidebar .icon-btn:focus-visible { outline: 2px solid var(--text-secondary); outline-offset: 2px; }
 .sidebar .icon-btn.active {
   background: rgba(255,255,255,0.12);
   color: var(--text-primary);
@@ -119,14 +133,21 @@ body {
   border: 1px solid var(--border);
   z-index: 5;
 }
-.sidebar .icon-btn:hover .tip { opacity: 1; transform: translateY(-50%) translateX(0); }
-.sidebar .foot { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sidebar .icon-btn:is(:hover, :focus-visible) .tip { opacity: 1; transform: translateY(-50%) translateX(0); }
+.sidebar .foot { display: flex; flex-direction: column; align-items: center; gap: var(--nav-gap); }
 .sidebar .workspace {
-  width: 40px; height: 40px; border-radius: var(--radius-sm);
+  width: var(--nav-item); height: var(--nav-item); border-radius: var(--radius-sm);
   background: var(--bg-card-2); border: 1px solid var(--border);
   display: flex; align-items: center; justify-content: center;
   font-size: 11px; color: var(--text-secondary); font-weight: 600;
   letter-spacing: 0.02em;
+}
+@media (max-height: 320px) {
+  .sidebar { max-height: calc(100dvh - 16px); overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .icon-btn, .sidebar .icon-btn .tip { transition: none; }
+  .sidebar .icon-btn:is(:hover, :focus-visible) { transform: none; }
 }
 
 /* ---------- main ---------- */
@@ -440,6 +461,7 @@ body {
 
 @media (max-width: 900px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
+  .shell { padding-left: 0; }
   .sidebar { display: none; }
 }
 
@@ -712,27 +734,27 @@ html { overflow-x: hidden; }
     <div class="mark">
       <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" stroke-linecap="round"/></svg>
     </div>
-    <nav>
-      <div class="icon-btn active" id="nav-overview" onclick="showView('overview')">
+    <nav aria-label="Navigasi utama">
+      <button type="button" class="icon-btn active" id="nav-overview" aria-label="Overview" aria-current="page" onclick="showView('overview')">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         <span class="tip">Overview</span>
-      </div>
-      <div class="icon-btn" id="nav-screener" onclick="showView('screener')">
+      </button>
+      <button type="button" class="icon-btn" id="nav-screener" aria-label="Screener" onclick="showView('screener')">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-9"/><path d="M14 7h6v6"/></svg>
         <span class="tip">Screener</span>
-      </div>
-      <div class="icon-btn" id="nav-watchlist" onclick="showView('watchlist')">
+      </button>
+      <button type="button" class="icon-btn" id="nav-watchlist" aria-label="Watchlist" onclick="showView('watchlist')">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><rect x="7" y="12" width="2.5" height="5"/><rect x="11.5" y="8" width="2.5" height="9"/><rect x="16" y="10" width="2.5" height="7"/></svg>
         <span class="tip">Watchlist</span>
-      </div>
-      <div class="icon-btn" id="nav-riwayat" onclick="showView('riwayat')">
+      </button>
+      <button type="button" class="icon-btn" id="nav-riwayat" aria-label="Volatilitas" onclick="showView('riwayat')">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
         <span class="tip">Volatilitas</span>
-      </div>
-      <div class="icon-btn" id="nav-laporan" onclick="showView('laporan')">
+      </button>
+      <button type="button" class="icon-btn" id="nav-laporan" aria-label="Laporan" onclick="showView('laporan')">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
         <span class="tip">Laporan</span>
-      </div>
+      </button>
       <button class="icon-btn" id="nav-rotation" onclick="showView('rotation')" aria-label="Rotasi Sektor">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7a9 9 0 0 0-15-2L2 8m0-5v5h5M4 17a9 9 0 0 0 15 2l3-3m0 5v-5h-5"/></svg>
         <span class="tip">Rotasi Sektor</span>
@@ -780,7 +802,7 @@ html { overflow-x: hidden; }
       <figure class="overview-ticker">
         <div class="overview-ticker-strip">
           <iframe title="Pergerakan pasar dari TradingView" referrerpolicy="no-referrer"
-            src="https://www.tradingview-widget.com/embed-widget/ticker-tape/?locale=en#%7B%22symbols%22%3A%5B%7B%22proName%22%3A%22FOREXCOM%3ASPXUSD%22%7D%2C%7B%22proName%22%3A%22BITSTAMP%3ABTCUSD%22%7D%2C%7B%22proName%22%3A%22CMCMARKETS%3AGOLD%22%7D%2C%7B%22proName%22%3A%22IDX%3ACOMPOSITE%22%7D%2C%7B%22proName%22%3A%22FX_IDC%3AIDRUSD%22%7D%2C%7B%22proName%22%3A%22SPREADEX%3ANIKKEI%22%7D%5D%2C%22colorTheme%22%3A%22dark%22%2C%22showSymbolLogo%22%3Atrue%2C%22displayMode%22%3A%22adaptive%22%2C%22isTransparent%22%3Atrue%7D"></iframe>
+            src="https://www.tradingview-widget.com/embed-widget/ticker-tape/?locale=id#%7B%22symbols%22%3A%5B%7B%22proName%22%3A%22FOREXCOM%3ASPXUSD%22%7D%2C%7B%22proName%22%3A%22BITSTAMP%3ABTCUSD%22%7D%2C%7B%22proName%22%3A%22CMCMARKETS%3AGOLD%22%7D%2C%7B%22proName%22%3A%22IDX%3ACOMPOSITE%22%7D%2C%7B%22proName%22%3A%22FX_IDC%3AUSDIDR%22%7D%2C%7B%22proName%22%3A%22SPREADEX%3ANIKKEI%22%7D%5D%2C%22colorTheme%22%3A%22dark%22%2C%22showSymbolLogo%22%3Atrue%2C%22displayMode%22%3A%22adaptive%22%2C%22isTransparent%22%3Atrue%7D"></iframe>
         </div>
         <figcaption><a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer">Ticker Tape by TradingView</a></figcaption>
       </figure>
@@ -2180,6 +2202,9 @@ function openOverviewList(kind) {
 }
 
 function showView(name) {
+  const currentNav = document.querySelector('.sidebar [aria-current="page"]');
+  currentNav?.removeAttribute('aria-current');
+  document.getElementById(`nav-${name}`)?.setAttribute('aria-current', 'page');
   document.getElementById("view-radar").style.display = name === "radar" ? "" : "none";
   document.getElementById("nav-radar").classList.toggle("active", name === "radar");
   if (name === "radar") window.GLABSRadar?.open(currentStyle);
