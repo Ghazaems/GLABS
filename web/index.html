@@ -612,11 +612,6 @@ body {
 .donut-wrap svg { width: 100%; height: 100%; }
 .donut-center-pct { font-size: 25px; font-weight: 700; fill: var(--text-primary); letter-spacing: -0.02em; }
 .donut-center-label { font-size: 10.5px; fill: var(--text-muted); letter-spacing: 0.03em; }
-.donut-legend { display: flex; gap: 16px; margin-top: 12px; font-size: 12px; color: var(--text-secondary); }
-.donut-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.donut-legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-.donut-legend i.win { background: var(--success); }
-.donut-legend i.loss { background: var(--danger); }
 
 
 /* ---------- Volatility projection chart ---------- */
@@ -791,6 +786,7 @@ html { overflow-x: hidden; }
       </figure>
 
       <!-- ROW 1 -->
+      <p class="chart-note"><strong>Sinyal teknikal belum terbukti punya keunggulan yang konsisten.</strong> Forward test 20D per 9 Desember 2026 mencatat median Kandidat −10,4% sebelum audit data. Informasi ini bersifat riset dan bukan rekomendasi investasi.</p>
       <div class="grid">
         <div class="card">
           <div class="card-head">
@@ -824,7 +820,7 @@ html { overflow-x: hidden; }
             </div>
           </div>
           <div class="card-body">
-            <div class="signal-bar-chart" id="signal-bar-chart" role="img" aria-label="Distribusi jumlah sinyal beli, pantau, dan jual">
+            <div class="signal-bar-chart" id="signal-bar-chart" role="img" aria-label="Distribusi Kandidat, Pantau, dan Hindari/Lemah">
               <span class="gl-loading gl-loading-bar" role="status" aria-label="Memuat jumlah sinyal…"><span class="gl-loading-art" aria-hidden="true"><div class="gl-loading-bars"><i style="height:35%"></i><i style="height:68%"></i><i style="height:52%"></i><i style="height:85%"></i><i style="height:42%"></i><i style="height:73%"></i><i style="height:61%"></i><i style="height:94%"></i><i style="height:49%"></i><i style="height:76%"></i></div></span><span class="gl-loading-label" aria-hidden="true"><span style="--char-delay:0.0000s;--char-pause:1.05s">M</span><span style="--char-delay:0.0476s;--char-pause:1.05s">e</span><span style="--char-delay:0.0952s;--char-pause:1.05s">m</span><span style="--char-delay:0.1429s;--char-pause:1.05s">u</span><span style="--char-delay:0.1905s;--char-pause:1.05s">a</span><span style="--char-delay:0.2381s;--char-pause:1.05s">t</span><span style="--char-delay:0.2857s;--char-pause:1.05s"> </span><span style="--char-delay:0.3333s;--char-pause:1.05s">j</span><span style="--char-delay:0.3810s;--char-pause:1.05s">u</span><span style="--char-delay:0.4286s;--char-pause:1.05s">m</span><span style="--char-delay:0.4762s;--char-pause:1.05s">l</span><span style="--char-delay:0.5238s;--char-pause:1.05s">a</span><span style="--char-delay:0.5714s;--char-pause:1.05s">h</span><span style="--char-delay:0.6190s;--char-pause:1.05s"> </span><span style="--char-delay:0.6667s;--char-pause:1.05s">s</span><span style="--char-delay:0.7143s;--char-pause:1.05s">i</span><span style="--char-delay:0.7619s;--char-pause:1.05s">n</span><span style="--char-delay:0.8095s;--char-pause:1.05s">y</span><span style="--char-delay:0.8571s;--char-pause:1.05s">a</span><span style="--char-delay:0.9048s;--char-pause:1.05s">l</span><span style="--char-delay:0.9524s;--char-pause:1.05s">…</span></span></span>
             </div>
           </div>
@@ -916,16 +912,14 @@ html { overflow-x: hidden; }
         <div class="greet-row">
           <div class="greet">
             <h1>Laporan <em>Performa</em></h1>
-            <p id="laporan-sub">Memuat hasil backtest &amp; forward test...</p>
+            <p id="laporan-sub">Return bersih dan korelasi skor pada horizon 5, 20, dan 60 hari bursa.</p>
           </div>
         </div>
 
         <div class="explain-card">
-          <b>Backtest</b> menguji formula skor ke data harga <b>historis</b> (instan, simulasi).
-          <b>Forward test</b> mengukur sinyal yang <b>benar-benar muncul</b> dari cron job harian,
-          dibandingkan harga <b>nyata</b> setelah waktu berjalan — bukan simulasi. Keduanya melihat
-          hasil <b>20 hari bursa</b> setelah sinyal muncul. Ini bukan jaminan masa depan, tapi cara
-          mengukur apakah skor yang dihasilkan sistem ini masuk akal atau tidak.
+          <b>Backtest</b> mensimulasikan sinyal pada data historis. <b>Forward test</b> menghitung hasil hipotetis dari sinyal tersimpan.
+          Ringkasan utama fokus pada <b>Kandidat 20D</b>. Tabel per kategori menunjukkan return posisi beli hipotetis, termasuk untuk kategori Hindari/Lemah.
+          <b>Data masih dalam audit</b> karena ada return ekstrem dan sampel yang waktu simpannya melewati asumsi waktu entry.
         </div>
 
         <!-- ===== GRUP 1: BACKTEST ===== -->
@@ -947,7 +941,7 @@ html { overflow-x: hidden; }
         <div class="report-group">
           <div class="report-group-head">
             <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-            <h2>Forward Test <span>&middot; hasil nyata, real-time</span></h2>
+            <h2>Forward Test <span>&middot; evaluasi sinyal tersimpan</span></h2>
           </div>
           <div class="report-summary-row">
             <div class="donut-wrap" id="forward-donut"></div>
@@ -961,7 +955,7 @@ html { overflow-x: hidden; }
             <div class="report-group-head" style="justify-content:space-between; margin-bottom:12px">
               <span style="display:flex; align-items:center; gap:8px">
                 <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M4 15l4-6 4 3 4-8 4 5"/></svg>
-                <h2 style="font-size:14.5px">Uji Signifikansi <span>&middot; dari data nyata forward test</span></h2>
+                <h2 style="font-size:14.5px">IC Forward Test <span>&middot; statistik deskriptif</span></h2>
               </span>
               <select id="forward-ic-horizon-select" style="background:var(--bg-card-2); color:var(--text-primary); border:1px solid var(--border); border-radius:6px; padding:4px 8px; font-size:12px;"></select>
             </div>
@@ -1104,6 +1098,11 @@ html { overflow-x: hidden; }
 <script>
 const PHASE_LABEL = { A: "Fase A", B: "Fase B", C: "Fase C", D: "Fase D", E: "Fase E" };
 const TREND_LABEL = { uptrend: "Uptrend", downtrend: "Downtrend", sideways: "Sideways", insufficient_data: "Data kurang" };
+const SIGNAL_LABEL = { beli: "Kandidat", pantau: "Pantau", jual: "Hindari/Lemah" };
+function signalDisplayLabel(signal) {
+  return Object.hasOwn(SIGNAL_LABEL, signal) ? SIGNAL_LABEL[signal] : "—";
+}
+window.glabsSignalLabel = signalDisplayLabel;
 const VWAP_SIGNAL_LABEL = { BUY: "BUY", HOLD: "HOLD", WAIT: "WAIT", REDUCE: "REDUCE", EXIT: "EXIT", AVOID: "AVOID" };
 const VWAP_SIGNAL_DESCRIPTION = {
   BUY: "Momentum bullish dan baru muncul trigger entry.",
@@ -1521,7 +1520,7 @@ function renderScreenerTable(rows) {
         <td title="${escapeHtml((r.vwap_analysis?.reasons || []).join(" "))}">${vwapBadge(r.vwap_signal)}</td>
         <td>${r[csKey]?.relative_strength_trend === "outperforming" ? "Outperform" : r[csKey]?.relative_strength_trend === "underperforming" ? "Underperform" : "-"}</td>
         <td class="num" style="font-weight:600;">${r[scoreKey]}</td>
-        <td><span class="badge ${r[signalKey]}">${r[signalKey].charAt(0).toUpperCase()+r[signalKey].slice(1)}</span></td>
+        <td><span class="badge ${r[signalKey]}">${signalDisplayLabel(r[signalKey])}</span></td>
       </tr>`;
   }).join("");
 }
@@ -2046,9 +2045,9 @@ function renderStyleDependent(style) {
   const sc = { beli: 0, pantau: 0, jual: 0 };
   styleRows.forEach(r => { sc[r[signalKey]] += 1; });
   const signalBars = [
-    { key:"beli", label:"Beli", color:"var(--success)" },
+    { key:"beli", label:signalDisplayLabel("beli"), color:"var(--success)" },
     { key:"pantau", label:"Pantau", color:"var(--warning)" },
-    { key:"jual", label:"Jual", color:"var(--danger)" },
+    { key:"jual", label:signalDisplayLabel("jual"), color:"var(--danger)" },
   ];
   const maximumSignalCount = Math.max(...signalBars.map(item => sc[item.key]), 1);
   document.getElementById("signal-bar-chart").innerHTML = signalBars.map(item => {
@@ -2077,7 +2076,7 @@ function renderStyleDependent(style) {
         return `
           <div class="wl-row" role="button" tabindex="0" onclick="openTickerAnalysis('${r.ticker}')" onkeydown="if(event.key==='Enter' || event.key===' '){event.preventDefault();openTickerAnalysis('${r.ticker}')}">
             <span class="t">${r.ticker} <span class="s">${fmtNum(r.last_close)}</span>${freshnessLabel(r)}</span>
-            <span class="badge ${sig}">${sig.charAt(0).toUpperCase()+sig.slice(1)}</span>
+            <span class="badge ${sig}">${signalDisplayLabel(sig)}</span>
           </div>`;
       }).join("")
     : `<div class="vwap-meta">${waitingMessage}</div>`;
@@ -2154,7 +2153,6 @@ function setStyle(style) {
 loadDashboard();
 
 // ---------- Laporan (backtest + forward test, 2 grup terpisah) ----------
-const SIGNAL_LABEL = { beli: "Beli", pantau: "Pantau", jual: "Jual" };
 const REPORT_HORIZON = 20; // sesuai kesepakatan: pie chart pakai horizon 20 hari bursa
 let reportLoaded = false;
 
@@ -2226,25 +2224,28 @@ function renderDonut(containerId, winPct, totalSampel) {
 
   el.innerHTML = `
     <svg viewBox="0 0 148 148">
-      <circle cx="74" cy="74" r="${r}" fill="none" stroke="var(--danger-bg)" stroke-width="14"/>
-      <circle cx="74" cy="74" r="${r}" fill="none" stroke="var(--success)" stroke-width="14"
+      <circle cx="74" cy="74" r="${r}" fill="none" stroke="var(--border)" stroke-width="14"/>
+      ${winPct > 0 ? `<circle cx="74" cy="74" r="${r}" fill="none" stroke="var(--success)" stroke-width="14"
         stroke-dasharray="${winLen} ${circumference}" stroke-linecap="round"
-        transform="rotate(-90 74 74)"/>
+        transform="rotate(-90 74 74)"/>` : ""}
       <text x="74" y="70" text-anchor="middle" class="donut-center-pct">${winPct}%</text>
-      <text x="74" y="90" text-anchor="middle" class="donut-center-label">WIN RATE</text>
+      <text x="74" y="90" text-anchor="middle" class="donut-center-label">SAMPEL UNTUNG</text>
     </svg>`;
 }
 
-/** Gabungkan semua kategori sinyal (beli+pantau+jual) di 1 horizon jadi 1 angka winrate. */
-function computeCombinedWinrate(bySignalAtHorizon) {
-  if (!bySignalAtHorizon || !bySignalAtHorizon.length) return { winPct: null, totalSampel: 0, totalWin: 0 };
-  let totalSampel = 0, totalWin = 0;
-  bySignalAtHorizon.forEach((r) => {
-    totalSampel += r.jumlah_sampel;
-    totalWin += Math.round((r.persen_untung / 100) * r.jumlah_sampel);
-  });
-  const winPct = totalSampel > 0 ? Math.round((totalWin / totalSampel) * 100) : null;
-  return { winPct, totalSampel, totalWin };
+function renderCandidateReport(prefix, bySignal, generatedAt) {
+  const row = (bySignal[String(REPORT_HORIZON)] || []).find(item => item.signal === "beli");
+  const count = Number.isInteger(row?.jumlah_sampel) && row.jumlah_sampel > 0 ? row.jumlah_sampel : 0;
+  const winPct = count && Number.isFinite(row.persen_untung) && row.persen_untung >= 0 && row.persen_untung <= 100
+    ? row.persen_untung : null;
+  renderDonut(`${prefix}-donut`, winPct, count);
+  const target = document.getElementById(`${prefix}-summary-text`);
+  const date = new Date(generatedAt);
+  const dateText = Number.isNaN(date.getTime()) ? "tanggal publikasi belum diketahui" :
+    `dipublikasikan ${date.toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })} WIB`;
+  target.textContent = count
+    ? `Kandidat ${REPORT_HORIZON}D · median ${fmtPct(row.median_return_pct)} · ${winPct === null ? "persen untung belum tersedia" : `${winPct}% untung`} · ${count.toLocaleString("id-ID")} sampel · ${dateText}.`
+    : `Belum ada sampel Kandidat matang untuk ${REPORT_HORIZON}D.`;
 }
 
 const SCORE_QUARTILE_LABELS = ["Skor sangat rendah", "Skor rendah", "Skor sedang", "Skor tinggi"];
@@ -2259,9 +2260,9 @@ function plainScoreLabel(i, total) {
 }
 
 function buildHorizonGridHtml(bySignal, horizons, opts) {
-  const returnKey = (opts && opts.returnKey) || "rata_rata_return_pct";
+  const returnKey = (opts && opts.returnKey) || "median_return_pct";
   const winKey = (opts && opts.winKey) || "persen_untung";
-  const label = (opts && opts.label) || "rata-rata";
+  const label = (opts && opts.label) || "median";
 
   let html = `
     <div class="section-title">
@@ -2281,7 +2282,8 @@ function buildHorizonGridHtml(bySignal, horizons, opts) {
           <span class="badge ${r.signal}">${SIGNAL_LABEL[r.signal] || r.signal}</span>
           <span class="stats">
             <b>${fmtPct(r[returnKey])}</b> ${label}<br/>
-            <span class="muted">${r.jumlah_sampel} sampel &middot; ${r[winKey]}% untung</span>
+            <span class="muted">${r.jumlah_sampel} sampel &middot; ${Number.isFinite(r[winKey]) ? `${r[winKey]}% untung` : "persen untung belum tersedia"}</span>
+            ${opts ? "" : `<br/><span class="muted">Mean ${fmtPct(r.rata_rata_return_pct)}</span>`}
           </span>
         </div>`;
     });
@@ -2307,7 +2309,6 @@ async function loadBacktestReport() {
     return;
   }
 
-  const genDate = new Date(data.generated_at).toLocaleString("id-ID");
   const horizons = data.horizons_hari_bursa || [];
   const bySignal = data.by_signal || {};
   const byQuartile = data.by_score_quartile || {};
@@ -2315,40 +2316,31 @@ async function loadBacktestReport() {
   const hasExcess = Object.values(bySignal).some(rows => rows.some(r => "rata_rata_excess_return_pct" in r));
   const bsOpts = hasExcess
     ? { returnKey: "rata_rata_excess_return_pct", winKey: "persen_untung_excess", label: "excess" }
-    : { returnKey: "rata_rata_return_pct", winKey: "persen_untung", label: "rata-rata" };
+    : undefined;
 
-  const { winPct, totalSampel, totalWin } = computeCombinedWinrate(bySignal[String(REPORT_HORIZON)]);
-  renderDonut("backtest-donut", winPct, totalSampel);
-  const tickerCount = Number(data.ticker_count);
-  const tickerText = Number.isFinite(tickerCount) && tickerCount > 0
-    ? ` &middot; ${tickerCount} ticker`
-    : "";
-  document.getElementById("backtest-summary-text").innerHTML =
-    `Dari <b>${totalSampel}</b> sampel sinyal (semua kategori, horizon ${REPORT_HORIZON} hari bursa),
-    <b>${totalWin}</b> di antaranya profit dan <b>${totalSampel - totalWin}</b> rugi.
-    Total ${data.total_sampel} sampel &middot; periode ${data.period}${tickerText}
-    &middot; digenerate ${genDate}.
-    <div class="donut-legend"><span><i class="win"></i>Profit</span><span><i class="loss"></i>Rugi</span></div>`;
+  renderCandidateReport("backtest", bySignal, data.generated_at);
 
-  const quartileReturnKey = hasExcess ? "rata_rata_excess_return_pct" : "rata_rata_return_pct";
+  const quartileReturnKey = hasExcess ? "rata_rata_excess_return_pct" : "median_return_pct";
   let quartileHtml = `
     <div class="section-title">
       <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>
-      Performa per rentang skor${hasExcess ? " (excess return vs IHSG)" : ""} (rendah &rarr; tinggi)
+      Performa per rentang skor${hasExcess ? " (excess return vs IHSG)" : " (median return bersih)"} (rendah &rarr; tinggi)
     </div>
     <div class="qcard"><table class="qtable"><thead><tr><th title="Arahkan kursor ke tiap baris untuk lihat rentang skor asli">Kelompok skor</th>`;
   horizons.forEach((h) => { quartileHtml += `<th class="num">${h} hari</th>`; });
-  quartileHtml += `<th class="num">Jumlah sampel</th></tr></thead><tbody>`;
+  quartileHtml += `</tr></thead><tbody>`;
 
-  const firstHorizonRows = byQuartile[String(horizons[0])] || [];
+  const scoreRange = row => String(row.kelompok_skor || row.rentang_skor || "");
+  const lowerBound = row => Number(scoreRange(row).slice(1).split(",")[0]);
+  const firstHorizonRows = [...(byQuartile[String(horizons[0])] || [])].sort((a, b) => lowerBound(a) - lowerBound(b));
   firstHorizonRows.forEach((row, i) => {
     const label = plainScoreLabel(i, firstHorizonRows.length);
-    quartileHtml += `<tr><td title="Rentang skor asli: ${row.rentang_skor}">${label}</td>`;
+    quartileHtml += `<tr><td title="Rentang skor asli: ${escapeHtml(scoreRange(row))}">${label}</td>`;
     horizons.forEach((h) => {
-      const r = (byQuartile[String(h)] || [])[i];
-      quartileHtml += `<td class="num">${r ? fmtPct(r[quartileReturnKey]) : "-"}</td>`;
+      const r = (byQuartile[String(h)] || []).find(item => scoreRange(item) === scoreRange(row));
+      quartileHtml += `<td class="num">${r ? `${fmtPct(r[quartileReturnKey])}<br><small>${r.jumlah_sampel} sampel</small>` : "-"}</td>`;
     });
-    quartileHtml += `<td class="num">${firstHorizonRows[i].jumlah_sampel}</td></tr>`;
+    quartileHtml += `</tr>`;
   });
   quartileHtml += `</tbody></table></div>`;
 
@@ -2416,18 +2408,10 @@ async function loadForwardReport() {
     return;
   }
 
-  const genDate = new Date(data.generated_at).toLocaleString("id-ID");
   const horizons = data.horizons_hari_bursa || [];
   const bySignal = data.by_signal || {};
 
-  const { winPct, totalSampel, totalWin } = computeCombinedWinrate(bySignal[String(REPORT_HORIZON)]);
-  renderDonut("forward-donut", winPct, totalSampel);
-  document.getElementById("forward-summary-text").innerHTML =
-    `Dari <b>${totalSampel}</b> sampel sinyal nyata yang sudah matang (semua kategori, horizon
-    ${REPORT_HORIZON} hari bursa), <b>${totalWin}</b> di antaranya profit dan
-    <b>${totalSampel - totalWin}</b> rugi. Total sampel terdaftar: ${data.total_sampel_terdaftar}
-    (${data.total_sampel_matang} sudah matang) &middot; digenerate ${genDate}.
-    <div class="donut-legend"><span><i class="win"></i>Profit</span><span><i class="loss"></i>Rugi</span></div>`;
+  renderCandidateReport("forward", bySignal, data.generated_at);
 
   const detailRows = data.detail_terbaru || [];
   let detailHtml = `
@@ -2496,12 +2480,13 @@ function renderForwardICSummary(bodyId, selectId, data) {
   const cards = entries.map(([key, item]) => {
     const horizon = key.toUpperCase();
     const mean = item?.mean;
-    const headline = mean === null || mean === undefined
+    const hasIC = Number.isFinite(mean);
+    const headline = !hasIC
       ? "Data belum cukup"
       : mean > 0 ? "Indikasi arah positif" : mean < 0 ? "Indikasi arah terbalik" : "Belum ada arah";
-    const conclusion = mean === null || mean === undefined
+    const conclusion = !hasIC
       ? "Belum cukup tanggal lintas saham untuk menarik kesimpulan."
-      : "Ini masih indikasi forward test; tunggu sampel dan uji signifikansi lengkap sebelum dipakai.";
+      : `Mean IC ${mean.toFixed(4)} · median IC ${Number.isFinite(item.median) ? item.median.toFixed(4) : "—"} · ${Number.isInteger(item.days) ? item.days : "—"} tanggal. Validasi signifikansi masih diperlukan.`;
     return verdictCard({
       style: "Forward",
       horizon,
@@ -2522,10 +2507,10 @@ function renderForwardICSummary(bodyId, selectId, data) {
 <div class="toast" id="toast" role="status"></div>
 <script src="ihsg-card.js"></script>
 <script src="activity.js"></script>
-<script src="cockpit.js?v=3"></script>
+<script src="cockpit.js?v=4"></script>
 <script src="rotation-core.js"></script>
 <script src="rotation.js"></script>
-<script src="radar.js"></script>
+<script src="radar.js?v=2"></script>
 
 <div id="support-backdrop" class="support-backdrop" hidden aria-hidden="true"></div>
 <dialog id="support-dialog" class="glabs-support" aria-modal="true" aria-labelledby="support-title" aria-describedby="support-description">

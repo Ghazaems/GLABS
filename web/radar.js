@@ -6,6 +6,8 @@
   const labels={risk:"Risiko naik",opportunity:"Membaik",watch:"Pantau"};
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const root=()=>document.getElementById("radar-root");
+  const compositeLabels={Beli:"Kandidat",Jual:"Hindari/Lemah"};
+  const displaySignal=(event,value)=>event.kind==="composite"&&Object.hasOwn(compositeLabels,value)?compositeLabels[value]:value;
   function groups(events) {
     const map=new Map();
     for(const e of events){
@@ -20,7 +22,7 @@
       (!state.query||r.ticker.toLowerCase().includes(state.query.toLowerCase())))
       .map(r=>({...r,primary:state.filter==="all"?r.primary:r.events.find(e=>e.group===state.filter)}));
   }
-  function transition(e){return '<div class="radar-change"><span>'+esc(e.kind==="composite"?"Komposit":e.kind==="rotation"?"Rotasi":e.kind==="vwap_focus"?"Kondisi VWAP":"Full VWAP")+'</span><span>'+esc(e.before)+'</span><span aria-label="berubah menjadi">→</span><b>'+esc(e.after)+'</b></div>';}
+  function transition(e){return '<div class="radar-change"><span>'+esc(e.kind==="composite"?"Komposit":e.kind==="rotation"?"Rotasi":e.kind==="vwap_focus"?"Kondisi VWAP":"Full VWAP")+'</span><span>'+esc(displaySignal(e,e.before))+'</span><span aria-label="berubah menjadi">→</span><b>'+esc(displaySignal(e,e.after))+'</b></div>';}
   function card(r) {
     const p=r.primary;
     const mixed=r.events.some(e=>e.group==="risk")&&r.events.some(e=>e.group==="opportunity");
@@ -79,7 +81,7 @@
     const list=groups(d.modes[state.style].events).slice(0,3);
     el.innerHTML='<p class="radar-note">'+esc(styles[state.style])+' · '+esc(d.market_data_date)+(d.previous_session?' vs '+esc(d.previous_session):'')+'</p>'+
       (d.comparison_status!=="ready"?'<p class="radar-note">Pembanding valid belum tersedia; tidak ada sinyal baru yang diasumsikan.</p>':
-       list.length?'<div class="radar-home-grid">'+list.map(r=>'<button class="radar-home-item" data-radar-ticker="'+esc(r.ticker)+'"><strong>'+esc(r.ticker)+'</strong><span>'+esc(r.primary.title)+'</span><small>'+esc(r.primary.before)+' → '+esc(r.primary.after)+'</small></button>').join("")+'</div>':'<p class="radar-note">Tidak ada perubahan '+esc(styles[state.style])+'. Bukan berarti tidak ada sinyal aktif.</p>');
+       list.length?'<div class="radar-home-grid">'+list.map(r=>'<button class="radar-home-item" data-radar-ticker="'+esc(r.ticker)+'"><strong>'+esc(r.ticker)+'</strong><span>'+esc(r.primary.title)+'</span><small>'+esc(displaySignal(r.primary,r.primary.before))+' → '+esc(displaySignal(r.primary,r.primary.after))+'</small></button>').join("")+'</div>':'<p class="radar-note">Tidak ada perubahan '+esc(styles[state.style])+'. Bukan berarti tidak ada sinyal aktif.</p>');
     el.querySelectorAll("[data-radar-ticker]").forEach(b=>b.onclick=()=>{
       state.scope="timeframe";state.filter="all";state.query=b.dataset.radarTicker;
       if(window.showView)window.showView("radar");
