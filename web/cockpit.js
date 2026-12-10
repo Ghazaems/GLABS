@@ -1,5 +1,5 @@
 (() => {
-  const state = { data: null, ticker: null, mode: "wyckoff", layers: {wyckoff:true,trend:true,vwap:true} };
+  const state = { data: null, ticker: null, mode: "wyckoff", chartView: "price", layers: {wyckoff:true,trend:true,vwap:true} };
   const descriptions = {
     SC: "Selling Climax: tekanan jual ekstrem dengan volume besar; sering menjadi awal penghentian tren turun.",
     BC: "Buying Climax: euforia beli ekstrem; waspadai berakhirnya tren naik.",
@@ -177,24 +177,54 @@
     }).join('')+'</div>';
   }
 
+  function renderPrice(message = '') {
+    const ticker = state.ticker;
+    const symbol = 'IDX:' + ticker;
+    const url = new URL('https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=en');
+    url.hash = encodeURIComponent(JSON.stringify({symbol, interval:'D', timezone:'Asia/Jakarta', theme:'dark', style:'1', autosize:true, allow_symbol_change:false, hide_side_toolbar:true}));
+    const chartLink = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(symbol);
+    document.getElementById('analysis-content').innerHTML = `<div class="drawer-shell">
+      <div class="drawer-top"><h2 class="drawer-title">${esc(ticker)}</h2><button class="close-btn" aria-label="Tutup">×</button></div>
+      <div class="ticker-strip">${tickerButtons()}</div>
+      <div class="chart-wrap">
+        <div class="chart-toolbar"><b>Harga · TradingView</b><button type="button" class="chart-layer-toggle" data-chart-view="technical">Lihat teknikal</button></div>
+        ${message ? `<p class="chart-note" role="status">${esc(message)}</p>` : ''}
+        <iframe class="drawer-tradingview" src="${esc(url.href)}" title="Chart harga ${esc(ticker)} dari TradingView" referrerpolicy="no-referrer"></iframe>
+        <a class="chart-note" href="${esc(chartLink)}" target="_blank" rel="noopener noreferrer">Buka ${esc(ticker)} di TradingView</a>
+      </div></div>`;
+    bindDrawer();
+  }
+
+  function tickerButtons() {
+    return state.data.watchlist.map(row => `<button type="button" class="ticker-chip ${row.ticker===state.ticker?'active':''}" data-ticker="${esc(row.ticker)}">${esc(row.ticker)}</button>`).join('');
+  }
+
   function render() {
     const stock=current();
-    const activityRecord=window.GlabsActivity.record(stock.ticker,state.data.market_data_date);
     const chartStock=stock;
     const priceDate=stock.last_price_date||stock.price_history?.at(-1)?.date||'tidak diketahui';
     const stale=!window.GlabsFreshness.isCurrent(stock,state.data);
     const isForecast=state.mode==='volatility'&&stock.volatility?.status==='ok';
     const chart=isForecast?makeVolatilityChart(stock):makeChart(chartStock);
-    const pct=Math.max(0,Math.min(100,(stock.score+100)/2));
-    document.getElementById('analysis-content').innerHTML=`<div class="drawer-shell"><div class="drawer-top"><div><div class="drawer-kicker">Decision-support cockpit · eksekusi manual</div><h2 class="drawer-title">${esc(stock.ticker)} <span style="color:var(--text-secondary)">${fmt(stock.last_close)}</span></h2><div class="drawer-sub">Skor ${stock.score} · komposit <span style="color:${colorForSignal(stock.signal)}">${esc(stock.signal.toUpperCase())}</span> · Full VWAP <span style="color:${colorForVwap(stock.vwap_signal)}">${esc(stock.vwap_signal||'WAIT')}</span> · data ${esc(priceDate)}${stale?' · <strong>TERTINGGAL · sinyal historis, bukan sesi terkini</strong>':''}</div></div><button class="close-btn" aria-label="Tutup">×</button></div><div class="ticker-strip">${state.data.watchlist.map(x=>`<button class="ticker-chip ${x.ticker===stock.ticker?'active':''}" data-ticker="${esc(x.ticker)}">${esc(x.ticker)}</button>`).join('')}</div><div class="chart-wrap"><div class="chart-toolbar"><b>${state.mode==='volatility'?'Forecast volatilitas':'Price structure'}</b><div class="chart-legend">${state.mode==='volatility'?'<span><i class="legend-dot" style="background:#4ade80"></i>Harga historis</span><span><i class="legend-dot" style="background:#60a5fa"></i>Band 95%</span>':'<span><i class="legend-dot" style="background:#4ade80"></i>Naik</span><span><i class="legend-dot" style="background:#f87171"></i>Turun</span>'+(state.layers.vwap?'<span><i class="legend-dot" style="background:#60a5fa"></i>VWAP 5D</span><span><i class="legend-dot" style="background:#a78bfa"></i>VWAP 20D</span><span><i class="legend-dot" style="background:#f59e0b"></i>VWAP 60D</span>':'')}</div></div>${!isForecast?layerControls():''}${chart.svg}${!isForecast?window.GlabsActivity.panel(stock,state.data.market_data_date):''}<div class="chart-note">${state.mode==='volatility'?'Band = rentang wajar 95%, bukan tebakan harga pasti.':(chart.isReal?'OHLC hasil screening otomatis.':'Histori harga asli tidak tersedia; tidak ada estimasi buatan.')}</div></div><div class="mode-tabs">${[['wyckoff','Wyckoff'],['trend','Trend'],['vwap','VWAP'],['strength','Vs IHSG'],['volatility','Volatilitas'],['score','Skor']].map(([k,l])=>`<button class="mode-tab ${state.mode===k?'active':''}" data-mode="${k}">${l}</button>`).join('')}</div><div class="analysis-grid">${modePanel(stock)}<div class="panel analysis-overall"><h3>SINYAL GABUNGAN</h3><div class="decision-box">${decisionText(stock)}</div><p class="analysis-risk-note">Sinyal tiap tab bisa berbeda. Keputusan akhir tetap perlu konfirmasi harga dan batas risiko.</p></div></div></div>`;
+    document.getElementById('analysis-content').innerHTML=`<div class="drawer-shell"><div class="drawer-top"><div><div class="drawer-kicker">Decision-support cockpit · eksekusi manual</div><h2 class="drawer-title">${esc(stock.ticker)} <span style="color:var(--text-secondary)">${fmt(stock.last_close)}</span></h2><div class="drawer-sub">Skor ${stock.score} · komposit <span style="color:${colorForSignal(stock.signal)}">${esc(stock.signal.toUpperCase())}</span> · Full VWAP <span style="color:${colorForVwap(stock.vwap_signal)}">${esc(stock.vwap_signal||'WAIT')}</span> · data ${esc(priceDate)}${stale?' · <strong>TERTINGGAL · sinyal historis, bukan sesi terkini</strong>':''}</div></div><button class="close-btn" aria-label="Tutup">×</button></div><div class="ticker-strip">${state.data.watchlist.map(x=>`<button class="ticker-chip ${x.ticker===stock.ticker?'active':''}" data-ticker="${esc(x.ticker)}">${esc(x.ticker)}</button>`).join('')}</div><div class="chart-wrap"><div class="chart-toolbar"><b>Teknikal · GLABS</b><button type="button" class="chart-layer-toggle" data-chart-view="price">Lihat harga TradingView</button></div><p class="chart-note">Sumber OHLC · ${esc(stock.price_source || 'Belum tercatat')}</p><div class="chart-toolbar"><b>${state.mode==='volatility'?'Forecast volatilitas':'Price structure'}</b><div class="chart-legend">${state.mode==='volatility'?'<span><i class="legend-dot" style="background:#4ade80"></i>Harga historis</span><span><i class="legend-dot" style="background:#60a5fa"></i>Band 95%</span>':'<span><i class="legend-dot" style="background:#4ade80"></i>Naik</span><span><i class="legend-dot" style="background:#f87171"></i>Turun</span>'+(state.layers.vwap?'<span><i class="legend-dot" style="background:#60a5fa"></i>VWAP 5D</span><span><i class="legend-dot" style="background:#a78bfa"></i>VWAP 20D</span><span><i class="legend-dot" style="background:#f59e0b"></i>VWAP 60D</span>':'')}</div></div>${!isForecast?layerControls():''}${chart.svg}${!isForecast?window.GlabsActivity.panel(stock,state.data.market_data_date):''}<div class="chart-note">${state.mode==='volatility'?'Band = rentang wajar 95%, bukan tebakan harga pasti.':(chart.isReal?'OHLC hasil screening otomatis.':'Histori harga asli tidak tersedia; tidak ada estimasi buatan.')}</div></div><div class="mode-tabs">${[['wyckoff','Wyckoff'],['trend','Trend'],['vwap','VWAP'],['strength','Vs IHSG'],['volatility','Volatilitas'],['score','Skor']].map(([k,l])=>`<button class="mode-tab ${state.mode===k?'active':''}" data-mode="${k}">${l}</button>`).join('')}</div><div class="analysis-grid">${modePanel(stock)}<div class="panel analysis-overall"><h3>SINYAL GABUNGAN</h3><div class="decision-box">${decisionText(stock)}</div><p class="analysis-risk-note">Sinyal tiap tab bisa berbeda. Keputusan akhir tetap perlu konfirmasi harga dan batas risiko.</p></div></div></div>`;
     bindDrawer();
   }
 
   function decisionText(s){if(!window.GlabsFreshness.isCurrent(s,state.data))return '<b>Sinyal historis.</b> Harga terakhir bukan sesi screening terkini atau tanggalnya belum terverifikasi. Jangan dipakai sebagai keputusan sesi hari ini.';if(s.signal==='beli')return '<b>Kandidat untuk dipantau.</b> Tunggu konfirmasi sebelum entry.';if(s.signal==='jual')return '<b>Risiko lebih dominan.</b> Evaluasi posisi dan batas risiko.';return '<b>Pantau dulu.</b> Belum ada dukungan indikator yang kuat.'}
-  function bindDrawer(){document.querySelectorAll('[data-layer-toggle]').forEach(b=>b.onclick=()=>{const key=b.dataset.layerToggle;if(Object.hasOwn(state.layers,key)){state.layers[key]=!state.layers[key];render()}});document.querySelector('.close-btn').onclick=close;document.querySelectorAll('.ticker-chip').forEach(b=>b.onclick=()=>{state.ticker=b.dataset.ticker;showSelected()});document.querySelectorAll('.mode-tab').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;render()})}
+  function bindDrawer(){
+    document.querySelectorAll('[data-layer-toggle]').forEach(b=>b.onclick=()=>{const key=b.dataset.layerToggle;if(Object.hasOwn(state.layers,key)){state.layers[key]=!state.layers[key];render()}});
+    document.querySelector('.close-btn').onclick=close;
+    document.querySelectorAll('.ticker-chip').forEach(b=>b.onclick=()=>open(b.dataset.ticker));
+    document.querySelectorAll('.mode-tab').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;render()});
+    document.querySelectorAll('[data-chart-view]').forEach(button=>button.onclick=()=>{
+      state.chartView=button.dataset.chartView;
+      showSelected();
+    });
+  }
   let detailRequest=0;
   async function showSelected(){
     const request=++detailRequest,ticker=state.ticker;
+    if(state.chartView==='price'){renderPrice();return;}
     const content=document.getElementById('analysis-content');
     if(window.GlabsData){
       content.innerHTML='<div class="panel"><button class="close-btn" aria-label="Tutup">×</button><p role="status">Memuat histori '+esc(ticker)+'…</p></div>';
@@ -202,8 +232,8 @@
       try{await window.GlabsData.detail(ticker);}
       catch(_){
         if(request!==detailRequest)return;
-        content.innerHTML='<div class="panel"><button class="close-btn" aria-label="Tutup">×</button><p>Histori belum dapat dimuat. Muat ulang halaman jika pembaruan data baru saja diterbitkan.</p></div>';
-        content.querySelector('.close-btn').onclick=close;
+        state.chartView='price';
+        renderPrice('Histori teknikal belum dapat dimuat. Tekan Lihat teknikal untuk mencoba lagi.');
         return;
       }
     }
@@ -214,16 +244,18 @@
   function open(ticker,mode){
     if(!state.data)return;
     state.ticker=ticker||state.data.watchlist[0]?.ticker;
+    if(!state.data.watchlist.some(row=>row.ticker===state.ticker))return;
+    state.chartView=mode&&mode!=='score'?'technical':'price';
     state.mode=mode==='activity'?'wyckoff':mode||'wyckoff';
     document.getElementById('analysis-drawer').classList.add('open');
     document.getElementById('drawer-backdrop').classList.add('open');
     document.getElementById('analysis-drawer').setAttribute('aria-hidden','false');
     showSelected();
   }
-  function close(){detailRequest++;document.getElementById('analysis-drawer').classList.remove('open');document.getElementById('drawer-backdrop').classList.remove('open');document.getElementById('analysis-drawer').setAttribute('aria-hidden','true')}
+  function close(){detailRequest++;document.getElementById('analysis-drawer').classList.remove('open');document.getElementById('drawer-backdrop').classList.remove('open');document.getElementById('analysis-drawer').setAttribute('aria-hidden','true');document.getElementById('analysis-content').replaceChildren()}
   function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
   function boot(data){state.data=data;document.querySelectorAll('.wl-row').forEach(row=>{const name=row.querySelector('.t')?.childNodes[0]?.textContent?.trim();if(data.watchlist.some(x=>x.ticker===name)){row.dataset.ticker=name;row.onclick=()=>open(name)}});const search=document.getElementById('ticker-search');search.onkeydown=e=>{if(e.key==='Enter'){const q=search.value.trim().toUpperCase();const found=data.watchlist.find(x=>x.ticker.includes(q));found?open(found.ticker,'score'):toast('Ticker belum ada di watchlist.')}};document.getElementById('drawer-backdrop').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});}
-  window.addEventListener('activity-ready',()=>{if(state.data&&document.getElementById('analysis-drawer').classList.contains('open'))render()});
+  window.addEventListener('activity-ready',()=>{if(state.chartView==='technical'&&document.querySelector('#analysis-content .mode-tabs'))render()});
   window.addEventListener('dashboard-ready',e=>boot(e.detail));
   if(window.dashboardData) boot(window.dashboardData);
 
