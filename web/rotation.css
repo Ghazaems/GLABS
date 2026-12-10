@@ -42,7 +42,6 @@
 @media(max-width:600px){#view-rotation .rotation-toolbar{gap:8px}.rotation-tabs button{padding:8px 10px}.rotation-panel{padding:14px}.rotation-quadrant{padding:12px}.rotation-quadrant strong{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.rotation-map .rotation-track{transition:none}}
 
-#nav-rotation{border:0;background:transparent}#nav-rotation.active{background:rgba(255,255,255,.12)}
 
 /* Reference flow, GLABS glass theme. */
 .rotation-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
