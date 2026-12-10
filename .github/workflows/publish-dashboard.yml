@@ -3,10 +3,16 @@ name: Publish GLABS Dashboard
 on:
   schedule:
     - cron: "45 14 * * 1-5" # 21:45 WIB, after the scheduled radar and Purbaya retries.
+    - cron: "13 15 * * 1-5" # 22:13 WIB retry. A current release marker skips deployment.
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Daily Stock Screening (500 Emiten IDX)"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: glabs-dashboard-release
@@ -14,14 +20,37 @@ concurrency:
 
 jobs:
   publish:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Check for screening data published outside the release window
+        id: late-screening
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCREENING_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          wib_time="$(TZ=Asia/Jakarta date +%H%M)"
+          if [[ "$wib_time" < 1610 || "$wib_time" > 2144 ]]; then
+            published="$(gh api --paginate \
+              "repos/$GITHUB_REPOSITORY/actions/runs/$SCREENING_RUN_ID/jobs?per_page=100" \
+              --jq '.jobs[] | select(.name == "Publish validated screening data" and .conclusion == "success") | .id')"
+            if [[ -n "$published" ]]; then
+              echo 'release=true' >> "$GITHUB_OUTPUT"
+            fi
+          fi
       - uses: actions/checkout@v4
+        if: github.event_name != 'workflow_run' || steps.late-screening.outputs.release == 'true'
         with:
           ref: main
           fetch-depth: 0
       - name: Publish pending dashboard data together
+        if: github.event_name != 'workflow_run' || steps.late-screening.outputs.release == 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"

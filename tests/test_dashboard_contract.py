@@ -23,41 +23,29 @@ class DashboardContractTests(unittest.TestCase):
             "Rolling VWAP 5/20/60",
             "vwap_signal",
             "vwap_analysis",
-            "vwap-signal-list",
-            "vwap-signal-row",
+            "sortScreener('vwap_signal')",
+            "vwapBadge(r.vwap_signal)",
         ):
             self.assertIn(marker, self.index)
 
     def test_html_preserves_all_six_vwap_signals(self):
         for signal in ("BUY", "HOLD", "WAIT", "REDUCE", "EXIT", "AVOID"):
-            self.assertIn(signal, self.index)
-        self.assertIn("vwap-signal-list", self.index)
-        self.assertIn("vwap-signal-row", self.index)
+            self.assertIn(f'{signal}: "{signal}"', self.index)
         self.assertNotIn("vwapDisplaySignal", self.index)
 
-    def test_vwap_card_uses_only_valid_vwap_ranking(self):
-        for marker in (
-            'r.vwap_analysis?.status === "ok"',
-            "compareVwapCandidates",
-            "VWAP_SIGNAL_PRIORITY",
-            "vwapRankMetrics",
-        ):
-            self.assertIn(marker, self.index)
-        self.assertNotIn("return priorityDiff || ((b.score", self.index)
-
-    def test_overview_uses_three_cards_and_hover_scrolling(self):
+    def test_market_overview_widget_replaces_the_old_vwap_card(self):
         for marker in (
             "overview-analysis-grid",
             "minmax(0,1.35fr)",
-            "enableVwapCardWheel",
-            'card.matches(":hover")',
-            "event.preventDefault()",
+            'id="market-overview-title"',
+            'loading="lazy"',
+            "https://www.tradingview-widget.com/embed-widget/market-overview/",
         ):
             self.assertIn(marker, self.index)
         self.assertNotIn("Distribusi skor", self.index)
         self.assertNotIn("scoredist-text", self.index)
         self.assertNotIn("scoredist-bars", self.index)
-        self.assertNotIn("sort(compareVwapCandidates).slice(0,5)", self.index)
+        self.assertNotIn("vwap-signal-list", self.index)
 
     def test_home_omits_comparative_and_support_resistance_cards(self):
         for removed in (
@@ -129,7 +117,8 @@ class DashboardContractTests(unittest.TestCase):
             self.assertIn(marker, self.main)
 
         for marker in (
-            'cron: "10,40 9-16 * * 1-5"',
+            'cron: "10 9 * * 1-5"',
+            'cron: "27,53 9-16 * * 1-5"',
             "python -m automation.pipeline_health",
             "python -m automation.provider_freshness",
             "EXPECTED_SESSION_DATE:",
@@ -266,10 +255,15 @@ class DashboardContractTests(unittest.TestCase):
             self.assertNotIn(obsolete, self.index)
 
 
-    def test_backtest_renderer_tolerates_legacy_report_without_watchlist(self):
-        self.assertIn("const tickerCount = Number(data.ticker_count)", self.index)
-        self.assertIn("Number.isFinite(tickerCount)", self.index)
-        self.assertNotIn("data.watchlist.length", self.index)
+    def test_backtest_renderer_uses_report_statistics_without_screening_data(self):
+        backtest_renderer = self.index.split("async function loadBacktestReport()", 1)[1]
+        backtest_renderer = backtest_renderer.split("\nasync function ", 1)[0]
+        self.assertIn("const bySignal = data.by_signal || {};", backtest_renderer)
+        self.assertIn(
+            'renderCandidateReport("backtest", bySignal, data.generated_at);',
+            backtest_renderer,
+        )
+        self.assertNotIn("data.watchlist", backtest_renderer)
 
     def test_validation_panels_and_fetches_are_removed_from_web(self):
         for removed in (

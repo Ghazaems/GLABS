@@ -5,7 +5,8 @@ on:
   schedule:
     # 09:10 UTC = 16:10 WIB; later slots retry when data is missing.
     # GitHub may delay schedules; reconciliation retries through the night.
-    - cron: "10,40 9-16 * * 1-5"
+    - cron: "10 9 * * 1-5"
+    - cron: "27,53 9-16 * * 1-5"
   workflow_dispatch:
     inputs:
       recovery_session:
