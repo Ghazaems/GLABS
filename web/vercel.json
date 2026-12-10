@@ -1,5 +1,6 @@
 {
   "buildCommand": "node build-data.cjs",
+  "ignoreCommand": "node ignore-build.cjs",
   "outputDirectory": "dist",
   "functions": { "api/chat.js": { "maxDuration": 60 } },
   "crons": [

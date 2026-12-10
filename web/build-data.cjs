@@ -62,6 +62,10 @@ function build(web = __dirname, io = {}) {
   const extended = read('rotation_history_data.json');
   assets.rotation_history = `ui-data/${extended.sha}/rotation-history.json`;
   write(assets.rotation_history, extended.data);
+  const commit = process.env.VERCEL_GIT_COMMIT_SHA;
+  if (/^[a-f0-9]{40}$/.test(commit || '')) {
+    assets.rotation_audit_base = `https://raw.githubusercontent.com/Ghazaems/GLABS/${commit}/web/`;
+  }
   overview.ui_assets = assets;
   write('dashboard_overview.json', overview);
   const result = { original_bytes: dashboard.bytes,
@@ -77,6 +81,8 @@ const SKIP_FILES = new Set([
   'build-data.cjs', 'vercel.json', 'middleware.js',
   'dashboard_data.json', 'dashboard_overview.json', 'purbaya_activity_data.json',
   'ic_data.json', 'wyckoff_ic_data.json', 'radar_snapshot.json',
+  'sector_rotation_data.json', 'rotation_history_data.json', 'ignore-build.cjs',
+  'data-release.txt',
 ]);
 const SKIP_DIRS = new Set(['api', 'lib', 'ui-data', 'dist', 'node_modules', '.git']);
 function deploy(web = __dirname, out = path.join(web, 'dist')) {

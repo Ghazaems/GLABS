@@ -53,5 +53,11 @@
       return data;
     });
   }
-  window.GlabsData = { overview: loadOverview, detail, activity, rotation };
+  function rotationAudit(history = false) {
+    const file = history ? 'rotation_history_data.json' : 'sector_rotation_data.json';
+    const assets = overview?.ui_assets;
+    if (assets?.rotation_audit_base) return assets.rotation_audit_base + file;
+    return (history ? assets?.rotation_history : assets?.rotation) || file;
+  }
+  window.GlabsData = { overview: loadOverview, detail, activity, rotation, rotationAudit };
 })();

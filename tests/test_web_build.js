@@ -38,6 +38,22 @@ deploy(root, dist);
 assert.ok(fs.existsSync(path.join(dist,'dashboard_overview.json')),'overview published to dist');
 assert.ok(!fs.existsSync(path.join(dist,'dashboard_data.json')),'build-only dashboard feed is not published');
 assert.ok(!fs.existsSync(path.join(dist,'purbaya_activity_data.json')),'full Purbaya feed is not copied to dist');
+for (const name of ['sector_rotation_data.json', 'rotation_history_data.json']) {
+  assert.ok(fs.existsSync(path.join(root,name)), `${name} remains a build input`);
+  assert.ok(!fs.existsSync(path.join(dist,name)), `${name} is excluded from static output`);
+}
+assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dist,assets.rotation_history),'utf8')).stocks,
+  [{symbol:'AKKU',prices:history}]);
+const gitCommit = process.env.VERCEL_GIT_COMMIT_SHA;
+try {
+  process.env.VERCEL_GIT_COMMIT_SHA = 'a'.repeat(40);
+  build(root);
+  assert.equal(read('dashboard_overview.json').ui_assets.rotation_audit_base,
+    `https://raw.githubusercontent.com/Ghazaems/GLABS/${'a'.repeat(40)}/web/`);
+} finally {
+  if (gitCommit === undefined) delete process.env.VERCEL_GIT_COMMIT_SHA;
+  else process.env.VERCEL_GIT_COMMIT_SHA = gitCommit;
+}
 assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dist,assets.activity_base+'ABCD.json'),'utf8')).stocks.ABCD.history,history);
 assert.ok(fs.existsSync(path.join(root,'purbaya_activity_data.json')),'Purbaya input stays available for builds');
 assert.ok(fs.readFileSync(path.join(root,'dashboard_data.json'),'utf8'),'source feed untouched by deploy');

@@ -1,0 +1,39 @@
+name: Publish GLABS Dashboard
+
+on:
+  schedule:
+    - cron: "45 14 * * 1-5" # 21:45 WIB, after the scheduled radar and Purbaya retries.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: glabs-dashboard-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Publish pending dashboard data together
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --ff-only origin main
+          node web/ignore-build.cjs --record-data-release
+          git add -- web/data-release.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: release GLABS dashboard data"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
