@@ -185,7 +185,7 @@
     const chartLink = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(symbol);
     document.getElementById('analysis-content').innerHTML = `<div class="drawer-shell">
       <div class="drawer-top"><h2 class="drawer-title">${esc(ticker)}</h2><button class="close-btn" aria-label="Tutup">×</button></div>
-      <div class="ticker-strip">${tickerButtons()}</div>
+      ${tickerStripMarkup()}
       <div class="chart-wrap">
         <div class="chart-toolbar"><b>Harga · TradingView</b><button type="button" class="chart-layer-toggle" data-chart-view="technical">Lihat teknikal</button></div>
         ${message ? `<p class="chart-note" role="status">${esc(message)}</p>` : ''}
@@ -195,8 +195,12 @@
     bindDrawer();
   }
 
-  function tickerButtons() {
-    return state.data.watchlist.map(row => `<button type="button" class="ticker-chip ${row.ticker===state.ticker?'active':''}" data-ticker="${esc(row.ticker)}">${esc(row.ticker)}</button>`).join('');
+  function tickerStripMarkup() {
+    const buttons = state.data.watchlist.map(({ticker}) => {
+      const active = ticker === state.ticker;
+      return `<button type="button" class="ticker-chip${active?' active':''}" data-ticker="${esc(ticker)}" aria-pressed="${active}">${esc(ticker)}</button>`;
+    });
+    return `<div class="ticker-strip" role="group" aria-label="Pilih ticker">${buttons.join('')}</div>`;
   }
 
   function analysisMarkup(stock) {
@@ -222,7 +226,7 @@
     const stale=!window.GlabsFreshness.isCurrent(stock,state.data);
     const isForecast=state.mode==='volatility'&&stock.volatility?.status==='ok';
     const chart=isForecast?makeVolatilityChart(stock):makeChart(chartStock);
-    document.getElementById('analysis-content').innerHTML=`<div class="drawer-shell"><div class="drawer-top"><div><div class="drawer-kicker">Decision-support cockpit · eksekusi manual</div><h2 class="drawer-title">${esc(stock.ticker)} <span style="color:var(--text-secondary)">${fmt(stock.last_close)}</span></h2><div class="drawer-sub">Skor ${stock.score} · komposit <span style="color:${colorForSignal(stock.signal)}">${esc(window.glabsSignalLabel?.(stock.signal) || stock.signal)}</span> · Full VWAP <span style="color:${colorForVwap(stock.vwap_signal)}">${esc(stock.vwap_signal||'WAIT')}</span> · data ${esc(priceDate)}${stale?' · <strong>TERTINGGAL · sinyal historis, bukan sesi terkini</strong>':''}</div></div><button class="close-btn" aria-label="Tutup">×</button></div><div class="ticker-strip">${state.data.watchlist.map(x=>`<button class="ticker-chip ${x.ticker===stock.ticker?'active':''}" data-ticker="${esc(x.ticker)}">${esc(x.ticker)}</button>`).join('')}</div><div class="chart-wrap"><div class="chart-toolbar"><b>Teknikal · GLABS</b><button type="button" class="chart-layer-toggle" data-chart-view="price">Lihat harga TradingView</button></div><p class="chart-note">Sumber OHLC · ${esc(stock.price_source || 'Belum tercatat')}</p><div class="chart-toolbar"><b>${state.mode==='volatility'?'Forecast volatilitas':'Price structure'}</b><div class="chart-legend">${state.mode==='volatility'?'<span><i class="legend-dot" style="background:#4ade80"></i>Harga historis</span><span><i class="legend-dot" style="background:#60a5fa"></i>Band 95%</span>':'<span><i class="legend-dot" style="background:#4ade80"></i>Naik</span><span><i class="legend-dot" style="background:#f87171"></i>Turun</span>'+(state.layers.vwap?'<span><i class="legend-dot" style="background:#60a5fa"></i>VWAP 5D</span><span><i class="legend-dot" style="background:#a78bfa"></i>VWAP 20D</span><span><i class="legend-dot" style="background:#f59e0b"></i>VWAP 60D</span>':'')}</div></div>${!isForecast?layerControls():''}${chart.svg}${!isForecast?window.GlabsActivity.panel(stock,state.data.market_data_date):''}<div class="chart-note">${state.mode==='volatility'?'Band = rentang wajar 95%, bukan tebakan harga pasti.':(chart.isReal?'OHLC hasil screening otomatis.':'Histori harga asli tidak tersedia; tidak ada estimasi buatan.')}</div></div>${analysisMarkup(stock)}</div>`;
+    document.getElementById('analysis-content').innerHTML=`<div class="drawer-shell"><div class="drawer-top"><div><div class="drawer-kicker">Decision-support cockpit · eksekusi manual</div><h2 class="drawer-title">${esc(stock.ticker)} <span style="color:var(--text-secondary)">${fmt(stock.last_close)}</span></h2><div class="drawer-sub">Skor ${stock.score} · komposit <span style="color:${colorForSignal(stock.signal)}">${esc(window.glabsSignalLabel?.(stock.signal) || stock.signal)}</span> · Full VWAP <span style="color:${colorForVwap(stock.vwap_signal)}">${esc(stock.vwap_signal||'WAIT')}</span> · data ${esc(priceDate)}${stale?' · <strong>TERTINGGAL · sinyal historis, bukan sesi terkini</strong>':''}</div></div><button class="close-btn" aria-label="Tutup">×</button></div>${tickerStripMarkup()}<div class="chart-wrap"><div class="chart-toolbar"><b>Teknikal · GLABS</b><button type="button" class="chart-layer-toggle" data-chart-view="price">Lihat harga TradingView</button></div><p class="chart-note">Sumber OHLC · ${esc(stock.price_source || 'Belum tercatat')}</p><div class="chart-toolbar"><b>${state.mode==='volatility'?'Forecast volatilitas':'Price structure'}</b><div class="chart-legend">${state.mode==='volatility'?'<span><i class="legend-dot" style="background:#4ade80"></i>Harga historis</span><span><i class="legend-dot" style="background:#60a5fa"></i>Band 95%</span>':'<span><i class="legend-dot" style="background:#4ade80"></i>Naik</span><span><i class="legend-dot" style="background:#f87171"></i>Turun</span>'+(state.layers.vwap?'<span><i class="legend-dot" style="background:#60a5fa"></i>VWAP 5D</span><span><i class="legend-dot" style="background:#a78bfa"></i>VWAP 20D</span><span><i class="legend-dot" style="background:#f59e0b"></i>VWAP 60D</span>':'')}</div></div>${!isForecast?layerControls():''}${chart.svg}${!isForecast?window.GlabsActivity.panel(stock,state.data.market_data_date):''}<div class="chart-note">${state.mode==='volatility'?'Band = rentang wajar 95%, bukan tebakan harga pasti.':(chart.isReal?'OHLC hasil screening otomatis.':'Histori harga asli tidak tersedia; tidak ada estimasi buatan.')}</div></div>${analysisMarkup(stock)}</div>`;
     bindDrawer();
   }
 
@@ -230,12 +234,35 @@
   function bindDrawer(){
     document.querySelectorAll('[data-layer-toggle]').forEach(b=>b.onclick=()=>{const key=b.dataset.layerToggle;if(Object.hasOwn(state.layers,key)){state.layers[key]=!state.layers[key];render()}});
     document.querySelector('.close-btn').onclick=close;
-    document.querySelectorAll('.ticker-chip').forEach(b=>b.onclick=()=>open(b.dataset.ticker));
+    bindTickerStrip();
     bindAnalysisTabs();
     document.querySelectorAll('[data-chart-view]').forEach(button=>button.onclick=()=>{
       state.chartView=button.dataset.chartView;
       showSelected();
     });
+  }
+  let tickerScroll = null;
+  function bindTickerStrip() {
+    const strip = document.querySelector('#analysis-content .ticker-strip');
+    const selected = strip.querySelector('.ticker-chip.active');
+    if (tickerScroll !== null) {
+      strip.scrollLeft = tickerScroll;
+    } else if (selected) {
+      const rail = strip.getBoundingClientRect();
+      const chip = selected.getBoundingClientRect();
+      strip.scrollLeft += chip.left + chip.width / 2 - rail.left - rail.width / 2;
+    }
+    strip.addEventListener('scroll', () => {
+      if (strip.isConnected) tickerScroll = strip.scrollLeft;
+    }, {passive: true});
+    strip.addEventListener('wheel', event => {
+      if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? strip.clientWidth : 1;
+      const previous = strip.scrollLeft;
+      strip.scrollLeft += event.deltaY * scale;
+      if (strip.scrollLeft !== previous) event.preventDefault();
+    }, {passive: false});
+    strip.querySelectorAll('.ticker-chip').forEach(button => button.onclick = () => open(button.dataset.ticker));
   }
   let detailRequest=0;
   async function showSelected(){
@@ -261,6 +288,7 @@
     if(!state.data)return;
     state.ticker=ticker||state.data.watchlist[0]?.ticker;
     if(!state.data.watchlist.some(row=>row.ticker===state.ticker))return;
+    tickerScroll=null;
     state.chartView=mode&&mode!=='score'?'technical':'price';
     state.mode=state.chartView==='price'||mode==='activity'?'wyckoff':mode;
     document.getElementById('analysis-drawer').classList.add('open');

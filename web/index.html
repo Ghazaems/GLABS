@@ -11,7 +11,7 @@
 <title>Ghazker — Stock Screener</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="cockpit.css?v=2">
+<link rel="stylesheet" href="cockpit.css?v=3">
 <link rel="stylesheet" href="rotation.css?v=2">
 <link rel="stylesheet" href="radar.css?v=2">
 <link rel="stylesheet" href="support.css">
@@ -836,15 +836,15 @@ html { overflow-x: hidden; }
           <div class="card-head">
             <div class="label">
               <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-6-8.5"/></svg>
-              Sinyal breakdown
+              Signal breakdown
             </div>
           </div>
           <div class="card-body">
-            <div class="signal-bar-chart" id="signal-bar-chart" role="img" aria-label="Distribusi Kandidat, Pantau, dan Hindari/Lemah">
+            <div class="signal-bar-chart" id="signal-bar-chart" role="img" aria-label="Signal distribution: Buy, Watch, and Weak">
               <span class="gl-loading gl-loading-bar" role="status" aria-label="Memuat jumlah sinyal…"><span class="gl-loading-art" aria-hidden="true"><div class="gl-loading-bars"><i style="height:35%"></i><i style="height:68%"></i><i style="height:52%"></i><i style="height:85%"></i><i style="height:42%"></i><i style="height:73%"></i><i style="height:61%"></i><i style="height:94%"></i><i style="height:49%"></i><i style="height:76%"></i></div></span><span class="gl-loading-label" aria-hidden="true"><span style="--char-delay:0.0000s;--char-pause:1.05s">M</span><span style="--char-delay:0.0476s;--char-pause:1.05s">e</span><span style="--char-delay:0.0952s;--char-pause:1.05s">m</span><span style="--char-delay:0.1429s;--char-pause:1.05s">u</span><span style="--char-delay:0.1905s;--char-pause:1.05s">a</span><span style="--char-delay:0.2381s;--char-pause:1.05s">t</span><span style="--char-delay:0.2857s;--char-pause:1.05s"> </span><span style="--char-delay:0.3333s;--char-pause:1.05s">j</span><span style="--char-delay:0.3810s;--char-pause:1.05s">u</span><span style="--char-delay:0.4286s;--char-pause:1.05s">m</span><span style="--char-delay:0.4762s;--char-pause:1.05s">l</span><span style="--char-delay:0.5238s;--char-pause:1.05s">a</span><span style="--char-delay:0.5714s;--char-pause:1.05s">h</span><span style="--char-delay:0.6190s;--char-pause:1.05s"> </span><span style="--char-delay:0.6667s;--char-pause:1.05s">s</span><span style="--char-delay:0.7143s;--char-pause:1.05s">i</span><span style="--char-delay:0.7619s;--char-pause:1.05s">n</span><span style="--char-delay:0.8095s;--char-pause:1.05s">y</span><span style="--char-delay:0.8571s;--char-pause:1.05s">a</span><span style="--char-delay:0.9048s;--char-pause:1.05s">l</span><span style="--char-delay:0.9524s;--char-pause:1.05s">…</span></span></span>
             </div>
           </div>
-          <div class="card-foot" style="margin-top:12px"><span></span><button type="button" class="link" onclick="openOverviewList('signal')">Lihat semua sinyal</button></div>
+          <div class="card-foot" style="margin-top:12px"><span></span><button type="button" class="link" onclick="openOverviewList('signal')">View all signals</button></div>
         </div>
 
         <div class="card">
@@ -2065,9 +2065,9 @@ function renderStyleDependent(style) {
   const sc = { beli: 0, pantau: 0, jual: 0 };
   styleRows.forEach(r => { sc[r[signalKey]] += 1; });
   const signalBars = [
-    { key:"beli", label:signalDisplayLabel("beli"), color:"var(--success)" },
-    { key:"pantau", label:"Pantau", color:"var(--warning)" },
-    { key:"jual", label:signalDisplayLabel("jual"), color:"var(--danger)" },
+    { key:"beli", label:"Buy", color:"var(--success)" },
+    { key:"pantau", label:"Watch", color:"var(--warning)" },
+    { key:"jual", label:"Weak", color:"var(--danger)" },
   ];
   const maximumSignalCount = Math.max(...signalBars.map(item => sc[item.key]), 1);
   document.getElementById("signal-bar-chart").innerHTML = signalBars.map(item => {
@@ -2523,7 +2523,7 @@ function renderForwardICSummary(bodyId, selectId, data) {
 <div class="toast" id="toast" role="status"></div>
 <script src="ihsg-card.js"></script>
 <script src="activity.js"></script>
-<script src="cockpit.js?v=4"></script>
+<script src="cockpit.js?v=5"></script>
 <script src="rotation-core.js"></script>
 <script src="rotation.js"></script>
 <script src="radar.js?v=2"></script>

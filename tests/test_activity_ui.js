@@ -57,7 +57,8 @@ async function run(){
   assert.ok(chartApi.layerControls().includes('aria-pressed="false"'));
   const toggleButtons=['wyckoff','trend','vwap'].map(key=>({dataset:{layerToggle:key}}));
   const content={innerHTML:''};
-  chartContext.document={getElementById:()=>content,querySelector:()=>({}),querySelectorAll:selector=>selector==='[data-layer-toggle]'?toggleButtons:[]};
+  const strip = {querySelector:()=>null, querySelectorAll:()=>[], addEventListener(){}};
+  chartContext.document={getElementById:()=>content,querySelector:selector=>selector.endsWith(' .ticker-strip')?strip:({}),querySelectorAll:selector=>selector==='[data-layer-toggle]'?toggleButtons:[]};
   chartContext.window.GlabsActivity={record:()=>item,panel:()=>'<div class="activity-stack">TEST PANELS</div>'};
   chartApi.state.data={watchlist:[stock],market_data_date:'2026-10-09'};
   chartApi.state.ticker='VKTR';chartApi.state.layers={wyckoff:true,trend:true,vwap:true};
