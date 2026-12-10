@@ -4,6 +4,10 @@
   async function json(url, cache = 'force-cache') {
     const response = await fetch(url, { cache });
     if (!response.ok) throw Error('Data HTTP ' + response.status);
+    if (url.endsWith('.gz.bin')) {
+      const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+      return new Response(stream).json();
+    }
     return response.json();
   }
   function once(key, task) {
@@ -23,7 +27,7 @@
     const row = data.watchlist.find(item => item.ticker === ticker);
     if (!row) throw Error('Ticker tidak tersedia');
     return once('stock:' + ticker, async () => {
-      const result = await json(assets.details_base + encodeURIComponent(ticker) + '.json');
+      const result = await json(assets.details_base + encodeURIComponent(ticker) + (assets.data_extension || '.json'));
       if (result.source_sha256 !== assets.dashboard_sha256 || result.stock?.ticker !== ticker ||
           result.market_data_date !== data.market_data_date) throw Error('Detail tidak cocok dengan screening');
       Object.assign(row, result.stock);
@@ -34,7 +38,7 @@
     const { ui_assets: assets } = await loadOverview();
     if (assets.activity_session !== session) throw Error('Indikator belum sesuai sesi screening');
     return once('activity:' + ticker, async () => {
-      const data = await json(assets.activity_base + encodeURIComponent(ticker) + '.json');
+      const data = await json(assets.activity_base + encodeURIComponent(ticker) + (assets.data_extension || '.json'));
       if (data.source_sha256 !== assets.activity_sha256 || data.market_data_date !== session)
         throw Error('Indikator tidak cocok dengan screening');
       return data;

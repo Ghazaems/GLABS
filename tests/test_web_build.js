@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { gunzipSync } = require('node:zlib');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const {build, deploy} = require('../web/build-data.cjs');
 const webConfig = JSON.parse(fs.readFileSync(path.join(__dirname,'../web/vercel.json'),'utf8'));
@@ -42,7 +43,11 @@ for (const name of ['sector_rotation_data.json', 'rotation_history_data.json']) 
   assert.ok(fs.existsSync(path.join(root,name)), `${name} remains a build input`);
   assert.ok(!fs.existsSync(path.join(dist,name)), `${name} is excluded from static output`);
 }
-assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dist,assets.rotation_history),'utf8')).stocks,
+const deployedAssets = JSON.parse(fs.readFileSync(path.join(dist,'dashboard_overview.json'),'utf8')).ui_assets;
+const unpack = name => JSON.parse(gunzipSync(fs.readFileSync(path.join(dist,name))).toString('utf8'));
+assert.equal(deployedAssets.data_extension, '.json.gz.bin');
+assert.deepEqual(unpack(deployedAssets.details_base+'AKKU'+deployedAssets.data_extension).stock,row);
+assert.deepEqual(unpack(deployedAssets.rotation_history).stocks,
   [{symbol:'AKKU',prices:history}]);
 const gitCommit = process.env.VERCEL_GIT_COMMIT_SHA;
 try {
@@ -54,7 +59,7 @@ try {
   if (gitCommit === undefined) delete process.env.VERCEL_GIT_COMMIT_SHA;
   else process.env.VERCEL_GIT_COMMIT_SHA = gitCommit;
 }
-assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dist,assets.activity_base+'ABCD.json'),'utf8')).stocks.ABCD.history,history);
+assert.deepEqual(unpack(deployedAssets.activity_base+'ABCD'+deployedAssets.data_extension).stocks.ABCD.history,history);
 assert.ok(fs.existsSync(path.join(root,'purbaya_activity_data.json')),'Purbaya input stays available for builds');
 assert.ok(fs.readFileSync(path.join(root,'dashboard_data.json'),'utf8'),'source feed untouched by deploy');
 console.log('Web build preserves exact universe, full histories, signals and real dates; compact overview deterministic; dist excludes build-only feeds.');

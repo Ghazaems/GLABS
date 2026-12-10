@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { gzipSync } = require('node:zlib');
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const encode = value => JSON.stringify(value);
 function compact(value) {
@@ -12,6 +13,7 @@ function compact(value) {
     .map(([key, item]) => [key, compact(item)]));
 }
 function build(web = __dirname, io = {}) {
+  const extension = io.compress ? '.json.gz.bin' : '.json';
   const write = io.write || ((relative, data) => {
     const output = path.join(web, relative);
     fs.mkdirSync(path.dirname(output), { recursive: true });
@@ -28,19 +30,19 @@ function build(web = __dirname, io = {}) {
   const overview = compact(dashboard.data);
   for (const row of dashboard.data.watchlist) {
     if (!/^[A-Z0-9_-]+$/.test(row.ticker)) throw Error('Invalid ticker path');
-    write(`${prefix}/stocks/${row.ticker}.json`, {
+    write(`${prefix}/stocks/${row.ticker}${extension}`, {
       source_sha256: dashboard.sha, market_data_date: dashboard.data.market_data_date, stock: row,
     });
   }
   const assets = { schema_version: 1, dashboard_sha256: dashboard.sha,
-    details_base: `${prefix}/stocks/` };
+    details_base: `${prefix}/stocks/`, ...(io.compress && { data_extension: extension }) };
   const activity = read('purbaya_activity_data.json');
   const { stocks, provider, method_version, market_data_date, generated_at } = activity.data;
   const metadata = { provider, method_version, market_data_date, generated_at };
   const activityBase = `ui-data/${activity.sha}/activity/`;
   for (const [ticker, item] of Object.entries(stocks || {})) {
     if (!/^[A-Z0-9_-]+$/.test(ticker)) throw Error('Invalid activity path');
-    write(`${activityBase}${ticker}.json`, { ...metadata, source_sha256: activity.sha,
+    write(`${activityBase}${ticker}${extension}`, { ...metadata, source_sha256: activity.sha,
       stocks: { [ticker]: item } });
   }
   assets.activity_base = activityBase;
@@ -57,10 +59,10 @@ function build(web = __dirname, io = {}) {
       return { ...fields, packed_history: (chart_history || history || []).map(r => [r.date, r.close, r.benchmark]) };
     });
   }
-  assets.rotation = `ui-data/${rotation.sha}/rotation.json`;
+  assets.rotation = `ui-data/${rotation.sha}/rotation${extension}`;
   write(assets.rotation, reduced);
   const extended = read('rotation_history_data.json');
-  assets.rotation_history = `ui-data/${extended.sha}/rotation-history.json`;
+  assets.rotation_history = `ui-data/${extended.sha}/rotation-history${extension}`;
   write(assets.rotation_history, extended.data);
   const commit = process.env.VERCEL_GIT_COMMIT_SHA;
   if (/^[a-f0-9]{40}$/.test(commit || '')) {
@@ -94,10 +96,11 @@ function deploy(web = __dirname, out = path.join(web, 'dist')) {
     else if (entry.isDirectory() && !SKIP_DIRS.has(entry.name))
       fs.cpSync(path.join(web, entry.name), path.join(out, entry.name), { recursive: true });
   }
-  const result = build(web, { write: (relative, data) => {
+  const result = build(web, { compress: true, write: (relative, data) => {
     const output = path.join(out, relative);
     fs.mkdirSync(path.dirname(output), { recursive: true });
-    fs.writeFileSync(output, encode(data));
+    const json = encode(data);
+    fs.writeFileSync(output, relative.endsWith('.gz.bin') ? gzipSync(json) : json);
   }});
   const bytes = fs.readdirSync(out)
     .reduce((sum, name) => sum + size(path.join(out, name)), 0);
