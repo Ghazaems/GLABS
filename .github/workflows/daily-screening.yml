@@ -138,6 +138,7 @@ jobs:
           python - <<'PY'
           import json
           import os
+          from data.ihsg_card import build_snapshot
 
           with open(
               "web/dashboard_data.json",
@@ -198,6 +199,16 @@ jobs:
               "EXPECTED_SESSION_DATE"
           ]
 
+          with open("web/ihsg_card_data.json", encoding="utf-8") as source:
+              ihsg_card = json.load(source)
+          expected_session = os.environ["EXPECTED_SESSION_DATE"]
+          snapshot = build_snapshot(ihsg_card["history"], expected_session, ihsg_card["source"])
+          assert ihsg_card["schema_version"] == snapshot["schema_version"]
+          assert ihsg_card["symbol"] == snapshot["symbol"]
+          assert ihsg_card["market_data_date"] == expected_session
+          assert ihsg_card["latest"] == snapshot["latest"]
+          assert ihsg_card["source"] == coverage["ihsg_source"]
+
           with open(
               "web/forward_test_data.json",
               encoding="utf-8",
@@ -237,6 +248,7 @@ jobs:
           overwrite: true
           path: |
             web/dashboard_data.json
+            web/ihsg_card_data.json
             web/forward_test_data.json
             storage/screener.db
 
@@ -296,14 +308,15 @@ jobs:
           ARTIFACT_DIR: ${{ runner.temp }}/validated-screening-data
         run: |
           set -euo pipefail
-          for file in web/dashboard_data.json web/forward_test_data.json storage/screener.db; do
+          files=(web/dashboard_data.json web/ihsg_card_data.json web/forward_test_data.json storage/screener.db)
+          for file in "${files[@]}"; do
             test -s "$ARTIFACT_DIR/$file"
             test ! -L "$ARTIFACT_DIR/$file"
             cp -- "$ARTIFACT_DIR/$file" "$file"
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- web/dashboard_data.json web/forward_test_data.json storage/screener.db
+          git add -- "${files[@]}"
           if git diff --cached --quiet; then
             echo "Tidak ada perubahan data untuk di-commit."
             exit 0

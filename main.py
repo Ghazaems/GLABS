@@ -15,6 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 from automation.market_calendar import completed_session
+from data.ihsg_card import write_snapshot
 from data.screening_prices import fetch_screening_prices
 from data.yfinance_fetcher import fetch_daily
 from idx_tickers_500 import IDX_SCREENING_TICKERS
@@ -986,6 +987,7 @@ def run_screening() -> None:
         results,
         coverage,
     )
+    write_snapshot(ihsg, screening_session, ihsg_source)
 
     print(
         f"Screening selesai: "

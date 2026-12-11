@@ -1,4 +1,4 @@
-"""Compact IHSG card feed. Independent of sector rotation and stock scoring."""
+"""Compact IHSG card feed for screening and standalone recovery."""
 from datetime import date, datetime, timezone
 import json
 import math
@@ -36,6 +36,20 @@ def build_snapshot(rows, session, source):
                        "change_pct": round(change / previous["close"] * 100, 6)},
             "history": clean}
 
+def write_snapshot(frame, session, source, output=Path("web/ihsg_card_data.json")):
+    """Publish the card from already validated, chronologically sorted IHSG bars."""
+    rows = [
+        {"date": index.strftime("%Y-%m-%d"), "close": float(close)}
+        for index, close in frame["Close"].tail(40).items()
+    ]
+    payload = build_snapshot(rows, session, source)
+    payload["generated_at"] = datetime.now(timezone.utc).isoformat()
+    temporary = output.with_suffix(".tmp")
+    temporary.write_text(json.dumps(payload, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    temporary.replace(output)
+    return payload
+
+
 def run():
     from data.ihsg_fetcher import fetch_ihsg
     dashboard_path = Path("web/dashboard_data.json")
@@ -54,16 +68,10 @@ def run():
         except (ValueError, TypeError, KeyError):
             pass
     frame, source = fetch_ihsg(session)
-    rows = [{"date": index.strftime("%Y-%m-%d"), "close": float(row["Close"])}
-            for index, row in frame.iterrows()]
-    payload = build_snapshot(rows, session, source)
     latest_dashboard = json.loads(dashboard_path.read_text(encoding="utf-8"))
     if latest_dashboard.get("market_data_date") != session or latest_dashboard.get("screening_session_date") != session:
         raise ValueError("Dashboard changed; refusing stale publication")
-    payload["generated_at"] = datetime.now(timezone.utc).isoformat()
-    temporary = output.with_suffix(".tmp")
-    temporary.write_text(json.dumps(payload, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    temporary.replace(output)
+    payload = write_snapshot(frame, session, source, output)
     print(f"IHSG card: {session}; close={payload['latest']['close']}; source={source['provider']}")
 
 if __name__ == "__main__":

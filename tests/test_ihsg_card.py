@@ -1,5 +1,11 @@
+from datetime import date
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
-from data.ihsg_card import build_snapshot
+from unittest.mock import Mock
+
+from data.ihsg_card import build_snapshot, write_snapshot
 
 class TestIHSGCard(unittest.TestCase):
     def source(self):
@@ -34,4 +40,22 @@ class TestIHSGCard(unittest.TestCase):
         with self.assertRaises(ValueError):build_snapshot([{"date":"2026-10-11","close":98}]+self.rows(),"2026-10-13",self.source())
     def test_sorted(self):
         self.assertEqual(build_snapshot(list(reversed(self.rows())),"2026-10-13",self.source())["latest"]["close"],101)
+
+    def test_write_snapshot_uses_the_screening_bars_and_keeps_previous_file_on_stale_data(self):
+        close = Mock()
+        close.tail.return_value.items.return_value = [
+            (date(2026, 10, 12), 100),
+            (date(2026, 10, 13), 101),
+        ]
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "ihsg_card_data.json"
+            payload = write_snapshot({"Close": close}, "2026-10-13", self.source(), output)
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8")), payload)
+            self.assertEqual(payload["latest"]["change_pct"], 1)
+            self.assertEqual(payload["source"], self.source())
+            close.tail.return_value.items.return_value.pop()
+            with self.assertRaises(ValueError):
+                write_snapshot({"Close": close}, "2026-10-13", self.source(), output)
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8")), payload)
+
 if __name__=="__main__":unittest.main()
