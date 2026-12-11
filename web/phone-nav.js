@@ -3,7 +3,7 @@
   const media=matchMedia('(max-width:599px)');
   const nav=document.getElementById('phone-nav'),more=document.getElementById('phone-more');
   if(!nav||!more)return;
-  const allowed=new Set(['overview','screener','watchlist','radar','rotation','riwayat','laporan']);
+  const allowed=new Set(['overview','screener','watchlist','radar','rotation','riwayat','laporan','fundamental']);
   let active='overview',fromHistory=false,initialized=false;
   function close(){more.hidden=true;document.getElementById('phone-more-toggle').setAttribute('aria-expanded','false')}
   function mark(){nav.querySelectorAll('[data-phone-view]').forEach(b=>b.setAttribute('aria-current',b.dataset.phoneView===active?'page':'false'))}

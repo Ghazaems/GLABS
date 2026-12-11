@@ -768,6 +768,10 @@ html { overflow-x: hidden; }
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7"/><circle cx="9" cy="15" r="1"/></svg>
         <span class="tip">Radar Sinyal</span>
       </button>
+      <button type="button" class="icon-btn" id="nav-fundamental" onclick="showView('fundamental')" aria-label="Fundamental">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5H3zm2 11h14M7 12v5m5-5v5m5-5v5"/></svg>
+        <span class="tip">Fundamental</span>
+      </button>
     </nav>
     <div class="foot">
 <button type="button" class="icon-btn support-trigger" aria-label="Buka Support" aria-haspopup="dialog" aria-controls="support-dialog"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1M4 12H2v7h4v-7H4m16 0h2v7h-4v-7h2M18 20c0 2-2 2-6 2"/></svg><span class="tip">Support</span></button>
@@ -945,6 +949,11 @@ html { overflow-x: hidden; }
       </div><!-- /view-overview -->
 
       <div id="view-radar" style="display:none"><div id="radar-root"></div></div>
+      <section id="view-fundamental" hidden aria-labelledby="fundamental-title">
+        <div class="greet-row">
+          <div class="greet"><h1 id="fundamental-title">Fundamental</h1></div>
+        </div>
+      </section>
       <div id="view-rotation" style="display:none"><div id="rotation-root"></div></div>
       <div id="view-laporan" style="display:none">
         <div class="greet-row">
@@ -1130,6 +1139,7 @@ html { overflow-x: hidden; }
     <button type="button" data-phone-view="rotation">Rotasi sektor</button>
     <button type="button" data-phone-view="riwayat">Volatilitas</button>
     <button type="button" data-phone-view="laporan">Laporan</button>
+    <button type="button" data-phone-view="fundamental">Fundamental</button>
     <button type="button" class="support-trigger" aria-haspopup="dialog" aria-controls="support-dialog">Support</button>
   </div>
 </div>
@@ -2224,6 +2234,8 @@ function showView(name) {
   document.getElementById(`nav-${name}`)?.setAttribute('aria-current', 'page');
   document.getElementById("view-radar").style.display = name === "radar" ? "" : "none";
   document.getElementById("nav-radar").classList.toggle("active", name === "radar");
+  document.getElementById("view-fundamental").hidden = name !== "fundamental";
+  document.getElementById("nav-fundamental").classList.toggle("active", name === "fundamental");
   if (name === "radar") window.GLABSRadar?.open(currentStyle);
   document.getElementById("view-rotation").style.display = name === "rotation" ? "" : "none";
   document.getElementById("nav-rotation").classList.toggle("active", name === "rotation");
