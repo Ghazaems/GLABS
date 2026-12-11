@@ -13,6 +13,7 @@ class ExpandedPipelineTests(unittest.TestCase):
         frame = pd.DataFrame({"Open": 100., "High": 102., "Low": 98., "Close": 101., "Volume": 10000.},
                              index=pd.bdate_range(end="2026-10-08", periods=130))
         prices = {ticker: frame for ticker in IDX_SCREENING_TICKERS}
+        ihsg_source = {"provider": "purbayasadewa.id", "session": "2026-10-08"}
         def result(ticker, *args):
             return {"ticker": ticker, "last_price_date": "2026-10-08", "score": 1,
                     "signal": "pantau", "vwap_signal": "WAIT", "volatility": {"status": "ok"}}
@@ -22,11 +23,12 @@ class ExpandedPipelineTests(unittest.TestCase):
                  prices, dict.fromkeys(prices, "purbayasadewa.id")
              )) as fetch, \
              patch("main.fetch_daily", return_value=frame), \
-             patch("data.ihsg_fetcher.fetch_ihsg", return_value=(frame, {"provider": "test"})), \
+             patch("data.ihsg_fetcher.fetch_ihsg", return_value=(frame, ihsg_source)), \
              patch("main.forecast_volatility_batch", return_value={}) as volatility, \
              patch("main.load_wyckoff_calibration", return_value={}), \
              patch("main.process_ticker", side_effect=result) as process, \
-             patch("main.export_dashboard_json") as export, redirect_stdout(io.StringIO()):
+             patch("main.export_dashboard_json") as export, \
+             patch("main.write_snapshot") as write_ihsg, redirect_stdout(io.StringIO()):
             main.run_screening()
         add.assert_called_once_with(list(IDX_SCREENING_TICKERS))
         fetch.assert_called_once_with(list(IDX_SCREENING_TICKERS), "2026-10-08")
@@ -39,6 +41,11 @@ class ExpandedPipelineTests(unittest.TestCase):
         self.assertEqual(coverage["analysis_completion_pct"], 100)
         self.assertEqual(coverage["failed_fetch"], [])
         self.assertEqual(coverage["analysis_failed"], [])
+        published_ihsg, session, source = write_ihsg.call_args.args
+        write_ihsg.assert_called_once()
+        pd.testing.assert_frame_equal(published_ihsg, frame)
+        self.assertEqual(session, "2026-10-08")
+        self.assertEqual(source, coverage["ihsg_source"])
 
     def test_process_ticker_computes_daily_weekly_swing_without_stock_whitelist(self):
         frame = pd.DataFrame({"Open": 100., "High": 102., "Low": 98., "Close": 101., "Volume": 10000.},
