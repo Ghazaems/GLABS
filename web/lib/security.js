@@ -1,5 +1,6 @@
 const { createHmac, timingSafeEqual } = require("node:crypto");
 const { isIP } = require("node:net");
+const { redisCommand, sessionRevoked } = require("./redis");
 
 const SESSION_DAYS = 7;
 
@@ -28,10 +29,17 @@ function rateKey(secret, scope, identity) {
 
 const LOGIN_LIMIT = `
 local count = tonumber(redis.call('GET', KEYS[1]) or '0')
-if count >= 3 then return {0, 0, redis.call('PTTL', KEYS[1])} end
+local total = tonumber(redis.call('GET', KEYS[2]) or '0')
+if count >= 3 or total >= 30 then
+  return {0, 0, math.max(count >= 3 and redis.call('PTTL', KEYS[1]) or 0,
+    total >= 30 and redis.call('PTTL', KEYS[2]) or 0)}
+end
 if ARGV[1] == '1' then redis.call('DEL', KEYS[1]); return {1, 3, 0} end
 count = count + 1
 redis.call('SET', KEYS[1], count, 'EX', 900)
+total = redis.call('INCR', KEYS[2])
+if total == 1 then redis.call('EXPIRE', KEYS[2], 900) end
+if total >= 30 then return {0, 0, redis.call('PTTL', KEYS[2])} end
 return {0, 3 - count, count == 3 and 900000 or 0}
 `;
 
@@ -49,25 +57,16 @@ return {1, 0}
 `;
 
 async function evaluate(script, keys, args) {
-  const url = new URL(process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || "");
-  const token = process.env.UPSTASH_REDIS_REST_URL
-    ? process.env.UPSTASH_REDIS_REST_TOKEN : process.env.KV_REST_API_TOKEN;
-  if (url.protocol !== "https:" || !token) throw new Error("Limiter unavailable");
-  const response = await fetch(url, {
-    method: "POST",
-    redirect: "error",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify(["EVAL", script, keys.length, ...keys, ...args]),
-    signal: AbortSignal.timeout(2500),
-  });
-  if (!response.ok) throw new Error("Limiter unavailable");
-  const { result } = await response.json();
+  const result = await redisCommand(["EVAL", script, keys.length, ...keys, ...args]);
   if (!Array.isArray(result) || !result.every(Number.isFinite)) throw new Error("Invalid limiter response");
   return result;
 }
 
 async function checkLogin(ip, correct, secret) {
-  const result = await evaluate(LOGIN_LIMIT, [rateKey(secret, "login", ip)], [correct ? "1" : "0"]);
+  const result = await evaluate(LOGIN_LIMIT, [
+    rateKey(secret, "login", ip),
+    rateKey(secret, "login-global", "failures"),
+  ], [correct ? "1" : "0"]);
   if (result.length !== 3 || ![0, 1].includes(result[0])) throw new Error("Invalid login decision");
   return result;
 }
@@ -83,4 +82,8 @@ async function checkChat(session, secret, now = Date.now()) {
   return result;
 }
 
-module.exports = { SESSION_DAYS, sessionSignature, verifiedSession, clientAddress, checkLogin, checkChat };
+async function isSessionRevoked(secret, session) {
+  return sessionRevoked(sessionSignature(secret, session));
+}
+
+module.exports = { SESSION_DAYS, sessionSignature, verifiedSession, clientAddress, checkLogin, checkChat, isSessionRevoked };

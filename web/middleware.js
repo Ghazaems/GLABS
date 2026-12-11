@@ -4,10 +4,12 @@
 //   - semua yang lain (JSON, JS, CSS, /api/chat) -> 401
 // Dengan cookie valid: lanjut normal ke dashboard.
 
+import { sessionRevoked } from "./lib/redis.js";
+
 export const config = { matcher: "/((?!_vercel/).*)" };
 
 // boleh dibuka tanpa login
-const PUBLIC = new Set(["/gate.html", "/api/unlock", "/api/cron-screening", "/favicon.ico"]);
+const PUBLIC = new Set(["/gate.html", "/api/unlock", "/api/logout", "/api/cron-screening", "/favicon.ico"]);
 
 const enc = new TextEncoder();
 
@@ -34,7 +36,8 @@ async function hasSession(request) {
   );
   if (!match || Number(match[1]) <= Date.now() / 1000) return false;
   const payload = match[1] + (match[2] || "");
-  return safeEqual(match[3], await hmacHex(secret, payload));
+  if (!safeEqual(match[3], await hmacHex(secret, payload))) return false;
+  return !(await sessionRevoked(match[3]));
 }
 
 const NO_STORE = {
@@ -48,12 +51,23 @@ export default async function middleware(request) {
   const url = new URL(request.url);
   const path = url.pathname;
 
-  if (await hasSession(request)) {
+  const isGate = path === "/gate.html" || path === "/gate";
+  if (PUBLIC.has(path) && (!isGate || url.searchParams.has("relock"))) {
+    return new Response(null, { headers: { "x-middleware-next": "1" } });
+  }
+
+  let authenticated;
+  try {
+    authenticated = await hasSession(request);
+  } catch {
+    return new Response("Layanan sesi sementara tidak tersedia.", { status: 503, headers: NO_STORE });
+  }
+  if (authenticated) {
     // ?relock=1 = tab baru diminta memasukkan kode lagi (cookie tetap, tab lain tidak terganggu)
-    if ((path === "/gate.html" || path === "/gate") && !url.searchParams.has("relock")) {
+    if (isGate) {
       return new Response(null, { status: 307, headers: { location: "/", ...NO_STORE } });
     }
-    return new Response(null, { headers: { "x-middleware-next": "1" } }); // lanjut
+    return new Response(null, { headers: { "x-middleware-next": "1", "cache-control": "private, no-store" } });
   }
 
   if (PUBLIC.has(path)) {

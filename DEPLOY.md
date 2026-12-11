@@ -64,6 +64,16 @@ Hubungkan Redis ke proyek Vercel. Integrasi Marketplace mengisi
 `KV_REST_API_URL` dan `KV_REST_API_TOKEN`. Untuk koneksi manual, gunakan
 `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN` sebagai pasangan.
 Pertahankan `ACCESS_CODE` dengan empat digit dan `SESSION_SECRET` yang sudah dipakai.
+
+Login membatasi tiga kegagalan per IP dan 30 kegagalan total dalam
+jendela 15 menit. Jika batas total tercapai, login sementara ditolak
+untuk semua IP. Sesi yang sudah aktif tetap bisa dipakai.
+Logout mencabut cookie sesi di Redis sampai waktu kedaluwarsanya.
+Middleware memeriksa status pencabutan pada permintaan bersesi dan
+mengembalikan 503 jika Redis tidak dapat dihubungi.
+
+CSP awal dikirim dalam mode report-only tanpa kolektor. Periksa
+pelanggaran di konsol browser sebelum mengaktifkan enforcement.
 Tanpa Redis yang dapat dijangkau, login baru dan chat menjawab 503.
 
 Tiga kesalahan beruntun dari IP yang sama mengunci percobaan baru selama 15 menit.

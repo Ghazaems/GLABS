@@ -2,7 +2,7 @@
 // Taruh API key Gemini di Vercel: Project Settings -> Environment Variables -> GEMINI_API_KEY
 // JANGAN taruh API key di kode/frontend.
 
-const { verifiedSession, checkChat } = require("../lib/security");
+const { verifiedSession, checkChat, isSessionRevoked } = require("../lib/security");
 
 const SYSTEM_INSTRUCTION = `Kamu adalah asisten dashboard saham "Morning Ghazker" (GLABS).
 Kamu punya akses ke data screening watchlist (harga terakhir, trend, Wyckoff, VWAP mingguan,
@@ -154,6 +154,10 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    if (await isSessionRevoked(secret, session)) {
+      res.status(401).json({ error: "Sesi tidak berlaku. Buka ulang dashboard." });
+      return;
+    }
     const [allowed, retryMs] = await checkChat(session, secret);
     if (allowed !== 1) {
       res.setHeader("Retry-After", String(Math.max(1, Math.ceil(retryMs / 1000))));

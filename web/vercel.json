@@ -3,6 +3,17 @@
   "ignoreCommand": "node ignore-build.cjs",
   "outputDirectory": "dist",
   "functions": { "api/chat.js": { "maxDuration": 60 } },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "same-origin" },
+        { "key": "Content-Security-Policy-Report-Only", "value": "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://widgets.tradingview-widget.com https://web3forms.com https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https://d8j0ntlcm91z4.cloudfront.net; frame-src https://www.tradingview-widget.com https://hcaptcha.com https://*.hcaptcha.com; connect-src 'self' https://widgets.tradingview-widget.com https://raw.githubusercontent.com https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'" }
+      ]
+    }
+  ],
   "crons": [
     { "path": "/api/cron-screening", "schedule": "10 9 * * 1-5" },
     { "path": "/api/cron-screening", "schedule": "50 10 * * 1-5" }

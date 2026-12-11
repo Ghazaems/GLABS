@@ -142,6 +142,7 @@ body {
   display: flex; align-items: center; justify-content: center;
   font-size: 11px; color: var(--text-secondary); font-weight: 600;
   letter-spacing: 0.02em;
+  cursor: pointer;
 }
 @media (max-height: 320px) {
   .sidebar { max-height: calc(100dvh - 16px); overflow-y: auto; }
@@ -770,7 +771,7 @@ html { overflow-x: hidden; }
     </nav>
     <div class="foot">
 <button type="button" class="icon-btn support-trigger" aria-label="Buka Support" aria-haspopup="dialog" aria-controls="support-dialog"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1M4 12H2v7h4v-7H4m16 0h2v7h-4v-7h2M18 20c0 2-2 2-6 2"/></svg><span class="tip">Support</span></button>
-      <div class="workspace">GK</div>
+      <button type="button" class="workspace session-logout" aria-label="Keluar dari GLABS" title="Keluar dari GLABS">GK</button>
     </div>
   </aside>
 
@@ -1124,6 +1125,7 @@ html { overflow-x: hidden; }
     <button type="button" id="phone-more-toggle" aria-expanded="false" aria-controls="phone-more">Lainnya</button>
   </nav>
   <div id="phone-more" class="phone-more" hidden aria-label="Menu lainnya">
+    <button type="button" class="session-logout">Keluar</button>
     <button type="button" data-phone-view="radar">Radar Sinyal</button>
     <button type="button" data-phone-view="rotation">Rotasi sektor</button>
     <button type="button" data-phone-view="riwayat">Volatilitas</button>
@@ -2562,6 +2564,7 @@ function renderForwardICSummary(bodyId, selectId, data) {
 </form></dialog>
 
 <script src="phone-nav.js"></script>
+<script src="session-logout.js"></script>
 <script src="support.js"></script>
 </body>
 </html>

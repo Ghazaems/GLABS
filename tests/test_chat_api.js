@@ -12,6 +12,7 @@ async function call(responses, question = "halo", watchlist = [], env = { GEMINI
       assert.equal(name, "../lib/security");
       return {
         verifiedSession: () => security.unauthorized ? null : "mock-session",
+        isSessionRevoked: async () => Boolean(security.revoked),
         checkChat: async () => {
           if (security.storeDown) throw new Error("offline");
           return security.limited ? [0, 42000] : [1, 0];
@@ -38,7 +39,7 @@ const ok = () => ({ status: 200, json: { candidates: [{ content: { parts: [{text
   let r = await call([ok()]);
   assert.equal(r.res.code, 200);
   assert.equal(r.res.data.answer, "Halo!\nSiap.");
-  for (const [controls, status] of [[{ unauthorized: true }, 401], [{ limited: true }, 429], [{ storeDown: true }, 503]]) {
+  for (const [controls, status] of [[{ unauthorized: true }, 401], [{ revoked: true }, 401], [{ limited: true }, 429], [{ storeDown: true }, 503]]) {
     const rejected = await call([], "halo", [], undefined, undefined, {}, controls);
     assert.equal(rejected.res.code, status);
     assert.equal(rejected.requests.length, 0);
