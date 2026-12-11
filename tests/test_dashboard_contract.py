@@ -36,7 +36,9 @@ class DashboardContractTests(unittest.TestCase):
     def test_market_overview_widget_replaces_the_old_vwap_card(self):
         for marker in (
             "overview-analysis-grid",
-            "minmax(0, 1.6fr) minmax(0, 1fr)",
+            "grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr)",
+            ".market-overview-card { grid-column: span 2; }",
+            ".market-overview-frame { display: block; width: 100%; height: 560px; border: 0; }",
             'id="market-overview-title"',
             'loading="lazy"',
             "https://www.tradingview-widget.com/embed-widget/market-overview/",

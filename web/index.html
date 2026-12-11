@@ -378,23 +378,21 @@ body {
 .badge.vwap-wait { background: var(--warning-bg); color: var(--warning); }
 .badge.vwap-reduce { background: rgba(255,159,10,.15); color: #ff9f0a; }
 .badge.vwap-exit, .badge.vwap-avoid { background: var(--danger-bg); color: var(--danger); }
-.overview-analysis-grid {
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+.grid.overview-analysis-grid {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);
   align-items: stretch;
 }
 .crypto-screener-card, .market-overview-card { min-width: 0; }
+.market-overview-card { grid-column: span 2; }
 .overview-analysis-grid .label { margin: 0; }
-.crypto-screener-card tv-screener, .market-overview-frame {
-  display: block;
-  width: 100%;
-  height: clamp(390px, 54vh, 560px);
-  border: 0;
-}
+.market-overview-frame { display: block; width: 100%; height: 560px; border: 0; }
+.crypto-screener-card tv-screener { display: block; width: 100%; height: 560px; }
 .trend-overview { margin-bottom: 14px; }
 .trend-overview > summary { cursor: pointer; color: var(--text-secondary); padding: 10px 2px; }
 .trend-overview .card { max-width: 420px; }
-@media (max-width: 960px) {
-  .grid.overview-analysis-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width:900px) {
+  .grid.overview-analysis-grid { grid-template-columns: minmax(0,1fr); }
+  .market-overview-card { grid-column: auto; }
 }
 
 .vwap-horizon-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:14px; }
