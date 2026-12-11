@@ -57,7 +57,7 @@ class DashboardContractTests(unittest.TestCase):
             overview,
         )
         self.assertIn(
-            '<tv-screener screener-type="crypto-coins" columns="overview" theme="dark">',
+            '<tv-screener screener-type="crypto-coins" columns="overview" theme="dark" transparent>',
             overview,
         )
         self.assertIn('id="trend-gauge"', trend)
