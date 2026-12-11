@@ -503,6 +503,20 @@ body {
 .qtable td { padding: 10px 10px; border-bottom: 1px solid var(--border-soft); }
 .qtable tr:last-child td { border-bottom: none; }
 .qtable .num { text-align: right; }
+.fundamental-annual { margin-top: 14px; }
+.fundamental-annual .label { margin: 0; }
+.fundamental-annual a { color: var(--text-secondary); text-underline-offset: 3px; }
+.fundamental-annual a:hover { color: var(--text-primary); }
+.annual-scroll { margin: 14px 0; overflow-x: auto; border-top: 1px solid var(--border); }
+.annual-table { min-width: 530px; font-variant-numeric: tabular-nums; }
+.annual-table thead { background: var(--bg-card-2); }
+.annual-table td { width: 20%; }
+.annual-table small { display: block; color: var(--text-secondary); margin-top: 3px; font-weight: 400; white-space: nowrap; }
+.annual-table tbody tr:nth-child(even) { background: var(--bg-card); }
+.annual-table .annual-group th { background: var(--bg-card-2); color: var(--text-primary); font-weight: 600; }
+.annual-table tr > :nth-child(2) { font-weight: 600; }
+.annual-table tfoot td { border-top: 1px solid var(--border); }
+.fundamental-annual .annual-note { color: var(--text-secondary); margin-top: 8px; }
 .qcard {
   background: var(--bg-card);
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
@@ -1023,6 +1037,55 @@ html { overflow-x: hidden; }
             </div>
             <p>YoY membandingkan laba yang diatribusikan kepada pemilik entitas induk dengan Januari–September 2025 menurut laporan yang sama. Angka ditampilkan dalam basis konsolidasian. BRIS melaporkan sebagai entitas tunggal.</p>
             <p style="margin-top:8px">BMRI mendekonsolidasi BRIS sejak 1 Februari 2026. Pertumbuhan yang ditampilkan mengikuti angka laporan. Cakupan konsolidasi antarperiode berbeda.</p>
+          </div>
+        </article>
+        <article class="card fundamental-annual" aria-labelledby="fundamental-brpt-title">
+          <header class="card-head">
+            <h2 class="label" id="fundamental-brpt-title">BRPT · Laporan tahunan</h2>
+            <a href="https://financialfilings.com/companies/barito-pacific-tbk/financials/" target="_blank" rel="noopener noreferrer">FinancialFilings ↗</a>
+          </header>
+          <div class="card-body">
+            <p id="fundamental-brpt-period">Konsolidasian · FY2023–FY2025 · juta USD, kecuali EPS dan persentase.</p>
+            <div class="annual-scroll" role="region" aria-labelledby="fundamental-brpt-title" tabindex="0">
+              <table class="qtable annual-table" aria-describedby="fundamental-brpt-period">
+                <thead>
+                  <tr><th scope="col">Metrik</th><th scope="col" class="num">FY2025<small>Des 2025</small></th><th scope="col" class="num">FY2024<small>Des 2024</small></th><th scope="col" class="num">FY2023<small>Des 2023</small></th></tr>
+                </thead>
+                <tbody>
+                  <tr class="annual-group"><th colspan="4" scope="rowgroup">Laba rugi</th></tr>
+                  <tr><th scope="row">Pendapatan</th><td class="num">7.630,66<small>+219,7%</small></td><td class="num">2.387,00<small>-13,5%</small></td><td class="num">2.760,36</td></tr>
+                  <tr><th scope="row">Laba kotor</th><td class="num">252,96<small>-51,2%</small></td><td class="num">518,80<small>-7,0%</small></td><td class="num">558,14</td></tr>
+                  <tr><th scope="row">Margin laba kotor (%)</th><td class="num">3,32<small>-18,41 pp</small></td><td class="num">21,73<small>+1,51 pp</small></td><td class="num">20,22</td></tr>
+                  <tr><th scope="row">Laba konsolidasi</th><td class="num">1.615,63<small>+1.214,6%</small></td><td class="num">122,90<small>+23,2%</small></td><td class="num">99,78</td></tr>
+                  <tr><th scope="row">Laba pemilik entitas induk</th><td class="num">489,81<small>+767,2%</small></td><td class="num">56,48<small>+116,3%</small></td><td class="num">26,12</td></tr>
+                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">1.125,83<small>+1.595,2%</small></td><td class="num">66,41<small>-9,8%</small></td><td class="num">73,66</td></tr>
+                  <tr><th scope="row">EPS dasar (USD/saham)</th><td class="num">0,00523</td><td class="num">0,00060</td><td class="num">0,00028</td></tr>
+                </tbody>
+                <tbody>
+                  <tr class="annual-group"><th colspan="4" scope="rowgroup">Neraca</th></tr>
+                  <tr><th scope="row">Total aset</th><td class="num">17.353,21<small>+64,8%</small></td><td class="num">10.532,56<small>+3,8%</small></td><td class="num">10.149,67</td></tr>
+                  <tr><th scope="row">Total liabilitas</th><td class="num">11.307,58<small>+78,2%</small></td><td class="num">6.344,58<small>+5,1%</small></td><td class="num">6.037,74</td></tr>
+                  <tr><th scope="row">Ekuitas pemilik entitas induk</th><td class="num">2.243<small>+29,8%</small></td><td class="num">1.728<small>+2,4%</small></td><td class="num">1.688</td></tr>
+                  <tr><th scope="row">Total ekuitas</th><td class="num">6.046<small>+44,4%</small></td><td class="num">4.188<small>+1,8%</small></td><td class="num">4.112</td></tr>
+                  <tr><th scope="row">Kas dan setara kas</th><td class="num">3.007<small>+87,1%</small></td><td class="num">1.607<small>-10,7%</small></td><td class="num">1.800</td></tr>
+                  <tr><th scope="row">Utang berbunga</th><td class="num">7.687<small>+66,1%</small></td><td class="num">4.628<small>+8,5%</small></td><td class="num">4.264</td></tr>
+                  <tr><th scope="row">Utang bersih</th><td class="num">4.680<small>+54,9%</small></td><td class="num">3.022<small>+22,6%</small></td><td class="num">2.464</td></tr>
+                </tbody>
+                <tbody>
+                  <tr class="annual-group"><th colspan="4" scope="rowgroup">Arus kas</th></tr>
+                  <tr><th scope="row">Arus kas operasi</th><td class="num">310<small>n/m</small></td><td class="num">-110<small>n/m</small></td><td class="num">141</td></tr>
+                  <tr><th scope="row">Belanja modal</th><td class="num">877<small>+82,0%</small></td><td class="num">482<small>+319,1%</small></td><td class="num">115</td></tr>
+                  <tr><th scope="row">Arus kas investasi</th><td class="num">-2.434<small>n/m</small></td><td class="num">-277<small>n/m</small></td><td class="num">-492</td></tr>
+                  <tr><th scope="row">Arus kas pendanaan</th><td class="num">3.525<small>+1.717,0%</small></td><td class="num">194<small>-62,3%</small></td><td class="num">514</td></tr>
+                  <tr><th scope="row">Arus kas bebas (FCF)</th><td class="num">-568<small>n/m</small></td><td class="num">-593<small>n/m</small></td><td class="num">26</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><th scope="row">Rilis laporan</th><td class="num">31 Mar 2026</td><td class="num">17 Mar 2025</td><td class="num">1 Apr 2024</td></tr>
+                </tfoot>
+              </table>
+            </div>
+            <p class="annual-note">Angka di bawah nilai menunjukkan perubahan tahunan. <abbr title="Tidak bermakna sebagai persentase pertumbuhan">n/m</abbr> menandai tahun pembanding bernilai negatif atau perubahan dari positif ke negatif. Sebagian nilai neraca dan arus kas mengikuti pembulatan FinancialFilings.</p>
+            <p class="annual-note">FY2025 mencatat keuntungan pembelian dengan diskon sekitar US$1.868 juta terkait akuisisi. Aset, liabilitas, laba kotor, serta EPS mengacu pada angka emiten. <a href="https://www.barito-pacific.com/investors/financial-report" target="_blank" rel="noopener noreferrer">Laporan resmi BRPT ↗</a></p>
           </div>
         </article>
       </section>
