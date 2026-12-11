@@ -36,7 +36,7 @@ class DashboardContractTests(unittest.TestCase):
     def test_market_overview_widget_replaces_the_old_vwap_card(self):
         for marker in (
             "overview-analysis-grid",
-            "minmax(0,1.35fr)",
+            "minmax(0, 1.6fr) minmax(0, 1fr)",
             'id="market-overview-title"',
             'loading="lazy"',
             "https://www.tradingview-widget.com/embed-widget/market-overview/",
@@ -46,6 +46,20 @@ class DashboardContractTests(unittest.TestCase):
         self.assertNotIn("scoredist-text", self.index)
         self.assertNotIn("scoredist-bars", self.index)
         self.assertNotIn("vwap-signal-list", self.index)
+
+    def test_overview_uses_official_crypto_screener_and_keeps_the_trend_card(self):
+        overview, trend = self.index.split('<details class="trend-overview">', 1)
+        trend = trend.split("</details>", 1)[0]
+        self.assertIn(
+            'src="https://widgets.tradingview-widget.com/w/en/tv-screener.js"',
+            overview,
+        )
+        self.assertIn(
+            '<tv-screener screener-type="crypto-coins" columns="overview" theme="dark">',
+            overview,
+        )
+        self.assertIn('id="trend-gauge"', trend)
+        self.assertIn("openOverviewList('trend')", trend)
 
     def test_home_omits_comparative_and_support_resistance_cards(self):
         for removed in (
