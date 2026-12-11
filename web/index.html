@@ -504,8 +504,30 @@ body {
 .qtable tr:last-child td { border-bottom: none; }
 .qtable .num { text-align: right; }
 .fundamental-filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
-.fundamental-filters label { display: grid; gap: 6px; flex: 0 1 220px; color: var(--text-secondary); font-size: 13px; }
-.fundamental-filters input, .fundamental-filters select { min-width: 0; width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card-2); color: var(--text-primary); font: inherit; color-scheme: dark; }
+.fundamental-picker { position: relative; display: grid; gap: 6px; flex: 0 1 220px; min-width: 0; color: var(--text-secondary); font-size: 13px; }
+.fundamental-picker input, .fundamental-picker summary {
+  width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--bg-card-2); color: var(--text-primary); font: inherit; color-scheme: dark;
+}
+.fundamental-picker summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+.fundamental-picker summary::-webkit-details-marker { display: none; }
+.fundamental-picker summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.fundamental-picker details[open] summary::after { transform: rotate(225deg); }
+.fundamental-picker :is(input, summary, button):focus-visible { outline: 2px solid var(--text-secondary); outline-offset: 2px; }
+.fundamental-menu {
+  position: absolute; z-index: 5; inset: calc(100% + 6px) 0 auto; margin: 0; padding: 5px;
+  list-style: none; max-height: 250px; overflow-y: auto; border: 1px solid var(--border);
+  border-radius: 12px; background: #191919; color: var(--text-primary); box-shadow: 0 12px 28px rgba(0,0,0,.4);
+}
+.fundamental-menu :is(li, button) {
+  display: block; width: 100%; min-height: 36px; padding: 9px 10px; border: 0;
+  border-radius: 7px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.fundamental-menu [hidden] { display: none; }
+.fundamental-menu :is(:hover, [aria-selected="true"], [aria-pressed="true"]):is(li, button) { background: var(--bg-card-2); }
+.annual-table .annual-up { color: #58db93; }
+.annual-table .annual-down { color: #ff8589; }
+.annual-table .annual-direction { margin-inline-start: 3px; font-size: .75em; }
 #fundamental-status { color: var(--text-secondary); font-size: 13px; }
 .fundamental-annual[hidden] { display: none; }
 .fundamental-annual { margin-top: 14px; }
@@ -973,23 +995,21 @@ html { overflow-x: hidden; }
           <div class="greet"><h1 id="fundamental-title">Fundamental</h1></div>
         </div>
         <div class="fundamental-filters">
-          <label for="fundamental-ticker">Ticker
-            <input id="fundamental-ticker" type="search" list="fundamental-tickers" placeholder="Contoh BRPT" autocomplete="off" autocapitalize="characters" spellcheck="false">
-          </label>
-          <datalist id="fundamental-tickers">
-            <option value="BRPT"></option>
-            <option value="TPIA"></option>
-            <option value="BREN"></option>
-            <option value="CUAN"></option>
-            <option value="PTRO"></option>
-            <option value="CDIA"></option>
-          </datalist>
-          <label for="fundamental-group">Grup konglomerasi
-            <select id="fundamental-group">
-              <option value="">Pilih grup</option>
-              <option value="prajogo-pangestu">Prajogo Pangestu</option>
-            </select>
-          </label>
+          <div class="fundamental-picker" id="fundamental-ticker-picker">
+            <label for="fundamental-ticker">Ticker</label>
+            <input id="fundamental-ticker" type="search" role="combobox" aria-autocomplete="list" aria-controls="fundamental-tickers" aria-expanded="false" placeholder="Contoh BRPT" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <ul class="fundamental-menu" id="fundamental-tickers" role="listbox" aria-label="Ticker tersedia" hidden></ul>
+          </div>
+          <div class="fundamental-picker">
+            <span id="fundamental-group-label">Grup konglomerasi</span>
+            <details id="fundamental-group-picker">
+              <summary aria-labelledby="fundamental-group-label fundamental-group-value"><span id="fundamental-group-value">Pilih grup</span></summary>
+              <div class="fundamental-menu">
+                <button type="button" data-group="">Pilih grup</button>
+                <button type="button" data-group="prajogo-pangestu">Prajogo Pangestu</button>
+              </div>
+            </details>
+          </div>
         </div>
         <p id="fundamental-status" role="status">Masukkan ticker atau pilih grup untuk melihat laporan.</p>
         <article class="card fundamental-annual" aria-labelledby="fundamental-brpt-title" data-fundamental-ticker="BRPT" data-fundamental-group="prajogo-pangestu" hidden>
@@ -1006,30 +1026,30 @@ html { overflow-x: hidden; }
                 </thead>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Laba rugi</th></tr>
-                  <tr><th scope="row">Pendapatan</th><td class="num">7.630,66<small>+219,7%</small></td><td class="num">2.387,00<small>-13,5%</small></td><td class="num">2.760,36</td></tr>
-                  <tr><th scope="row">Laba kotor</th><td class="num">252,96<small>-51,2%</small></td><td class="num">518,80<small>-7,0%</small></td><td class="num">558,14</td></tr>
-                  <tr><th scope="row">Margin laba kotor (%)</th><td class="num">3,32<small>-18,41 pp</small></td><td class="num">21,73<small>+1,51 pp</small></td><td class="num">20,22</td></tr>
-                  <tr><th scope="row">Laba konsolidasi</th><td class="num">1.615,63<small>+1.214,6%</small></td><td class="num">122,90<small>+23,2%</small></td><td class="num">99,78</td></tr>
-                  <tr><th scope="row">Laba pemilik entitas induk</th><td class="num">489,81<small>+767,2%</small></td><td class="num">56,48<small>+116,3%</small></td><td class="num">26,12</td></tr>
-                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">1.125,83<small>+1.595,2%</small></td><td class="num">66,41<small>-9,8%</small></td><td class="num">73,66</td></tr>
+                  <tr><th scope="row">Pendapatan</th><td class="num">7.630,66<small class="annual-up">+219,7%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">2.387,00<small class="annual-down">-13,5%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">2.760,36</td></tr>
+                  <tr><th scope="row">Laba kotor</th><td class="num">252,96<small class="annual-down">-51,2%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">518,80<small class="annual-down">-7,0%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">558,14</td></tr>
+                  <tr><th scope="row">Margin laba kotor (%)</th><td class="num">3,32<small class="annual-down">-18,41 pp<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">21,73<small class="annual-up">+1,51 pp<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">20,22</td></tr>
+                  <tr><th scope="row">Laba konsolidasi</th><td class="num">1.615,63<small class="annual-up">+1.214,6%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">122,90<small class="annual-up">+23,2%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">99,78</td></tr>
+                  <tr><th scope="row">Laba pemilik entitas induk</th><td class="num">489,81<small class="annual-up">+767,2%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">56,48<small class="annual-up">+116,3%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">26,12</td></tr>
+                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">1.125,83<small class="annual-up">+1.595,2%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">66,41<small class="annual-down">-9,8%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">73,66</td></tr>
                   <tr><th scope="row">EPS dasar (USD/saham)</th><td class="num">0,00523</td><td class="num">0,00060</td><td class="num">0,00028</td></tr>
                 </tbody>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Neraca</th></tr>
-                  <tr><th scope="row">Total aset</th><td class="num">17.353,21<small>+64,8%</small></td><td class="num">10.532,56<small>+3,8%</small></td><td class="num">10.149,67</td></tr>
-                  <tr><th scope="row">Total liabilitas</th><td class="num">11.307,58<small>+78,2%</small></td><td class="num">6.344,58<small>+5,1%</small></td><td class="num">6.037,74</td></tr>
-                  <tr><th scope="row">Ekuitas pemilik entitas induk</th><td class="num">2.243<small>+29,8%</small></td><td class="num">1.728<small>+2,4%</small></td><td class="num">1.688</td></tr>
-                  <tr><th scope="row">Total ekuitas</th><td class="num">6.046<small>+44,4%</small></td><td class="num">4.188<small>+1,8%</small></td><td class="num">4.112</td></tr>
-                  <tr><th scope="row">Kas dan setara kas</th><td class="num">3.007<small>+87,1%</small></td><td class="num">1.607<small>-10,7%</small></td><td class="num">1.800</td></tr>
-                  <tr><th scope="row">Utang berbunga</th><td class="num">7.687<small>+66,1%</small></td><td class="num">4.628<small>+8,5%</small></td><td class="num">4.264</td></tr>
-                  <tr><th scope="row">Utang bersih</th><td class="num">4.680<small>+54,9%</small></td><td class="num">3.022<small>+22,6%</small></td><td class="num">2.464</td></tr>
+                  <tr><th scope="row">Total aset</th><td class="num">17.353,21<small class="annual-up">+64,8%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">10.532,56<small class="annual-up">+3,8%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">10.149,67</td></tr>
+                  <tr><th scope="row">Total liabilitas</th><td class="num">11.307,58<small class="annual-up">+78,2%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">6.344,58<small class="annual-up">+5,1%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">6.037,74</td></tr>
+                  <tr><th scope="row">Ekuitas pemilik entitas induk</th><td class="num">2.243<small class="annual-up">+29,8%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">1.728<small class="annual-up">+2,4%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">1.688</td></tr>
+                  <tr><th scope="row">Total ekuitas</th><td class="num">6.046<small class="annual-up">+44,4%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">4.188<small class="annual-up">+1,8%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">4.112</td></tr>
+                  <tr><th scope="row">Kas dan setara kas</th><td class="num">3.007<small class="annual-up">+87,1%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">1.607<small class="annual-down">-10,7%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">1.800</td></tr>
+                  <tr><th scope="row">Utang berbunga</th><td class="num">7.687<small class="annual-up">+66,1%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">4.628<small class="annual-up">+8,5%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">4.264</td></tr>
+                  <tr><th scope="row">Utang bersih</th><td class="num">4.680<small class="annual-up">+54,9%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">3.022<small class="annual-up">+22,6%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">2.464</td></tr>
                 </tbody>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Arus kas</th></tr>
                   <tr><th scope="row">Arus kas operasi</th><td class="num">310<small>n/m</small></td><td class="num">-110<small>n/m</small></td><td class="num">141</td></tr>
-                  <tr><th scope="row">Belanja modal</th><td class="num">877<small>+82,0%</small></td><td class="num">482<small>+319,1%</small></td><td class="num">115</td></tr>
+                  <tr><th scope="row">Belanja modal</th><td class="num">877<small class="annual-up">+82,0%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">482<small class="annual-up">+319,1%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">115</td></tr>
                   <tr><th scope="row">Arus kas investasi</th><td class="num">-2.434<small>n/m</small></td><td class="num">-277<small>n/m</small></td><td class="num">-492</td></tr>
-                  <tr><th scope="row">Arus kas pendanaan</th><td class="num">3.525<small>+1.717,0%</small></td><td class="num">194<small>-62,3%</small></td><td class="num">514</td></tr>
+                  <tr><th scope="row">Arus kas pendanaan</th><td class="num">3.525<small class="annual-up">+1.717,0%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">194<small class="annual-down">-62,3%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">514</td></tr>
                   <tr><th scope="row">Arus kas bebas (FCF)</th><td class="num">-568<small>n/m</small></td><td class="num">-593<small>n/m</small></td><td class="num">26</td></tr>
                 </tbody>
                 <tfoot>
@@ -1055,30 +1075,30 @@ html { overflow-x: hidden; }
                 </thead>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Laba rugi</th></tr>
-                  <tr><th scope="row">Pendapatan</th><td class="num">7.020,01<small>+293,2%</small></td><td class="num">1.785,36<small>-17,3%</small></td><td class="num">2.159,93</td></tr>
-                  <tr><th scope="row">Laba kotor</th><td class="num">-218,80<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">48,32<small>-41,0%</small></td><td class="num">81,83</td></tr>
-                  <tr><th scope="row">Margin laba kotor (%)</th><td class="num">-3,10<small>-5,80 pp</small></td><td class="num">2,70<small>-1,10 pp</small></td><td class="num">3,80</td></tr>
+                  <tr><th scope="row">Pendapatan</th><td class="num">7.020,01<small class="annual-up">+293,2%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">1.785,36<small class="annual-down">-17,3%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">2.159,93</td></tr>
+                  <tr><th scope="row">Laba kotor</th><td class="num">-218,80<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">48,32<small class="annual-down">-41,0%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">81,83</td></tr>
+                  <tr><th scope="row">Margin laba kotor (%)</th><td class="num">-3,10<small class="annual-down">-5,80 pp<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">2,70<small class="annual-down">-1,10 pp<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">3,80</td></tr>
                   <tr><th scope="row">Laba konsolidasi</th><td class="num">1.447,99<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-56,51<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-30,63</td></tr>
                   <tr><th scope="row">Laba pemilik entitas induk</th><td class="num">1.090,09<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-68,61<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-33,58</td></tr>
-                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">357,90<small>+2.857,8%</small></td><td class="num">12,10</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">357,90<small class="annual-up">+2.857,8%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">12,10</td><td class="num">-</td></tr>
                   <tr><th scope="row">EPS dasar (USD/saham)</th><td class="num">0,0153</td><td class="num">-0,001</td><td class="num">-0,0005</td></tr>
                 </tbody>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Neraca</th></tr>
-                  <tr><th scope="row">Total aset</th><td class="num">12.322,72<small>+117,6%</small></td><td class="num">5.663,62<small>+0,8%</small></td><td class="num">5.618,59</td></tr>
-                  <tr><th scope="row">Total liabilitas</th><td class="num">7.665,81<small>+181,2%</small></td><td class="num">2.726,16<small>+4,0%</small></td><td class="num">2.620,55</td></tr>
+                  <tr><th scope="row">Total aset</th><td class="num">12.322,72<small class="annual-up">+117,6%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">5.663,62<small class="annual-up">+0,8%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">5.618,59</td></tr>
+                  <tr><th scope="row">Total liabilitas</th><td class="num">7.665,81<small class="annual-up">+181,2%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">2.726,16<small class="annual-up">+4,0%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">2.620,55</td></tr>
                   <tr><th scope="row">Ekuitas pemilik entitas induk</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
-                  <tr><th scope="row">Total ekuitas</th><td class="num">4.656,92<small>+58,5%</small></td><td class="num">2.937,46<small>-2,0%</small></td><td class="num">2.998,03</td></tr>
-                  <tr><th scope="row">Kas dan setara kas</th><td class="num">2.739,80<small>+100,4%</small></td><td class="num">1.367,09<small>-5,1%</small></td><td class="num">1.439,99</td></tr>
+                  <tr><th scope="row">Total ekuitas</th><td class="num">4.656,92<small class="annual-up">+58,5%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">2.937,46<small class="annual-down">-2,0%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">2.998,03</td></tr>
+                  <tr><th scope="row">Kas dan setara kas</th><td class="num">2.739,80<small class="annual-up">+100,4%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">1.367,09<small class="annual-down">-5,1%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">1.439,99</td></tr>
                   <tr><th scope="row">Utang berbunga</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
                   <tr><th scope="row">Utang bersih</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
                 </tbody>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Arus kas</th></tr>
                   <tr><th scope="row">Arus kas operasi</th><td class="num">349,91<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-159,20<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">132,37</td></tr>
-                  <tr><th scope="row">Belanja modal</th><td class="num">729,08<small>+99,1%</small></td><td class="num">366,26</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Belanja modal</th><td class="num">729,08<small class="annual-up">+99,1%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">366,26</td><td class="num">-</td></tr>
                   <tr><th scope="row">Arus kas investasi</th><td class="num">-2.181,29<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-76,61<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-414,28</td></tr>
-                  <tr><th scope="row">Arus kas pendanaan</th><td class="num">3.204,09<small>+1.866,9%</small></td><td class="num">162,90<small>-48,8%</small></td><td class="num">317,93</td></tr>
+                  <tr><th scope="row">Arus kas pendanaan</th><td class="num">3.204,09<small class="annual-up">+1.866,9%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">162,90<small class="annual-down">-48,8%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">317,93</td></tr>
                   <tr><th scope="row">Arus kas bebas (FCF)</th><td class="num">-379,17<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-525,45</td><td class="num">-</td></tr>
                 </tbody>
               </table>
@@ -1101,31 +1121,31 @@ html { overflow-x: hidden; }
                 </thead>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Laba rugi</th></tr>
-                  <tr><th scope="row">Pendapatan</th><td class="num">605,19<small>+1,4%</small></td><td class="num">596,82<small>+0,3%</small></td><td class="num">594,94</td></tr>
+                  <tr><th scope="row">Pendapatan</th><td class="num">605,19<small class="annual-up">+1,4%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">596,82<small class="annual-up">+0,3%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">594,94</td></tr>
                   <tr><th scope="row">Laba kotor</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
                   <tr><th scope="row">Margin laba kotor (%)</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
-                  <tr><th scope="row">Laba konsolidasi</th><td class="num">165,14<small>+6,5%</small></td><td class="num">155,08<small>+6,8%</small></td><td class="num">145,27</td></tr>
-                  <tr><th scope="row">Laba pemilik entitas induk</th><td class="num">132,20<small>+8,3%</small></td><td class="num">122,11<small>+13,7%</small></td><td class="num">107,42</td></tr>
-                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">32,94<small>-0,1%</small></td><td class="num">32,98<small>-12,9%</small></td><td class="num">37,85</td></tr>
+                  <tr><th scope="row">Laba konsolidasi</th><td class="num">165,14<small class="annual-up">+6,5%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">155,08<small class="annual-up">+6,8%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">145,27</td></tr>
+                  <tr><th scope="row">Laba pemilik entitas induk</th><td class="num">132,20<small class="annual-up">+8,3%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">122,11<small class="annual-up">+13,7%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">107,42</td></tr>
+                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">32,94<small class="annual-down">-0,1%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">32,98<small class="annual-down">-12,9%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">37,85</td></tr>
                   <tr><th scope="row">EPS dasar (USD/saham)</th><td class="num">0,00099</td><td class="num">0,00091</td><td class="num">0,00082</td></tr>
                 </tbody>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Neraca</th></tr>
-                  <tr><th scope="row">Total aset</th><td class="num">3.867,41<small>+2,1%</small></td><td class="num">3.787,51<small>+8,0%</small></td><td class="num">3.508,43</td></tr>
-                  <tr><th scope="row">Total liabilitas</th><td class="num">2.983,89<small>-2,3%</small></td><td class="num">3.054,98<small>+6,9%</small></td><td class="num">2.858,09</td></tr>
+                  <tr><th scope="row">Total aset</th><td class="num">3.867,41<small class="annual-up">+2,1%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">3.787,51<small class="annual-up">+8,0%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">3.508,43</td></tr>
+                  <tr><th scope="row">Total liabilitas</th><td class="num">2.983,89<small class="annual-down">-2,3%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">3.054,98<small class="annual-up">+6,9%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">2.858,09</td></tr>
                   <tr><th scope="row">Ekuitas pemilik entitas induk</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
-                  <tr><th scope="row">Total ekuitas</th><td class="num">883,52<small>+20,6%</small></td><td class="num">732,53<small>+12,6%</small></td><td class="num">650,34</td></tr>
-                  <tr><th scope="row">Kas dan setara kas</th><td class="num">114,99<small>-29,3%</small></td><td class="num">162,72</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Total ekuitas</th><td class="num">883,52<small class="annual-up">+20,6%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">732,53<small class="annual-up">+12,6%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">650,34</td></tr>
+                  <tr><th scope="row">Kas dan setara kas</th><td class="num">114,99<small class="annual-down">-29,3%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">162,72</td><td class="num">-</td></tr>
                   <tr><th scope="row">Utang berbunga</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
                   <tr><th scope="row">Utang bersih</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
                 </tbody>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Arus kas</th></tr>
-                  <tr><th scope="row">Arus kas operasi</th><td class="num">228,39<small>-14,9%</small></td><td class="num">268,41</td><td class="num">-</td></tr>
-                  <tr><th scope="row">Belanja modal</th><td class="num">107,98<small>-1,4%</small></td><td class="num">109,55</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Arus kas operasi</th><td class="num">228,39<small class="annual-down">-14,9%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">268,41</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Belanja modal</th><td class="num">107,98<small class="annual-down">-1,4%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">109,55</td><td class="num">-</td></tr>
                   <tr><th scope="row">Arus kas investasi</th><td class="num">-254,71<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-227,65</td><td class="num">-</td></tr>
                   <tr><th scope="row">Arus kas pendanaan</th><td class="num">-21,41<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-125,83</td><td class="num">-</td></tr>
-                  <tr><th scope="row">Arus kas bebas (FCF)</th><td class="num">120,40<small>-24,2%</small></td><td class="num">158,86</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Arus kas bebas (FCF)</th><td class="num">120,40<small class="annual-down">-24,2%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">158,86</td><td class="num">-</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1146,30 +1166,30 @@ html { overflow-x: hidden; }
                 </thead>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Laba rugi</th></tr>
-                  <tr><th scope="row">Pendapatan</th><td class="num">1.215,62<small>+51,6%</small></td><td class="num">801,72</td><td class="num">1.494,13</td></tr>
-                  <tr><th scope="row">Laba kotor</th><td class="num">159,97<small>+35,7%</small></td><td class="num">117,87</td><td class="num">-</td></tr>
-                  <tr><th scope="row">Margin laba kotor (%)</th><td class="num">13,16<small>-1,54 pp</small></td><td class="num">14,70</td><td class="num">-</td></tr>
-                  <tr><th scope="row">Laba konsolidasi</th><td class="num">152,00<small>-10,6%</small></td><td class="num">169,97</td><td class="num">-</td></tr>
-                  <tr><th scope="row">Laba pemilik entitas induk</th><td class="num">134,57<small>-16,3%</small></td><td class="num">160,79</td><td class="num">238,33</td></tr>
-                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">17,43<small>+89,7%</small></td><td class="num">9,19</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Pendapatan</th><td class="num">1.215,62<small class="annual-up">+51,6%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">801,72</td><td class="num">1.494,13</td></tr>
+                  <tr><th scope="row">Laba kotor</th><td class="num">159,97<small class="annual-up">+35,7%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">117,87</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Margin laba kotor (%)</th><td class="num">13,16<small class="annual-down">-1,54 pp<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">14,70</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Laba konsolidasi</th><td class="num">152,00<small class="annual-down">-10,6%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">169,97</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Laba pemilik entitas induk</th><td class="num">134,57<small class="annual-down">-16,3%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">160,79</td><td class="num">238,33</td></tr>
+                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">17,43<small class="annual-up">+89,7%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">9,19</td><td class="num">-</td></tr>
                   <tr><th scope="row">EPS dasar (mata uang/saham)</th><td class="num">0,0012</td><td class="num">0,0014</td><td class="num">22</td></tr>
                 </tbody>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Neraca</th></tr>
-                  <tr><th scope="row">Total aset</th><td class="num">2.691,11<small>+51,4%</small></td><td class="num">1.777,80</td><td class="num">3.546,63</td></tr>
-                  <tr><th scope="row">Total liabilitas</th><td class="num">2.064,70<small>+70,4%</small></td><td class="num">1.211,90</td><td class="num">1.685,90</td></tr>
+                  <tr><th scope="row">Total aset</th><td class="num">2.691,11<small class="annual-up">+51,4%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">1.777,80</td><td class="num">3.546,63</td></tr>
+                  <tr><th scope="row">Total liabilitas</th><td class="num">2.064,70<small class="annual-up">+70,4%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">1.211,90</td><td class="num">1.685,90</td></tr>
                   <tr><th scope="row">Ekuitas pemilik entitas induk</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
-                  <tr><th scope="row">Total ekuitas</th><td class="num">626,41<small>+10,7%</small></td><td class="num">565,90</td><td class="num">1.860,73</td></tr>
-                  <tr><th scope="row">Kas dan setara kas</th><td class="num">237,40<small>-13,0%</small></td><td class="num">272,99</td><td class="num">939,12</td></tr>
+                  <tr><th scope="row">Total ekuitas</th><td class="num">626,41<small class="annual-up">+10,7%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">565,90</td><td class="num">1.860,73</td></tr>
+                  <tr><th scope="row">Kas dan setara kas</th><td class="num">237,40<small class="annual-down">-13,0%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">272,99</td><td class="num">939,12</td></tr>
                   <tr><th scope="row">Utang berbunga</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
                   <tr><th scope="row">Utang bersih</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
                 </tbody>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Arus kas</th></tr>
                   <tr><th scope="row">Arus kas operasi</th><td class="num">-27,59<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-2,65</td><td class="num">-17,08</td></tr>
-                  <tr><th scope="row">Belanja modal</th><td class="num">436,07<small>+203,5%</small></td><td class="num">143,70</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Belanja modal</th><td class="num">436,07<small class="annual-up">+203,5%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">143,70</td><td class="num">-</td></tr>
                   <tr><th scope="row">Arus kas investasi</th><td class="num">-615,06<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-284,62</td><td class="num">-748,82</td></tr>
-                  <tr><th scope="row">Arus kas pendanaan</th><td class="num">590,24<small>+18,8%</small></td><td class="num">496,66</td><td class="num">1.458,83</td></tr>
+                  <tr><th scope="row">Arus kas pendanaan</th><td class="num">590,24<small class="annual-up">+18,8%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">496,66</td><td class="num">1.458,83</td></tr>
                   <tr><th scope="row">Arus kas bebas (FCF)</th><td class="num">-463,66<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-146,35</td><td class="num">-</td></tr>
                 </tbody>
               </table>
@@ -1192,30 +1212,30 @@ html { overflow-x: hidden; }
                 </thead>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Laba rugi</th></tr>
-                  <tr><th scope="row">Pendapatan</th><td class="num">886,46<small>+28,3%</small></td><td class="num">690,81<small>+19,6%</small></td><td class="num">577,62</td></tr>
-                  <tr><th scope="row">Laba kotor</th><td class="num">112,23<small>+24,3%</small></td><td class="num">90,29<small>+10,0%</small></td><td class="num">82,11</td></tr>
-                  <tr><th scope="row">Margin laba kotor (%)</th><td class="num">12,66<small>-0,41 pp</small></td><td class="num">13,07<small>-1,14 pp</small></td><td class="num">14,21</td></tr>
-                  <tr><th scope="row">Laba konsolidasi</th><td class="num">35,01<small>+251,7%</small></td><td class="num">9,95<small>-20,0%</small></td><td class="num">12,44</td></tr>
-                  <tr><th scope="row">Laba pemilik entitas induk</th><td class="num">28,81<small>+197,0%</small></td><td class="num">9,70</td><td class="num">12,00</td></tr>
-                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">6,20<small>+2.349,8%</small></td><td class="num">0,25</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Pendapatan</th><td class="num">886,46<small class="annual-up">+28,3%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">690,81<small class="annual-up">+19,6%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">577,62</td></tr>
+                  <tr><th scope="row">Laba kotor</th><td class="num">112,23<small class="annual-up">+24,3%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">90,29<small class="annual-up">+10,0%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">82,11</td></tr>
+                  <tr><th scope="row">Margin laba kotor (%)</th><td class="num">12,66<small class="annual-down">-0,41 pp<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">13,07<small class="annual-down">-1,14 pp<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">14,21</td></tr>
+                  <tr><th scope="row">Laba konsolidasi</th><td class="num">35,01<small class="annual-up">+251,7%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">9,95<small class="annual-down">-20,0%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">12,44</td></tr>
+                  <tr><th scope="row">Laba pemilik entitas induk</th><td class="num">28,81<small class="annual-up">+197,0%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">9,70</td><td class="num">12,00</td></tr>
+                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">6,20<small class="annual-up">+2.349,8%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">0,25</td><td class="num">-</td></tr>
                   <tr><th scope="row">EPS dasar (USD/saham)</th><td class="num">0,0029</td><td class="num">0,001</td><td class="num">-</td></tr>
                 </tbody>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Neraca</th></tr>
-                  <tr><th scope="row">Total aset</th><td class="num">1.583,00<small>+82,6%</small></td><td class="num">867,00<small>+19,1%</small></td><td class="num">728,00</td></tr>
-                  <tr><th scope="row">Total liabilitas</th><td class="num">1.275,00<small>+106,3%</small></td><td class="num">618,00<small>+25,6%</small></td><td class="num">492,00</td></tr>
+                  <tr><th scope="row">Total aset</th><td class="num">1.583,00<small class="annual-up">+82,6%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">867,00<small class="annual-up">+19,1%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">728,00</td></tr>
+                  <tr><th scope="row">Total liabilitas</th><td class="num">1.275,00<small class="annual-up">+106,3%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">618,00<small class="annual-up">+25,6%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">492,00</td></tr>
                   <tr><th scope="row">Ekuitas pemilik entitas induk</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
-                  <tr><th scope="row">Total ekuitas</th><td class="num">307,00<small>+22,8%</small></td><td class="num">250,00<small>+5,9%</small></td><td class="num">236,00</td></tr>
-                  <tr><th scope="row">Kas dan setara kas</th><td class="num">72,00<small>-37,4%</small></td><td class="num">115,00<small>+57,5%</small></td><td class="num">73,00</td></tr>
+                  <tr><th scope="row">Total ekuitas</th><td class="num">307,00<small class="annual-up">+22,8%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">250,00<small class="annual-up">+5,9%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">236,00</td></tr>
+                  <tr><th scope="row">Kas dan setara kas</th><td class="num">72,00<small class="annual-down">-37,4%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">115,00<small class="annual-up">+57,5%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">73,00</td></tr>
                   <tr><th scope="row">Utang berbunga</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
                   <tr><th scope="row">Utang bersih</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
                 </tbody>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Arus kas</th></tr>
-                  <tr><th scope="row">Arus kas operasi</th><td class="num">48,00<small>+71,4%</small></td><td class="num">28,00<small>-74,1%</small></td><td class="num">108,00</td></tr>
+                  <tr><th scope="row">Arus kas operasi</th><td class="num">48,00<small class="annual-up">+71,4%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">28,00<small class="annual-down">-74,1%<span class="annual-direction" aria-hidden="true">▼</span></small></td><td class="num">108,00</td></tr>
                   <tr><th scope="row">Belanja modal</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
                   <tr><th scope="row">Arus kas investasi</th><td class="num">-495,00<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-129,00<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-157,00</td></tr>
-                  <tr><th scope="row">Arus kas pendanaan</th><td class="num">408,00<small>+179,5%</small></td><td class="num">146,00<small>+147,5%</small></td><td class="num">59,00</td></tr>
+                  <tr><th scope="row">Arus kas pendanaan</th><td class="num">408,00<small class="annual-up">+179,5%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">146,00<small class="annual-up">+147,5%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">59,00</td></tr>
                   <tr><th scope="row">Arus kas bebas (FCF)</th><td class="num">-367,00<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-90,00<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">46,00</td></tr>
                 </tbody>
               </table>
@@ -1238,30 +1258,30 @@ html { overflow-x: hidden; }
                 </thead>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Laba rugi</th></tr>
-                  <tr><th scope="row">Pendapatan</th><td class="num">148,03<small>+44,8%</small></td><td class="num">102,25</td><td class="num">75,77</td></tr>
-                  <tr><th scope="row">Laba kotor</th><td class="num">35,39<small>+238,2%</small></td><td class="num">10,47</td><td class="num">6,37</td></tr>
-                  <tr><th scope="row">Margin laba kotor (%)</th><td class="num">23,91<small>+13,67 pp</small></td><td class="num">10,23</td><td class="num">8,41</td></tr>
-                  <tr><th scope="row">Laba konsolidasi</th><td class="num">127,79<small>+281,7%</small></td><td class="num">33,48</td><td class="num">2,80</td></tr>
-                  <tr><th scope="row">Laba pemilik entitas induk</th><td class="num">121,05<small>+285,2%</small></td><td class="num">31,42</td><td class="num">1,10</td></tr>
-                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">6,74<small>+227,5%</small></td><td class="num">2,06</td><td class="num">1,71</td></tr>
+                  <tr><th scope="row">Pendapatan</th><td class="num">148,03<small class="annual-up">+44,8%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">102,25</td><td class="num">75,77</td></tr>
+                  <tr><th scope="row">Laba kotor</th><td class="num">35,39<small class="annual-up">+238,2%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">10,47</td><td class="num">6,37</td></tr>
+                  <tr><th scope="row">Margin laba kotor (%)</th><td class="num">23,91<small class="annual-up">+13,67 pp<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">10,23</td><td class="num">8,41</td></tr>
+                  <tr><th scope="row">Laba konsolidasi</th><td class="num">127,79<small class="annual-up">+281,7%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">33,48</td><td class="num">2,80</td></tr>
+                  <tr><th scope="row">Laba pemilik entitas induk</th><td class="num">121,05<small class="annual-up">+285,2%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">31,42</td><td class="num">1,10</td></tr>
+                  <tr><th scope="row">Laba kepentingan nonpengendali</th><td class="num">6,74<small class="annual-up">+227,5%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">2,06</td><td class="num">1,71</td></tr>
                   <tr><th scope="row">EPS dasar (USD/saham)</th><td class="num">0,0011</td><td class="num">0,0003</td><td class="num">0,0000054</td></tr>
                 </tbody>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Neraca</th></tr>
-                  <tr><th scope="row">Total aset</th><td class="num">1.743,83<small>+61,4%</small></td><td class="num">1.080,54</td><td class="num">920,33</td></tr>
-                  <tr><th scope="row">Total liabilitas</th><td class="num">607,90<small>+85,1%</small></td><td class="num">328,36</td><td class="num">233,69</td></tr>
-                  <tr><th scope="row">Ekuitas pemilik entitas induk</th><td class="num">1.072,81<small>+64,0%</small></td><td class="num">653,96</td><td class="num">623,12</td></tr>
-                  <tr><th scope="row">Total ekuitas</th><td class="num">1.135,94<small>+51,0%</small></td><td class="num">752,18</td><td class="num">686,64</td></tr>
-                  <tr><th scope="row">Kas dan setara kas</th><td class="num">470,15<small>+160,8%</small></td><td class="num">180,24</td><td class="num">589,82</td></tr>
+                  <tr><th scope="row">Total aset</th><td class="num">1.743,83<small class="annual-up">+61,4%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">1.080,54</td><td class="num">920,33</td></tr>
+                  <tr><th scope="row">Total liabilitas</th><td class="num">607,90<small class="annual-up">+85,1%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">328,36</td><td class="num">233,69</td></tr>
+                  <tr><th scope="row">Ekuitas pemilik entitas induk</th><td class="num">1.072,81<small class="annual-up">+64,0%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">653,96</td><td class="num">623,12</td></tr>
+                  <tr><th scope="row">Total ekuitas</th><td class="num">1.135,94<small class="annual-up">+51,0%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">752,18</td><td class="num">686,64</td></tr>
+                  <tr><th scope="row">Kas dan setara kas</th><td class="num">470,15<small class="annual-up">+160,8%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">180,24</td><td class="num">589,82</td></tr>
                   <tr><th scope="row">Utang berbunga</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
                   <tr><th scope="row">Utang bersih</th><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
                 </tbody>
                 <tbody>
                   <tr class="annual-group"><th colspan="4" scope="rowgroup">Arus kas</th></tr>
-                  <tr><th scope="row">Arus kas operasi</th><td class="num">24,31<small>+2.264,0%</small></td><td class="num">1,03</td><td class="num">23,84</td></tr>
-                  <tr><th scope="row">Belanja modal</th><td class="num">201,22<small>+181,5%</small></td><td class="num">71,48</td><td class="num">-</td></tr>
+                  <tr><th scope="row">Arus kas operasi</th><td class="num">24,31<small class="annual-up">+2.264,0%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">1,03</td><td class="num">23,84</td></tr>
+                  <tr><th scope="row">Belanja modal</th><td class="num">201,22<small class="annual-up">+181,5%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">71,48</td><td class="num">-</td></tr>
                   <tr><th scope="row">Arus kas investasi</th><td class="num">-398,50<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-523,98</td><td class="num">-229,10</td></tr>
-                  <tr><th scope="row">Arus kas pendanaan</th><td class="num">664,10<small>+485,7%</small></td><td class="num">113,38</td><td class="num">795,07</td></tr>
+                  <tr><th scope="row">Arus kas pendanaan</th><td class="num">664,10<small class="annual-up">+485,7%<span class="annual-direction" aria-hidden="true">▲</span></small></td><td class="num">113,38</td><td class="num">795,07</td></tr>
                   <tr><th scope="row">Arus kas bebas (FCF)</th><td class="num">-176,91<small><abbr title="Perubahan persentase tidak bermakna">n/m</abbr></small></td><td class="num">-70,46</td><td class="num">-</td></tr>
                 </tbody>
               </table>
