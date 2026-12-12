@@ -5,6 +5,10 @@ const tickerMenu = section.querySelector("#fundamental-tickers");
 const groupPicker = section.querySelector("#fundamental-group-picker");
 const groupTrigger = groupPicker.querySelector("summary");
 const directory = {
+  "Danantara": {
+    "codes": "BBRI BMRI BBNI BBTN TLKM JSMR SMGR KRAS ADHI PTPP WIKA WSKT GIAA GMFI",
+    "source": 3
+  },
   "Djarum / Hartono": {
     "codes": "BBCA BELI TOWR SUPR IBST DATA RANC BACH *SSIA *HEAL",
     "source": 0
@@ -110,7 +114,8 @@ const directory = {
 const sources = [
   ["Pustaka Saham · 3 Nov 2026", "https://pustakasaham.com/konglomerasi/cari-emiten"],
   ["KAF Sekuritas · Nov 2026", "https://www.kafsekuritas.co.id/id/post/saham-konglomerat-di-daftar-hsc-2026-peta-13-grup-dan-seberapa-jauh-dari-batas-keluar-92-5-data-p"],
-  ["ShifuWok", "https://shifuwok.com/grup"]
+  ["ShifuWok", "https://shifuwok.com/grup"],
+  ["Data kepemilikan langsung BEI · 30 Nov 2026", "https://idx-stocks-ownership.vercel.app/investor/danantara-asset-management"]
 ];
 const links = new Map();
 for (const [name, {codes, source, extra = ""}] of Object.entries(directory)) {
@@ -273,7 +278,21 @@ const financialFilings = {
   "MNCN": "https://financialfilings.com/companies/media-nusantara-citra-tbk/",
   "SUPR": "https://financialfilings.com/companies/solusi-tunas-pratama-tbk/",
   "MORA": "https://financialfilings.com/companies/pt-ekamas-mora-republik-tbk/",
-  "META": "https://financialfilings.com/filings/nusantara-infrastructure-tbk/annual-report/2026/57423154/"
+  "META": "https://financialfilings.com/filings/nusantara-infrastructure-tbk/annual-report/2026/57423154/",
+  "BBRI": "https://financialfilings.com/companies/pt-bank-rakyat-indonesia-persero-tbk/",
+  "BMRI": "https://financialfilings.com/companies/pt-bank-mandiri-persero-tbk/",
+  "BBNI": "https://financialfilings.com/companies/pt-bank-negara-indonesia-persero-tbk/",
+  "BBTN": "https://financialfilings.com/companies/pt-bank-tabungan-negara-persero-tbk/",
+  "TLKM": "https://financialfilings.com/companies/perusahaan-perseroan-persero-pt-telekomunikasi-indonesia-tbk/",
+  "JSMR": "https://financialfilings.com/companies/pt-jasa-marga-tbk/",
+  "SMGR": "https://financialfilings.com/companies/semen-indonesia-persero-tbk/",
+  "KRAS": "https://financialfilings.com/companies/krakatau-steel-persero-tbk/",
+  "ADHI": "https://financialfilings.com/companies/pt-adhi-karya-persero-tbk/",
+  "PTPP": "https://financialfilings.com/companies/pp-persero-tbk/",
+  "WIKA": "https://financialfilings.com/companies/pt-wijaya-karya-persero-tbk/",
+  "WSKT": "https://financialfilings.com/companies/pt-waskita-karya-persero-tbk/",
+  "GIAA": "https://financialfilings.com/companies/garuda-indonesia-persero-tbk/",
+  "GMFI": "https://financialfilings.com/companies/pt-garuda-maintenance-facility-aero-asia-tbk/"
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
@@ -410,6 +429,9 @@ function populate(card) {
     const note = document.createElement("p");
     note.className = "annual-note";
     note.textContent = record.note;
+    if (ticker === "SMGR") {
+      note.append(" ", createFinancialLink("https://financialfilings.com/filings/semen-indonesia-persero-tbk/annual-report/2025/57463434/", "Laporan FY2024 dan pembanding FY2023 ↗"));
+    }
     holder.append(note);
   }
 }
