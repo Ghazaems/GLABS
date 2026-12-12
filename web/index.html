@@ -110,6 +110,12 @@ body {
   transition: background .16s var(--ease), color .16s var(--ease), border-color .16s var(--ease);
 }
 .sidebar .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sidebar .icon-btn svg {
+    transform: scale(var(--dock-scale, 1));
+    transition: transform 160ms var(--ease);
+  }
+}
 .sidebar .icon-btn:is(:hover, :focus-visible) {
   background: var(--bg-hover);
   border-color: var(--border);
@@ -2643,6 +2649,7 @@ function renderForwardICSummary(bodyId, selectId, data) {
 </form></dialog>
 
 <script type="module" src="fundamental.js"></script>
+<script src="sidebar-dock.js" defer></script>
 <script src="phone-nav.js"></script>
 <script src="session-logout.js"></script>
 <script src="support.js"></script>
