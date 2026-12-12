@@ -274,6 +274,7 @@ const financialFilings = {
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
 const reports = [];
+const importPanel = section.querySelector("#fundamental-import-panel");
 const money = new Intl.NumberFormat("id-ID", {maximumFractionDigits: 4});
 const month = new Intl.DateTimeFormat("id-ID", {month: "short", year: "numeric", timeZone: "UTC"});
 const metricGroups = [
@@ -310,7 +311,7 @@ function createAnnualTable(record, titleId) {
   container.append(table);
   const header = table.createTHead().insertRow();
   addTextCell(header, "th", "Metrik").scope = "col";
-  const currencies = record.currencies ?? Array(3).fill(record.unit.split(" ")[0]);
+  const currencies = record.currencies ?? Array(3).fill(record.unit?.split(" ")[0]);
   for (const [index, year] of [2025, 2024, 2023].entries()) {
     const heading = addTextCell(header, "th", "FY" + year);
     heading.scope = "col";
@@ -319,7 +320,7 @@ function createAnnualTable(record, titleId) {
     const date = period && new Date(period.slice(3) + "-" + period.slice(0, 2) + "-01T00:00:00Z");
     const caption = document.createElement("small");
     caption.textContent = [date && month.format(date), currencies[index]].filter(Boolean).join(" · ");
-    heading.append(caption);
+    if (caption.textContent) heading.append(caption);
   }
   let metric = 0;
   for (const [label, metrics] of metricGroups) {
@@ -370,7 +371,7 @@ for (const ticker of new Set([...knownGroups.keys(), ...links.keys()])) {
   const url = financialFilings[ticker];
   card.querySelector("header").append(createFinancialLink(url ?? issuerDirectory,
     url ? "FinancialFilings ↗" : "Direktori FinancialFilings ↗"));
-  section.append(card);
+  importPanel.before(card);
   reports.push(card);
 }
 
@@ -380,7 +381,8 @@ function populate(card) {
   holder.replaceChildren();
   const record = snapshot[card.dataset.fundamentalTicker];
   if (!record) {
-    info.textContent = "FY2023–FY2025 · Buka laporan di FinancialFilings atau impor data lokal.";
+    info.textContent = "FY2023–FY2025 · Data lokal belum dimuat.";
+    holder.append(createAnnualTable({data: {}}, card.querySelector("h2").id));
     return;
   }
   const scale = {billions: "miliar", millions: "juta", thousands: "ribu"};
