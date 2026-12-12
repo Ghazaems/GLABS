@@ -349,38 +349,43 @@ function createAnnualTable(record, titleId) {
   let metric = 0;
   for (const [label, metrics] of metricGroups) {
     const body = table.createTBody();
+    let shown = 0;
     const groupHeading = body.insertRow();
     groupHeading.className = "annual-group";
     const groupLabel = addTextCell(groupHeading, "th", label);
     groupLabel.scope = "rowgroup";
     groupLabel.colSpan = 4;
     for (const name of metrics) {
+      const index = metric++;
+      const values = record.data[index] ?? [];
+      if (!values.some(Number.isFinite)) continue;
+      shown++;
       const row = body.insertRow();
-      const label = metric === 9 && record.equityScope === "parent" ? "Ekuitas pemilik entitas induk" : name;
+      const label = index === 9 && record.equityScope === "parent" ? "Ekuitas pemilik entitas induk" : name;
       addTextCell(row, "th", label).scope = "row";
-      const values = record.data[metric++] ?? [];
       for (let i = 0; i < 3; i++) {
         const value = values[i];
         const previous = values[i + 1];
-        const cell = addTextCell(row, "td", Number.isFinite(value) ? money.format(value) : "-");
+        const cell = addTextCell(row, "td", Number.isFinite(value) ? money.format(value) : "Belum terverifikasi");
         cell.className = "num";
         if (record.note?.startsWith("Perubahan tahunan tidak ditampilkan") || !Number.isFinite(value) || !(previous > 0) || value < 0 || value === previous ||
             currencies[i] !== currencies[i + 1] || !record.bases?.[i] || record.bases[i] !== record.bases[i + 1]) continue;
         const delta = document.createElement("small");
         delta.className = value > previous ? "annual-up" : "annual-down";
-        const isMargin = metric === 3;
+        const isMargin = index === 2;
         const change = isMargin ? value - previous : (value / previous - 1) * 100;
         delta.textContent = (value > previous ? "+" : "") + money.format(Number(change.toFixed(2))) +
           (isMargin ? " pp" : "%") + (value > previous ? " ▲" : " ▼");
         cell.append(delta);
       }
     }
+    if (!shown) body.remove();
   }
   for (const [label, values] of [["Basis laporan", record.bases], ["Rilis laporan", record.release]]) {
     if (!values?.some(Boolean)) continue;
     const row = (table.tFoot ?? table.createTFoot()).insertRow();
     addTextCell(row, "th", label).scope = "row";
-    for (const value of values) addTextCell(row, "td", value ?? "-").className = "num";
+    for (const value of values) addTextCell(row, "td", value ?? "Belum terverifikasi").className = "num";
   }
   return container;
 }
@@ -418,12 +423,11 @@ function populate(card) {
     } else {
       info.textContent = snapshot ? "Laporan FY2023–FY2025 belum terverifikasi." : "Memuat laporan FinancialFilings…";
     }
-    holder.append(createAnnualTable({data: {}}, card.querySelector("h2").id));
     return;
   }
   const scale = {billions: "miliar", millions: "juta", thousands: "ribu"};
   info.textContent = "FY2023–FY2025 · " + scale[record.unit.split(" ")[1]] +
-    ", kecuali EPS dan persentase. Tanda - berarti angka untuk metrik dan tahun tersebut belum terverifikasi dari sumber yang diperiksa.";
+    ", kecuali EPS dan persentase. Baris ditampilkan jika memiliki angka yang sudah diverifikasi dari FinancialFilings.";
   holder.append(createAnnualTable(record, card.querySelector("h2").id));
   if (record.note) {
     const note = document.createElement("p");
