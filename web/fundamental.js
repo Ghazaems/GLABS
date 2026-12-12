@@ -324,6 +324,51 @@ function addTextCell(row, tag, text) {
   return cell;
 }
 
+function createAnnualHighlight(record) {
+  const rows = [[4, "Laba bersih"], [6, "EPS"], [14, "Arus kas operasi"]];
+  const hasData = [0, 1, 2].map(i => Object.values(record.data).some(row => Number.isFinite(row[i])));
+  const latest = hasData.indexOf(true);
+  if (latest === -1) return null;
+  const previous = latest + 1;
+  const currencies = record.currencies ?? Array(3).fill(record.unit.split(" ")[0]);
+  const comparable = hasData[previous] && record.periods?.[latest] && record.periods?.[previous] &&
+    record.periods[latest].slice(0, 2) === record.periods[previous].slice(0, 2) &&
+    currencies[latest] === currencies[previous] && record.bases?.[latest] &&
+    record.bases[latest] === record.bases[previous] &&
+    !record.note?.startsWith("Perubahan tahunan tidak ditampilkan");
+  const bar = document.createElement("div");
+  bar.className = "annual-highlight";
+  let hasComparison = false;
+  for (const [key, label] of rows) {
+    const value = record.data[key]?.[latest];
+    if (!Number.isFinite(value)) continue;
+    const prior = record.data[key]?.[previous];
+    const item = document.createElement("span");
+    item.textContent = label + " " + money.format(value) + (key === 6 ? " " + currencies[latest] : "");
+    if (comparable && Number.isFinite(prior) && prior !== value) {
+      const change = document.createElement("strong");
+      if (prior < 0 && value > 0) change.textContent = "berbalik positif ▲";
+      else if (prior > 0 && value < 0) change.textContent = "berbalik negatif ▼";
+      else if (prior > 0) {
+        const percent = Number(((value / prior - 1) * 100).toFixed(2));
+        if (percent !== 0) change.textContent = (percent > 0 ? "+" : "") + money.format(percent) + (percent > 0 ? "% ▲" : "% ▼");
+      }
+      if (change.textContent) {
+        hasComparison = true;
+        change.className = value > prior ? "annual-up" : "annual-down";
+        item.append(" ", change);
+      }
+    }
+    bar.append(item);
+  }
+  if (!bar.childElementCount) return null;
+  const caption = document.createElement("span");
+  caption.className = "annual-highlight-period";
+  caption.textContent = "Laporan tahunan FY" + (2025 - latest) + (hasComparison ? " vs FY" + (2025 - previous) : "");
+  bar.prepend(caption);
+  return bar;
+}
+
 function createAnnualTable(record, titleId) {
   const container = document.createElement("div");
   container.className = "annual-scroll";
@@ -366,7 +411,7 @@ function createAnnualTable(record, titleId) {
       for (let i = 0; i < 3; i++) {
         const value = values[i];
         const previous = values[i + 1];
-        const cell = addTextCell(row, "td", Number.isFinite(value) ? money.format(value) : "Belum terverifikasi");
+        const cell = addTextCell(row, "td", Number.isFinite(value) ? money.format(value) : "");
         cell.className = "num";
         if (record.note?.startsWith("Perubahan tahunan tidak ditampilkan") || !Number.isFinite(value) || !(previous > 0) || value < 0 || value === previous ||
             currencies[i] !== currencies[i + 1] || !record.bases?.[i] || record.bases[i] !== record.bases[i + 1]) continue;
@@ -385,7 +430,7 @@ function createAnnualTable(record, titleId) {
     if (!values?.some(Boolean)) continue;
     const row = (table.tFoot ?? table.createTFoot()).insertRow();
     addTextCell(row, "th", label).scope = "row";
-    for (const value of values) addTextCell(row, "td", value ?? "Belum terverifikasi").className = "num";
+    for (const value of values) addTextCell(row, "td", value ?? "").className = "num";
   }
   return container;
 }
@@ -396,13 +441,13 @@ for (const ticker of new Set([...knownGroups.keys(), ...links.keys()])) {
   card.dataset.fundamentalTicker = ticker;
   card.dataset.fundamentalGroup = knownGroups.get(ticker) ?? "";
   card.hidden = true;
-  card.innerHTML = '<header class="card-head"><h2 class="label"></h2></header><div class="card-body"><p></p><div data-annual-table></div></div>';
+  card.innerHTML = '<header class="card-head"><h2 class="label"></h2></header><div class="card-body"><p></p><div data-annual-table></div><footer class="annual-sources"></footer></div>';
   const title = card.querySelector("h2");
   title.id = "fundamental-" + ticker.toLowerCase() + "-title";
   title.textContent = ticker + " · Laporan tahunan";
   card.setAttribute("aria-labelledby", title.id);
   const url = financialFilings[ticker];
-  card.querySelector("header").append(createFinancialLink(url ?? issuerDirectory,
+  card.querySelector(".annual-sources").append(createFinancialLink(url ?? issuerDirectory,
     url ? "FinancialFilings ↗" : "Direktori FinancialFilings ↗"));
   section.append(card);
   reports.push(card);
@@ -427,7 +472,9 @@ function populate(card) {
   }
   const scale = {billions: "miliar", millions: "juta", thousands: "ribu"};
   info.textContent = "FY2023–FY2025 · " + scale[record.unit.split(" ")[1]] +
-    ", kecuali EPS dan persentase. Baris ditampilkan jika memiliki angka yang sudah diverifikasi dari FinancialFilings.";
+    ", kecuali EPS dan persentase.";
+  const highlight = createAnnualHighlight(record);
+  if (highlight) holder.append(highlight);
   holder.append(createAnnualTable(record, card.querySelector("h2").id));
   if (record.note) {
     const note = document.createElement("p");
@@ -453,7 +500,7 @@ for (const card of reports) {
     a.textContent = "Pemetaan grup: " + name + (affiliate ? " (afiliasi)" : "") + " · " + sources[source][0] + " ↗";
     note.append(a, document.createElement("br"));
   }
-  card.querySelector(".card-body").prepend(note);
+  card.querySelector(".annual-sources").append(note);
 }
 const tickerOptions = reports.map((report) => {
   const ticker = report.dataset.fundamentalTicker;
