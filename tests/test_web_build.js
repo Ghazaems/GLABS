@@ -17,6 +17,8 @@ write('purbaya_activity_data.json',{provider:'purbayasadewa.id',method_version:2
 const entity = {symbol:'AKKU',history,chart_history:history};
 write('sector_rotation_data.json',{modes:{weekly:{stocks:[entity],sectors:[]},daily:{large:'duplicate'}}});
 write('rotation_history_data.json',{stocks:[{symbol:'AKKU',prices:history}]});
+const annual = { unit:'IDR billions', data:{ 7:[100,90,80] } };
+write('fundamental-annual.json',{schema:1,reports:{AKKU:annual,ABCD:{...annual,data:{7:[3,2,1]}}}});
 const before = fs.readFileSync(path.join(root,'dashboard_data.json'),'utf8');
 build(root);
 const read = name => JSON.parse(fs.readFileSync(path.join(root,name),'utf8'));
@@ -36,6 +38,9 @@ build(root);
 assert.deepEqual(read('dashboard_overview.json').ui_assets,assets,'content addressed assets deterministic');
 const dist = path.join(root,'dist');
 deploy(root, dist);
+assert.ok(!fs.existsSync(path.join(dist,'fundamental-annual.json')), 'combined Fundamental input is excluded from dist');
+assert.deepEqual(read('dist/fundamental-data/AKKU.json'),{schema:1,ticker:'AKKU',report:annual});
+assert.deepEqual(read('dist/fundamental-data/ABCD.json').report.data[7],[3,2,1]);
 assert.ok(fs.existsSync(path.join(dist,'dashboard_overview.json')),'overview published to dist');
 assert.ok(!fs.existsSync(path.join(dist,'dashboard_data.json')),'build-only dashboard feed is not published');
 assert.ok(!fs.existsSync(path.join(dist,'purbaya_activity_data.json')),'full Purbaya feed is not copied to dist');

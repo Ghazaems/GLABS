@@ -304,9 +304,7 @@ const metricGroups = [
   ["Neraca", ["Total aset", "Total liabilitas", "Ekuitas saham biasa", "Total ekuitas", "Kas dan setara kas", "Utang berbunga", "Utang bersih"]],
   ["Arus kas", ["Arus kas operasi", "Belanja modal", "Arus kas investasi", "Arus kas pendanaan", "Arus kas bebas (FCF)"]]
 ];
-let snapshot;
-let snapshotRequest;
-let snapshotFailed = false;
+const annualRequests = new Map();
 
 function createFinancialLink(href, name) {
   const link = document.createElement("a");
@@ -435,7 +433,7 @@ function createAnnualTable(record, titleId) {
   return container;
 }
 
-for (const ticker of new Set([...knownGroups.keys(), ...links.keys()])) {
+for (const ticker of new Set([...knownGroups.keys(), ...links.keys(), ...Object.keys(financialFilings)])) {
   const card = document.createElement("article");
   card.className = "card fundamental-annual";
   card.dataset.fundamentalTicker = ticker;
@@ -453,20 +451,42 @@ for (const ticker of new Set([...knownGroups.keys(), ...links.keys()])) {
   reports.push(card);
 }
 
-function populate(card) {
+function loadAnnualReport(card) {
+  const ticker = card.dataset.fundamentalTicker;
+  if (!Object.hasOwn(financialFilings, ticker)) {
+    populate(card);
+    return;
+  }
+  if (annualRequests.has(ticker)) return;
+  card.querySelector('.card-body > p').textContent = 'Memuat laporan FinancialFilings…';
+  const request = fetch(new URL('./fundamental-data/' + encodeURIComponent(ticker) + '.json', import.meta.url))
+    .then(response => {
+      if (!response.ok) throw new Error('Annual report unavailable');
+      return response.json();
+    })
+    .then(payload => {
+      if (payload.schema !== 1 || payload.ticker !== ticker || !payload.report?.data || typeof payload.report.unit !== 'string')
+        throw new Error('Invalid annual report');
+      populate(card, payload.report);
+    })
+    .catch(() => {
+      annualRequests.delete(ticker);
+      card.querySelector('.card-body > p').textContent = 'Gagal memuat data FinancialFilings. Pilih ulang ticker atau grup untuk mencoba lagi.';
+    });
+  annualRequests.set(ticker, request);
+}
+
+function populate(card, record) {
   const info = card.querySelector(".card-body > p");
   const holder = card.querySelector("[data-annual-table]");
   holder.replaceChildren();
   const ticker = card.dataset.fundamentalTicker;
-  const record = snapshot?.[ticker];
   if (!record) {
     if (ticker === "RANS") {
       info.textContent = "RANS tercatat pada 10 Juli 2026. Riwayat FY2023–FY2025 belum ditemukan di FinancialFilings. ";
       info.append(createFinancialLink("https://www.e-ipo.co.id/id/ipo/354/rans-pt-rans-entertainmen-indonesia-tbk", "e-IPO ↗"));
-    } else if (snapshotFailed) {
-      info.textContent = "Gagal memuat data FinancialFilings. Pilih ulang ticker atau grup untuk mencoba lagi.";
     } else {
-      info.textContent = snapshot ? "Laporan FY2023–FY2025 belum terverifikasi." : "Memuat laporan FinancialFilings…";
+      info.textContent = "Laporan FY2023–FY2025 belum terverifikasi.";
     }
     return;
   }
@@ -525,30 +545,9 @@ function renderFundamentalReports() {
       ? report.dataset.fundamentalTicker === ticker
       : Boolean(group) && (report.dataset.fundamentalGroup === group ||
         links.get(report.dataset.fundamentalTicker)?.some(item => item.name === group));
-    if (matches && !report.dataset.loaded) {
-      populate(report);
-      report.dataset.loaded = "1";
-    }
+    if (matches) loadAnnualReport(report);
     report.hidden = !matches;
     if (matches) visibleCount++;
-  }
-
-  if (visibleCount && !snapshot && !snapshotRequest && !snapshotFailed && ticker !== "RANS") {
-    snapshotRequest = fetch(new URL("./fundamental-annual.json", import.meta.url))
-      .then(response => {
-        if (!response.ok) throw new Error("Annual reports unavailable");
-        return response.json();
-      })
-      .then(payload => {
-        if (payload.schema !== 1 || !payload.reports) throw new Error("Invalid reports");
-        snapshot = payload.reports;
-      })
-      .catch(() => { snapshotFailed = true; })
-      .finally(() => {
-        snapshotRequest = null;
-        for (const card of reports) delete card.dataset.loaded;
-        renderFundamentalReports();
-      });
   }
 
   status.hidden = visibleCount > 0;
@@ -558,10 +557,6 @@ function renderFundamentalReports() {
 }
 
 function setGroup(value) {
-  if (snapshotFailed) {
-    snapshotFailed = false;
-    for (const card of reports) delete card.dataset.loaded;
-  }
   group = value;
   for (const option of groupOptions) {
     const selected = option.dataset.group === group;

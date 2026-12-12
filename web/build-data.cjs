@@ -84,7 +84,7 @@ const SKIP_FILES = new Set([
   'dashboard_data.json', 'dashboard_overview.json', 'purbaya_activity_data.json',
   'ic_data.json', 'wyckoff_ic_data.json', 'radar_snapshot.json',
   'sector_rotation_data.json', 'rotation_history_data.json', 'ignore-build.cjs',
-  'data-release.txt',
+  'data-release.txt', 'fundamental-annual.json',
 ]);
 const SKIP_DIRS = new Set(['api', 'lib', 'ui-data', 'dist', 'node_modules', '.git']);
 function deploy(web = __dirname, out = path.join(web, 'dist')) {
@@ -102,6 +102,16 @@ function deploy(web = __dirname, out = path.join(web, 'dist')) {
     const json = encode(data);
     fs.writeFileSync(output, relative.endsWith('.gz.bin') ? gzipSync(json) : json);
   }});
+  const annual = JSON.parse(fs.readFileSync(path.join(web, 'fundamental-annual.json'), 'utf8'));
+  if (annual.schema !== 1 || !annual.reports || Array.isArray(annual.reports) || !Object.keys(annual.reports).length)
+    throw Error('Invalid annual Fundamental publication');
+  const reportsDir = path.join(out, 'fundamental-data');
+  fs.mkdirSync(reportsDir, { recursive: true });
+  for (const [ticker, report] of Object.entries(annual.reports)) {
+    if (!/^[A-Z0-9]{1,12}$/.test(ticker) || !report?.data || typeof report.unit !== 'string')
+      throw Error('Invalid Fundamental record: ' + ticker);
+    fs.writeFileSync(path.join(reportsDir, ticker + '.json'), encode({ schema: 1, ticker, report }));
+  }
   const bytes = fs.readdirSync(out)
     .reduce((sum, name) => sum + size(path.join(out, name)), 0);
   console.log('Deployment output:', JSON.stringify({ dir: path.relative(web, out) || '.', bytes }));
