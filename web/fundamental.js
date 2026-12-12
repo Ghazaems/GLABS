@@ -213,7 +213,7 @@ const financialFilings = {
   "DSNG": "https://financialfilings.com/companies/pt-dharma-satya-nusantara-tbk/",
   "DRMA": "https://financialfilings.com/companies/pt-dharma-polimetal-tbk/",
   "ASSA": "https://financialfilings.com/companies/adi-sarana-armada-tbk/",
-  "ASLC": "https://financialfilings.com/companies/pt-autopedia-sukses-lestari-tbk/",
+  "ASLC": "https://financialfilings.com/filings/pt-autopedia-sukses-lestari-tbk/annual-report/2026/57420926/",
   "KMTR": "https://financialfilings.com/companies/pt-kirana-megatara-tbk/",
   "MLPT": "https://financialfilings.com/companies/pt-multipolar-technology-tbk/",
   "LPKR": "https://financialfilings.com/companies/lippo-karawaci-tbk/",
@@ -244,12 +244,12 @@ const financialFilings = {
   "IPTV": "https://financialfilings.com/companies/pt-mnc-vision-networks-tbk/",
   "MSKY": "https://financialfilings.com/companies/mnc-sky-vision-tbk/",
   "RAAM": "https://financialfilings.com/companies/pt-tripar-multivision-plus-tbk/",
-  "MPRO": "https://financialfilings.com/companies/pt-maha-properti-indonesia-tbk/",
+  "MPRO": "https://financialfilings.com/filings/pt-maha-properti-indonesia-tbk/annual-report/2026/57423378/",
   "SRAJ": "https://financialfilings.com/companies/sejahteraraya-anugrahjaya-tbk/",
   "MAYA": "https://financialfilings.com/companies/pt-bank-mayapada-internasional-tbk/",
   "TRJA": "https://financialfilings.com/companies/pt-transkon-jaya-tbk/",
   "MYOH": "https://financialfilings.com/companies/samindo-resources-tbk/",
-  "RISE": "https://financialfilings.com/companies/pt-jaya-sukses-makmur-sentosa-tbk/",
+  "RISE": "https://financialfilings.com/filings/pt-jaya-sukses-makmur-sentosa-tbk/annual-report/2026/59755196/",
   "BLES": "https://financialfilings.com/companies/pt-superior-prima-sukses-tbk/",
   "PEVE": "https://financialfilings.com/companies/pt-penta-valent-tbk/",
   "CLEO": "https://financialfilings.com/companies/pt-sariguna-primatirta-tbk/",
@@ -269,12 +269,15 @@ const financialFilings = {
   "BUDI": "https://financialfilings.com/companies/pt-budi-starch-sweetener-tbk/",
   "ARTO": "https://financialfilings.com/companies/pt-bank-jago-tbk/",
   "GOTO": "https://financialfilings.com/companies/pt-goto-gojek-tokopedia-tbk/",
-  "BACH": "https://financialfilings.com/companies/pt-benteng-api-technic-tbk/"
+  "BACH": "https://financialfilings.com/companies/pt-benteng-api-technic-tbk/",
+  "MNCN": "https://financialfilings.com/companies/media-nusantara-citra-tbk/",
+  "SUPR": "https://financialfilings.com/companies/solusi-tunas-pratama-tbk/",
+  "MORA": "https://financialfilings.com/companies/pt-ekamas-mora-republik-tbk/",
+  "META": "https://financialfilings.com/filings/nusantara-infrastructure-tbk/annual-report/2026/57423154/"
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
 const reports = [];
-const importPanel = section.querySelector("#fundamental-import-panel");
 const money = new Intl.NumberFormat("id-ID", {maximumFractionDigits: 4});
 const month = new Intl.DateTimeFormat("id-ID", {month: "short", year: "numeric", timeZone: "UTC"});
 const metricGroups = [
@@ -282,7 +285,9 @@ const metricGroups = [
   ["Neraca", ["Total aset", "Total liabilitas", "Ekuitas saham biasa", "Total ekuitas", "Kas dan setara kas", "Utang berbunga", "Utang bersih"]],
   ["Arus kas", ["Arus kas operasi", "Belanja modal", "Arus kas investasi", "Arus kas pendanaan", "Arus kas bebas (FCF)"]]
 ];
-let snapshot = {};
+let snapshot;
+let snapshotRequest;
+let snapshotFailed = false;
 
 function createFinancialLink(href, name) {
   const link = document.createElement("a");
@@ -371,7 +376,7 @@ for (const ticker of new Set([...knownGroups.keys(), ...links.keys()])) {
   const url = financialFilings[ticker];
   card.querySelector("header").append(createFinancialLink(url ?? issuerDirectory,
     url ? "FinancialFilings ↗" : "Direktori FinancialFilings ↗"));
-  importPanel.before(card);
+  section.append(card);
   reports.push(card);
 }
 
@@ -379,15 +384,23 @@ function populate(card) {
   const info = card.querySelector(".card-body > p");
   const holder = card.querySelector("[data-annual-table]");
   holder.replaceChildren();
-  const record = snapshot[card.dataset.fundamentalTicker];
+  const ticker = card.dataset.fundamentalTicker;
+  const record = snapshot?.[ticker];
   if (!record) {
-    info.textContent = "FY2023–FY2025 · Data lokal belum dimuat.";
+    if (ticker === "RANS") {
+      info.textContent = "RANS tercatat pada 10 Juli 2026. Riwayat FY2023–FY2025 belum ditemukan di FinancialFilings. ";
+      info.append(createFinancialLink("https://www.e-ipo.co.id/id/ipo/354/rans-pt-rans-entertainmen-indonesia-tbk", "e-IPO ↗"));
+    } else if (snapshotFailed) {
+      info.textContent = "Gagal memuat data FinancialFilings. Pilih ulang ticker atau grup untuk mencoba lagi.";
+    } else {
+      info.textContent = snapshot ? "Laporan FY2023–FY2025 belum terverifikasi." : "Memuat laporan FinancialFilings…";
+    }
     holder.append(createAnnualTable({data: {}}, card.querySelector("h2").id));
     return;
   }
   const scale = {billions: "miliar", millions: "juta", thousands: "ribu"};
   info.textContent = "FY2023–FY2025 · " + scale[record.unit.split(" ")[1]] +
-    ", kecuali EPS dan persentase. Tanda - berarti angka belum tersedia.";
+    ", kecuali EPS dan persentase. Tanda - berarti metrik atau tahun belum terverifikasi.";
   holder.append(createAnnualTable(record, card.querySelector("h2").id));
   if (record.note) {
     const note = document.createElement("p");
@@ -397,41 +410,6 @@ function populate(card) {
   }
 }
 
-const importControl = section.querySelector("#fundamental-import");
-const importStatus = section.querySelector("#fundamental-import-status");
-importControl.addEventListener("change", async () => {
-  const file = importControl.files[0];
-  if (!file) return;
-  try {
-    const imported = JSON.parse(await file.text());
-    if (imported.schema !== 1 || !imported.reports || Array.isArray(imported.reports)) throw new Error();
-    const accepted = Object.create(null);
-    for (const [ticker, record] of Object.entries(imported.reports)) {
-      if (!financialFilings[ticker] || !record || record.url !== financialFilings[ticker] ||
-          !/^[A-Z]{3} (billions|millions|thousands)$/.test(record.unit)) continue;
-      const validValues = values => Array.isArray(values) && values.length === 3 &&
-        values.every(value => value === null || Number.isFinite(value));
-      if (!record.data || !Object.entries(record.data).every(([key, values]) =>
-          /^(?:[0-9]|1[0-8])$/.test(key) && validValues(values))) continue;
-      const validMetadata = (values, pattern) => Array.isArray(values) && values.length === 3 &&
-        values.every(value => value === null || (typeof value === "string" && pattern.test(value)));
-      if (!validMetadata(record.periods, /^(?:0[1-9]|1[0-2])\/20\d{2}$/) ||
-          !validMetadata(record.bases, /^[\w -]{1,60}$/) ||
-          !validMetadata(record.release, /^20\d{2}-\d{2}-\d{2}$/) ||
-          (record.currencies && !validMetadata(record.currencies, /^[A-Z]{3}$/))) continue;
-      accepted[ticker] = record;
-    }
-    if (!Object.keys(accepted).length) throw new Error();
-    snapshot = accepted;
-    for (const card of reports) delete card.dataset.loaded;
-    importStatus.textContent = Object.keys(accepted).length + " laporan lokal dimuat.";
-    renderFundamentalReports();
-  } catch {
-    importStatus.textContent = "File tidak cocok dengan format laporan GLABS.";
-  } finally {
-    importControl.value = "";
-  }
-});
 for (const card of reports) {
   const memberships = links.get(card.dataset.fundamentalTicker);
   if (!memberships) continue;
@@ -478,6 +456,24 @@ function renderFundamentalReports() {
     if (matches) visibleCount++;
   }
 
+  if (visibleCount && !snapshot && !snapshotRequest && !snapshotFailed && ticker !== "RANS") {
+    snapshotRequest = fetch(new URL("./fundamental-annual.json", import.meta.url))
+      .then(response => {
+        if (!response.ok) throw new Error("Annual reports unavailable");
+        return response.json();
+      })
+      .then(payload => {
+        if (payload.schema !== 1 || !payload.reports) throw new Error("Invalid reports");
+        snapshot = payload.reports;
+      })
+      .catch(() => { snapshotFailed = true; })
+      .finally(() => {
+        snapshotRequest = null;
+        for (const card of reports) delete card.dataset.loaded;
+        renderFundamentalReports();
+      });
+  }
+
   status.hidden = visibleCount > 0;
   status.textContent = ticker
     ? "Laporan untuk ticker ini belum tersedia."
@@ -485,6 +481,10 @@ function renderFundamentalReports() {
 }
 
 function setGroup(value) {
+  if (snapshotFailed) {
+    snapshotFailed = false;
+    for (const card of reports) delete card.dataset.loaded;
+  }
   group = value;
   for (const option of groupOptions) {
     const selected = option.dataset.group === group;
