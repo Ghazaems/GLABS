@@ -443,14 +443,21 @@ function createAnnualTable(record, titleId) {
         const previous = values[i + 1];
         const cell = addTextCell(row, "td", Number.isFinite(value) ? money.format(value) : "");
         cell.className = "num";
-        if (record.note?.startsWith("Perubahan tahunan tidak ditampilkan") || !Number.isFinite(value) || !(previous > 0) || value < 0 || value === previous ||
+        if (record.note?.startsWith("Perubahan tahunan tidak ditampilkan") || !Number.isFinite(value) || !Number.isFinite(previous) || value === previous ||
+            !record.periods?.[i] || !record.periods?.[i + 1] || record.periods[i].slice(0, 2) !== record.periods[i + 1].slice(0, 2) ||
             currencies[i] !== currencies[i + 1] || !record.bases?.[i] || record.bases[i] !== record.bases[i + 1]) continue;
         const delta = document.createElement("small");
         delta.className = value > previous ? "annual-up" : "annual-down";
         const isMargin = index === 2;
-        const change = isMargin ? value - previous : (value / previous - 1) * 100;
-        delta.textContent = (value > previous ? "+" : "") + money.format(Number(change.toFixed(2))) +
-          (isMargin ? " pp" : "%") + (value > previous ? " ▲" : " ▼");
+        if (!isMargin && previous < 0 && value > 0) delta.textContent = "berbalik positif ▲";
+        else if (!isMargin && previous > 0 && value < 0) delta.textContent = "berbalik negatif ▼";
+        else if (isMargin || previous > 0) {
+          const change = isMargin ? value - previous : (value / previous - 1) * 100;
+          const rounded = Number(change.toFixed(2));
+          if (!rounded) continue;
+          delta.textContent = (rounded > 0 ? "+" : "") + money.format(rounded) +
+            (isMargin ? " pp" : "%") + (rounded > 0 ? " ▲" : " ▼");
+        } else continue;
         cell.append(delta);
       }
     }
