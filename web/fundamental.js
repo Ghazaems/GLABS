@@ -346,6 +346,7 @@ const issuerDirectory = "https://financialfilings.com/companies/countries/indone
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
 const reports = [];
 const money = new Intl.NumberFormat("id-ID", {maximumFractionDigits: 4});
+const epsNumber = new Intl.NumberFormat("id-ID", {maximumFractionDigits: 7});
 const month = new Intl.DateTimeFormat("id-ID", {month: "short", year: "numeric", timeZone: "UTC"});
 const metricGroups = [
   ["Laba rugi", ["Pendapatan", "Laba kotor", "Margin laba kotor (%)", "Laba konsolidasi", "Laba pemilik entitas induk", "Laba kepentingan nonpengendali", "EPS dasar (per saham)"]],
@@ -390,13 +391,13 @@ function createAnnualHighlight(record) {
     if (!Number.isFinite(value)) continue;
     const prior = record.data[key]?.[previous];
     const item = document.createElement("span");
-    item.textContent = label + " " + money.format(value) + (key === 6 ? " " + currencies[latest] : "");
-    if (comparable && Number.isFinite(prior) && prior !== value) {
+    item.textContent = label + " " + (key === 6 ? epsNumber : money).format(value) + (key === 6 ? " " + currencies[latest] : "");
+    if (comparable && !record.yoyExclusions?.[key]?.includes(latest) && Number.isFinite(prior) && prior !== value) {
       const change = document.createElement("strong");
       if (prior < 0 && value > 0) change.textContent = "berbalik positif ▲";
       else if (prior > 0 && value < 0) change.textContent = "berbalik negatif ▼";
-      else if (prior > 0) {
-        const percent = Number(((value / prior - 1) * 100).toFixed(2));
+      else if (prior !== 0) {
+        const percent = Number(((value - prior) / Math.abs(prior) * 100).toFixed(2));
         if (percent !== 0) change.textContent = (percent > 0 ? "+" : "") + money.format(percent) + (percent > 0 ? "% ▲" : "% ▼");
       }
       if (change.textContent) {
@@ -457,9 +458,9 @@ function createAnnualTable(record, titleId) {
       for (let i = 0; i < 3; i++) {
         const value = values[i];
         const previous = values[i + 1];
-        const cell = addTextCell(row, "td", Number.isFinite(value) ? money.format(value) : "");
+        const cell = addTextCell(row, "td", Number.isFinite(value) ? (index === 6 ? epsNumber : money).format(value) : "");
         cell.className = "num";
-        if (record.note?.startsWith("Perubahan tahunan tidak ditampilkan") || !Number.isFinite(value) || !Number.isFinite(previous) || value === previous ||
+        if (record.yoyExclusions?.[index]?.includes(i) || record.note?.startsWith("Perubahan tahunan tidak ditampilkan") || !Number.isFinite(value) || !Number.isFinite(previous) || value === previous ||
             !record.periods?.[i] || !record.periods?.[i + 1] || record.periods[i].slice(0, 2) !== record.periods[i + 1].slice(0, 2) ||
             currencies[i] !== currencies[i + 1] || !record.bases?.[i] || record.bases[i] !== record.bases[i + 1]) continue;
         const delta = document.createElement("small");
@@ -467,8 +468,8 @@ function createAnnualTable(record, titleId) {
         const isMargin = index === 2;
         if (!isMargin && previous < 0 && value > 0) delta.textContent = "berbalik positif ▲";
         else if (!isMargin && previous > 0 && value < 0) delta.textContent = "berbalik negatif ▼";
-        else if (isMargin || previous > 0) {
-          const change = isMargin ? value - previous : (value / previous - 1) * 100;
+        else if (isMargin || previous !== 0) {
+          const change = isMargin ? value - previous : (value - previous) / Math.abs(previous) * 100;
           const rounded = Number(change.toFixed(2));
           if (!rounded) continue;
           delta.textContent = (rounded > 0 ? "+" : "") + money.format(rounded) +
