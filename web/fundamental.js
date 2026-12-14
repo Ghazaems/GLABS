@@ -373,7 +373,9 @@ const financialFilings = {
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
-const reports = [];
+const reportTickers = new Set([...knownGroups.keys(), ...links.keys(), ...Object.keys(financialFilings)]);
+const reports = new Map();
+let visibleReports = [];
 const money = new Intl.NumberFormat("id-ID", {maximumFractionDigits: 4});
 const epsNumber = new Intl.NumberFormat("id-ID", {maximumFractionDigits: 7});
 const month = new Intl.DateTimeFormat("id-ID", {month: "short", year: "numeric", timeZone: "UTC"});
@@ -518,12 +520,11 @@ function createAnnualTable(record, titleId) {
   return container;
 }
 
-for (const ticker of new Set([...knownGroups.keys(), ...links.keys(), ...Object.keys(financialFilings)])) {
+function createAnnualReport(ticker) {
   const card = document.createElement("article");
   card.className = "card fundamental-annual";
   card.dataset.fundamentalTicker = ticker;
   card.dataset.fundamentalGroup = knownGroups.get(ticker) ?? "";
-  card.hidden = true;
   card.innerHTML = '<header class="card-head"><h2 class="label"></h2></header><div class="card-body"><p></p><div data-annual-table></div><footer class="annual-sources"></footer></div>';
   const title = card.querySelector("h2");
   title.id = "fundamental-" + ticker.toLowerCase() + "-title";
@@ -532,8 +533,8 @@ for (const ticker of new Set([...knownGroups.keys(), ...links.keys(), ...Object.
   const url = financialFilings[ticker];
   card.querySelector(".annual-sources").append(createFinancialLink(url ?? issuerDirectory,
     url ? "FinancialFilings ↗" : "Direktori FinancialFilings ↗"));
-  section.append(card);
-  reports.push(card);
+  appendMembershipSources(card, links.get(ticker));
+  return card;
 }
 
 function loadAnnualReport(card) {
@@ -592,9 +593,8 @@ function populate(card, record) {
   }
 }
 
-for (const card of reports) {
-  const memberships = links.get(card.dataset.fundamentalTicker);
-  if (!memberships) continue;
+function appendMembershipSources(card, memberships) {
+  if (!memberships) return;
   const note = document.createElement("div");
   note.className = "annual-note";
   for (const {name,source,affiliate} of memberships) {
@@ -607,8 +607,7 @@ for (const card of reports) {
   }
   card.querySelector(".annual-sources").append(note);
 }
-const tickerOptions = reports.map((report) => {
-  const ticker = report.dataset.fundamentalTicker;
+const tickerOptions = Array.from(reportTickers, (ticker) => {
   const option = document.createElement("li");
   option.id = "fundamental-option-" + ticker;
   option.setAttribute("role", "option");
@@ -623,19 +622,26 @@ let activeOption;
 
 function renderFundamentalReports() {
   const ticker = tickerInput.value.trim().toUpperCase();
-  let visibleCount = 0;
+  const selectedTickers = ticker
+    ? (reportTickers.has(ticker) ? [ticker] : [])
+    : group
+      ? [...reportTickers].filter(code => knownGroups.get(code) === group ||
+        links.get(code)?.some(item => item.name === group))
+      : [];
 
-  for (const report of reports) {
-    const matches = ticker
-      ? report.dataset.fundamentalTicker === ticker
-      : Boolean(group) && (report.dataset.fundamentalGroup === group ||
-        links.get(report.dataset.fundamentalTicker)?.some(item => item.name === group));
-    if (matches) loadAnnualReport(report);
-    report.hidden = !matches;
-    if (matches) visibleCount++;
-  }
+  for (const card of visibleReports) card.remove();
+  visibleReports = selectedTickers.map(code => {
+    let card = reports.get(code);
+    if (!card) {
+      card = createAnnualReport(code);
+      reports.set(code, card);
+    }
+    loadAnnualReport(card);
+    return card;
+  });
+  section.append(...visibleReports);
 
-  status.hidden = visibleCount > 0;
+  status.hidden = visibleReports.length > 0;
   status.textContent = ticker
     ? "Laporan untuk ticker ini belum tersedia."
     : "Masukkan ticker atau pilih grup untuk melihat laporan.";
