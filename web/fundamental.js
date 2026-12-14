@@ -341,6 +341,7 @@ const financialFilings = {
   "SHIP": "https://financialfilings.com/filings/pt-sillo-maritime-perdana-tbk/annual-report/2026/57424155/",
   "SOCI": "https://financialfilings.com/companies/pt-soechi-lines-tbk/financials/",
   "SURE": "https://financialfilings.com/companies/pt-super-energy-tbk/",
+  "AIMS": "https://financialfilings.com/filings/pt-artha-mahiya-investama-tbk/annual-report/2026/49985968/",
   "ABMM": "https://financialfilings.com/companies/pt-abm-investama-tbk-1/",
   "ANTM": "https://financialfilings.com/companies/aneka-tambang-persero-tbk-pt/",
   "ARCI": "https://financialfilings.com/companies/pt-archi-indonesia-tbk/",
