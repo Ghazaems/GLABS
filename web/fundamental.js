@@ -324,7 +324,23 @@ const financialFilings = {
   "MASB": "https://financialfilings.com/companies/pt-bank-multiarta-sentosa-tbk/",
   "MCOR": "https://financialfilings.com/companies/pt-bank-china-construction-bank-indonesia-tbk/",
   "NISP": "https://financialfilings.com/companies/pt-bank-ocbc-nisp-tbk/",
-  "SDRA": "https://financialfilings.com/companies/pt-bank-woori-saudara-indonesia-1906-tbk/"
+  "SDRA": "https://financialfilings.com/companies/pt-bank-woori-saudara-indonesia-1906-tbk/",
+  "AKRA": "https://financialfilings.com/companies/pt-akr-corporindo-tbk/",
+  "BULL": "https://financialfilings.com/companies/pt-buana-lintas-lautan-tbk/",
+  "CGAS": "https://financialfilings.com/filings/pt-citra-nusantara-gemilang-tbk/annual-report/2026/57421572/",
+  "GTSI": "https://financialfilings.com/companies/pt-gts-internasional-tbk/",
+  "HITS": "https://financialfilings.com/companies/humpuss-intermoda-transportasi-tbk/",
+  "HUMI": "https://financialfilings.com/filings/pt-humpuss-maritim-internasional-tbk/annual-report/2026/57429178/",
+  "INPS": "https://financialfilings.com/companies/pt-indah-prakasa-sentosa-tbk/",
+  "KOPI": "https://financialfilings.com/companies/pt-mitra-energi-persada-tbk/financials/",
+  "LEAD": "https://financialfilings.com/companies/pt-logindo-samudramakmur-tbk/financials/",
+  "MTFN": "https://financialfilings.com/filings/capitalinc-investment-tbk/annual-report/2026/49390568/",
+  "PGAS": "https://financialfilings.com/companies/pt-perusahaan-gas-negara-tbk/",
+  "RAJA": "https://financialfilings.com/companies/rukun-raharja-tbk/",
+  "RATU": "https://financialfilings.com/filings/pt-raharja-energi-cepu-tbk/annual-report/2026/57423950/",
+  "SHIP": "https://financialfilings.com/filings/pt-sillo-maritime-perdana-tbk/annual-report/2026/57424155/",
+  "SOCI": "https://financialfilings.com/companies/pt-soechi-lines-tbk/financials/",
+  "SURE": "https://financialfilings.com/companies/pt-super-energy-tbk/"
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
