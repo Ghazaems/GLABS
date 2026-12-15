@@ -114,7 +114,7 @@
 
   function draw(time) {
     const elapsed = time - lastInput;
-    const strength = Math.max(0, 1 - elapsed / 1100);
+    const strength = Math.max(0, 1 - elapsed / 1500) ** 1.4;
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.font = '13px Consolas, monospace';
     context.textBaseline = 'top';
@@ -130,9 +130,9 @@
         let dy = 0;
         if (strength > 0) {
           const distance = Math.hypot(x - pointerX, y - pointerY);
-          if (distance > 0 && distance < 200) {
-            const influence = (1 - distance / 200) ** 2;
-            const ripple = 34 * influence * strength * Math.sin(distance * 0.055 - elapsed * 0.012);
+          if (distance > 0 && distance < 240) {
+            const influence = (1 - distance / 240) ** 2;
+            const ripple = 52 * influence * strength * Math.sin(distance * 0.039 - elapsed * 0.009);
             dx = (x - pointerX) * ripple / distance;
             dy = (y - pointerY) * ripple / distance;
           }
