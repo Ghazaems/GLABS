@@ -394,7 +394,9 @@ const financialFilings = {
   "LABA": "https://financialfilings.com/companies/pt-green-power-group-tbk/",
   "PADA": "https://financialfilings.com/companies/pt-personel-alih-daya-tbk/",
   "SOSS": "https://financialfilings.com/companies/pt-shield-on-service-tbk/",
-  "WIDI": "https://financialfilings.com/companies/pt-widiant-jaya-krenindo-tbk/"
+  "WIDI": "https://financialfilings.com/companies/pt-widiant-jaya-krenindo-tbk/",
+  "KUAS": "https://financialfilings.com/companies/pt-ace-oldfields-tbk/",
+  "MARK": "https://financialfilings.com/filings/pt-mark-dynamics-indonesia-tbk/annual-report/2026/59744973/"
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
