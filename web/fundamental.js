@@ -381,7 +381,9 @@ const financialFilings = {
   "DYAN": "https://financialfilings.com/companies/pt-dyandra-media-international-tbk/",
   "SKRN": "https://financialfilings.com/companies/pt-superkrane-mitra-utama-tbk/",
   "SMIL": "https://financialfilings.com/companies/pt-sarana-mitra-luas-tbk/",
-  "KBLM": "https://financialfilings.com/companies/kabelindo-murni-tbk/"
+  "KBLM": "https://financialfilings.com/companies/kabelindo-murni-tbk/",
+  "CCSI": "https://financialfilings.com/companies/pt-communication-cable-systems-indonesia-tbk/financials/",
+  "JECC": "https://financialfilings.com/filings/jembo-cable-company-tbk/annual-report/2026/57422586/"
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
