@@ -396,7 +396,15 @@ const financialFilings = {
   "SOSS": "https://financialfilings.com/companies/pt-shield-on-service-tbk/",
   "WIDI": "https://financialfilings.com/companies/pt-widiant-jaya-krenindo-tbk/",
   "KUAS": "https://financialfilings.com/companies/pt-ace-oldfields-tbk/",
-  "MARK": "https://financialfilings.com/filings/pt-mark-dynamics-indonesia-tbk/annual-report/2026/59744973/"
+  "MARK": "https://financialfilings.com/filings/pt-mark-dynamics-indonesia-tbk/annual-report/2026/59744973/",
+  "BINO": "https://financialfilings.com/companies/pt-perma-plasindo-tbk/",
+  "BLUE": "https://financialfilings.com/companies/pt-berkah-prima-perkasa-tbk/",
+  "CTTH": "https://financialfilings.com/companies/citatah-tbk/",
+  "FOLK": "https://financialfilings.com/companies/pt-multi-garam-utama-tbk/",
+  "IKBI": "https://financialfilings.com/companies/sumi-indo-kabel-tbk/",
+  "INTA": "https://financialfilings.com/companies/intraco-penta-tbk/",
+  "NTBK": "https://financialfilings.com/companies/pt-nusatama-berkah-tbk/",
+  "TIRA": "https://financialfilings.com/companies/tira-austenite-tbk/"
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
