@@ -369,7 +369,19 @@ const financialFilings = {
   "SQMI": "https://financialfilings.com/companies/wilton-makmur-indonesia-tbk/",
   "TINS": "https://financialfilings.com/companies/pt-timah-tbk/",
   "TOBA": "https://financialfilings.com/companies/pt-tbs-energi-utama-tbk/",
-  "ZINC": "https://financialfilings.com/companies/pt-kapuas-prima-coal-tbk/"
+  "ZINC": "https://financialfilings.com/companies/pt-kapuas-prima-coal-tbk/",
+  "AMFG": "https://financialfilings.com/companies/asahimas-flat-glass-tbk/",
+  "ARNA": "https://financialfilings.com/companies/arwana-citramulia-tbk/",
+  "IMPC": "https://financialfilings.com/companies/pt-impack-pratama-industri-tbk/",
+  "MLIA": "https://financialfilings.com/companies/mulia-industrindo-tbk/",
+  "SPTO": "https://financialfilings.com/companies/pt-surya-pertiwi-tbk/",
+  "SCCO": "https://financialfilings.com/companies/pt-supreme-cable-manufacturing-commerce-tbk/",
+  "KBLI": "https://financialfilings.com/companies/kmi-wire-and-cable-tbk/",
+  "VOKS": "https://financialfilings.com/companies/voksel-electric-tbk/",
+  "DYAN": "https://financialfilings.com/companies/pt-dyandra-media-international-tbk/",
+  "SKRN": "https://financialfilings.com/companies/pt-superkrane-mitra-utama-tbk/",
+  "SMIL": "https://financialfilings.com/companies/pt-sarana-mitra-luas-tbk/",
+  "KBLM": "https://financialfilings.com/companies/kabelindo-murni-tbk/"
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
