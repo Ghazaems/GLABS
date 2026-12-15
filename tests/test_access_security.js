@@ -87,6 +87,12 @@ async function checkGate() {
   const { sessionRevoked } = require("../web/lib/redis");
   const context = vm.createContext({ process, crypto: global.crypto, Request, Response, TextEncoder, URL, sessionRevoked });
   vm.runInContext(middlewareSource, context);
+  for (const asset of ["login-ascii.webp", "login-ascii.js"]) {
+    const response = await context.middleware(new Request("https://glabs.example.test/assets/" + asset));
+    assert.equal(response.headers.get("x-middleware-next"), "1");
+  }
+  const privateAsset = await context.middleware(new Request("https://glabs.example.test/assets/private.json"));
+  assert.equal(privateAsset.status, 401);
   for (const cookie of [legacy, otherClient.headers["Set-Cookie"]]) {
     const page = await context.middleware(new Request("https://glabs.example.test/dashboard", { headers: { cookie } }));
     assert.equal(page.headers.get("x-middleware-next"), "1");

@@ -395,12 +395,12 @@ body.is-unlocked .unlocked { opacity: 1; visibility: visible; transition: opacit
   position: absolute;
   left: -4vw;
   bottom: 0;
-  width: min(49vw, 80vh);
+  width: min(40vw, 68vh);
   height: auto;
   opacity: 0.76;
 }
 @media (max-width: 760px) {
-  .gate-portrait { left: -6vw; width: min(94vw, 68vh); }
+  .gate-portrait { left: -6vw; width: min(76vw, 57vh); }
 }
 body.is-unlocked .gate-second-screen { display: none; }
 </style>
@@ -736,10 +736,11 @@ body.is-unlocked .gate-second-screen { display: none; }
   if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
     setTimeout(function () {
       var typing = cards.some(function (c) { return c.value || c === document.activeElement; });
-      if (!busy && !typing) focusCard(0);
+      if (!busy && !typing && window.scrollY === 0) focusCard(0);
     }, 1500);
   }
 })();
 </script>
+<script src="/assets/login-ascii.js" defer></script>
 </body>
 </html>

@@ -9,7 +9,7 @@ import { sessionRevoked } from "./lib/redis.js";
 export const config = { matcher: "/((?!_vercel/).*)" };
 
 // boleh dibuka tanpa login
-const PUBLIC = new Set(["/gate.html", "/api/unlock", "/api/logout", "/api/cron-screening", "/favicon.ico"]);
+const PUBLIC = new Set(["/gate.html", "/api/unlock", "/api/logout", "/api/cron-screening", "/favicon.ico", "/assets/login-ascii.webp", "/assets/login-ascii.js"]);
 
 const enc = new TextEncoder();
 
