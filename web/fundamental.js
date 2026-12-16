@@ -422,7 +422,10 @@ const financialFilings = {
   "HDIT": "https://financialfilings.com/companies/pt-hensel-davest-indonesia-tbk/financials/",
   "MENN": "https://financialfilings.com/companies/pt-menn-teknologi-indonesia-tbk/",
   "LUCK": "https://financialfilings.com/companies/pt-sentral-mitra-informatika-tbk/financials/",
-  "IRSX": "https://financialfilings.com/companies/pt-folago-global-nusantara-tbk/"
+  "IRSX": "https://financialfilings.com/companies/pt-folago-global-nusantara-tbk/",
+  "WIRG": "https://financialfilings.com/companies/pt-wir-asia-tbk/",
+  "MPIX": "https://financialfilings.com/filings/pt-mitra-pedagang-indonesia-tbk/annual-report/2026/57423296/",
+  "TOSK": "https://financialfilings.com/filings/pt-topindo-solusi-komunika-tbk/annual-report/2026/57424697/"
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
