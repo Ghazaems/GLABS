@@ -409,7 +409,10 @@ const financialFilings = {
   "WGSH": "https://financialfilings.com/companies/pt-wira-global-solusi-tbk/",
   "ATIC": "https://financialfilings.com/companies/pt-anabatic-technologies-tbk/",
   "AXIO": "https://financialfilings.com/companies/pt-tera-data-indonusa-tbk/",
-  "MSTI": "https://financialfilings.com/companies/pt-mastersystem-infotama-tbk/financials/"
+  "MSTI": "https://financialfilings.com/companies/pt-mastersystem-infotama-tbk/financials/",
+  "EDGE": "https://financialfilings.com/companies/pt-indointernet-tbk/",
+  "CYBR": "https://financialfilings.com/companies/pt-itsec-asia-tbk/",
+  "WIFI": "https://financialfilings.com/companies/pt-solusi-sinergi-digital-tbk/financials/"
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
