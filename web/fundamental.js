@@ -435,7 +435,8 @@ const financialFilings = {
   "ZYRX": "https://financialfilings.com/filings/pt-zyrexindo-mandiri-buana-tbk/annual-report/2026/59747800/",
   "RUNS": "https://financialfilings.com/filings/pt-global-sukses-solusi-tbk/annual-report/2026/49392071/",
   "DIVA": "https://financialfilings.com/filings/pt-distribusi-voucher-nusantara-tbk/annual-report/2026/57427904/",
-  "ENVY": "https://financialfilings.com/filings/pt-envy-technologies-indonesia-tbk/annual-report/2025/57451835/"
+  "ENVY": "https://financialfilings.com/filings/pt-envy-technologies-indonesia-tbk/annual-report/2025/57451835/",
+  "CASH": "https://financialfilings.com/filings/pt-cashlez-worldwide-indonesia-tbk/annual-report/2026/59404343/"
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
