@@ -2,6 +2,11 @@ name: Fundamental API connection check
 
 on:
   workflow_dispatch:
+    inputs:
+      fetch_unvr:
+        description: Fetch one UNVR annual financials response (up to 41 credits)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -64,3 +69,10 @@ jobs:
               output.write(summary)
           print("FinancialFilings authentication succeeded. See the job summary for quota headers.")
           PY
+      - uses: actions/checkout@v4
+        if: inputs.fetch_unvr
+      - name: Fetch and validate UNVR annual coverage privately in memory
+        if: inputs.fetch_unvr
+        env:
+          FINANCIALFILINGS_API_KEY: ${{ secrets.FINANCIALFILINGS_API_KEY }}
+        run: python -m automation.financialfilings_probe
