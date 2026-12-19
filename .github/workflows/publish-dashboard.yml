@@ -27,30 +27,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check for screening data published outside the release window
-        id: late-screening
+      - name: Check for newly published screening data
+        id: screening-release
         if: github.event_name == 'workflow_run'
         env:
           GH_TOKEN: ${{ github.token }}
           SCREENING_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           set -euo pipefail
-          wib_time="$(TZ=Asia/Jakarta date +%H%M)"
-          if [[ "$wib_time" < 1610 || "$wib_time" > 2144 ]]; then
-            published="$(gh api --paginate \
-              "repos/$GITHUB_REPOSITORY/actions/runs/$SCREENING_RUN_ID/jobs?per_page=100" \
-              --jq '.jobs[] | select(.name == "Publish validated screening data" and .conclusion == "success") | .id')"
-            if [[ -n "$published" ]]; then
-              echo 'release=true' >> "$GITHUB_OUTPUT"
-            fi
+          published="$(gh api --paginate \
+            "repos/$GITHUB_REPOSITORY/actions/runs/$SCREENING_RUN_ID/jobs?per_page=100" \
+            --jq '.jobs[] | select(.name == "Publish validated screening data" and .conclusion == "success") | .id')"
+          if [[ -n "$published" ]]; then
+            echo 'release=true' >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/checkout@v4
-        if: github.event_name != 'workflow_run' || steps.late-screening.outputs.release == 'true'
+        if: github.event_name != 'workflow_run' || steps.screening-release.outputs.release == 'true'
         with:
           ref: main
           fetch-depth: 0
       - name: Publish pending dashboard data together
-        if: github.event_name != 'workflow_run' || steps.late-screening.outputs.release == 'true'
+        if: github.event_name != 'workflow_run' || steps.screening-release.outputs.release == 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"

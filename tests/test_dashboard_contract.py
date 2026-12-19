@@ -133,8 +133,8 @@ class DashboardContractTests(unittest.TestCase):
             self.assertIn(marker, self.main)
 
         for marker in (
-            'cron: "10 9 * * 1-5"',
-            'cron: "27,53 9-16 * * 1-5"',
+            'cron: "17 9 * * 1-5"',
+            'cron: "7 10 * * 1-5"',
             "python -m automation.pipeline_health",
             "python -m automation.provider_freshness",
             "EXPECTED_SESSION_DATE:",
