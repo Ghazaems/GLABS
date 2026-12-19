@@ -451,7 +451,26 @@ const financialFilings = {
   "NELY": "https://financialfilings.com/filings/pelayaran-nelly-dwi-putri-tbk/annual-report/2026/57423469/",
   "PJHB": "https://financialfilings.com/filings/pt-pelayaran-jaya-hidup-baru-tbk/annual-report/2026/57423714/",
   "SMDR": "https://financialfilings.com/filings/samudera-indonesia-tbk/annual-report/2026/57434447/",
-  "TMAS": "https://financialfilings.com/filings/pt-temas-tbk/annual-report/2026/57435207/"
+  "TMAS": "https://financialfilings.com/filings/pt-temas-tbk/annual-report/2026/57435207/",
+  "AKSI": "https://financialfilings.com/filings/pt-mineral-sumberdaya-mandiri-tbk/annual-report/2026/57425322/",
+  "BLOG": "https://financialfilings.com/filings/pt-trimitra-trans-persada-tbk/annual-report/2026/57426624/",
+  "BPTR": "https://financialfilings.com/filings/pt-batavia-prosperindo-trans-tbk/annual-report/2026/57426945/",
+  "ELPI": "https://financialfilings.com/filings/pt-pelayaran-nasional-ekalya-purnamasari-tbk/annual-report/2026/57428209/",
+  "HELI": "https://financialfilings.com/filings/pt-jaya-trishindo-tbk/annual-report/2026/57429088/",
+  "KJEN": "https://financialfilings.com/filings/pt-krida-jaringan-nusantara-tbk/annual-report/2026/57430046/",
+  "KLAS": "https://financialfilings.com/filings/pt-pelayaran-kurnia-lautan-semesta-tbk/annual-report/2026/57430070/",
+  "LOPI": "https://financialfilings.com/filings/pt-logisticsplus-international-tbk/annual-report/2026/57430371/",
+  "MIRA": "https://financialfilings.com/filings/mitra-international-resources-tbk/annual-report/2026/57431041/",
+  "MITI": "https://financialfilings.com/filings/mitra-investindo-tbk/annual-report/2026/57431092/",
+  "MPXL": "https://financialfilings.com/filings/pt-mpx-logistics-international-tbk/annual-report/2026/57431428/",
+  "PPGL": "https://financialfilings.com/filings/pt-prima-globalindo-logistik-tbk/annual-report/2026/57423817/",
+  "PURA": "https://financialfilings.com/filings/pt-putra-rajawali-kencana-tbk/annual-report/2026/57433677/",
+  "RCCC": "https://financialfilings.com/filings/pt-utama-radar-cahaya-tbk/annual-report/2026/57433821/",
+  "SAPX": "https://financialfilings.com/filings/pt-satria-antaran-prima-tbk/annual-report/2026/57434106/",
+  "SDMU": "https://financialfilings.com/filings/sidomulyo-selaras-tbk/annual-report/2026/57434173/",
+  "TAXI": "https://financialfilings.com/filings/express-transindo-utama-tbk/annual-report/2026/49376599/",
+  "TNCA": "https://financialfilings.com/filings/pt-trimuda-nuansa-citra-tbk/annual-report/2026/57435226/",
+  "TRUK": "https://financialfilings.com/filings/pt-guna-timur-raya-tbk/annual-report/2026/57435400/"
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
