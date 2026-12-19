@@ -1,0 +1,66 @@
+name: Fundamental API connection check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fundamental-sync
+  cancel-in-progress: false
+
+jobs:
+  connection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Verify FinancialFilings authentication without fetching financials
+        env:
+          FINANCIALFILINGS_API_KEY: ${{ secrets.FINANCIALFILINGS_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+
+          key = os.environ.get("FINANCIALFILINGS_API_KEY", "").strip()
+          if not key:
+              sys.exit("FINANCIALFILINGS_API_KEY secret is missing.")
+          request = urllib.request.Request(
+              "https://api.financialreports.eu/usage/",
+              headers={"X-API-Key": key, "Accept": "application/json"},
+          )
+          # No redirects: never forward the key to another URL.
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, request, fp, code, message, headers, newurl):
+                  return None
+
+          try:
+              with urllib.request.build_opener(NoRedirect).open(request, timeout=30) as response:
+                  if response.status != 200:
+                      sys.exit("Unexpected API status.")
+                  charged = response.headers.get("X-Credits-Charged")
+                  remaining = response.headers.get("X-RateLimit-Monthly-Remaining")
+                  unit = response.headers.get("X-RateLimit-Monthly-Unit")
+                  # Output only validated quota headers. Do not log account data or the body.
+                  def number(value):
+                      return value if value and value.isascii() and value.isdecimal() else "not supplied"
+
+                  summary = (
+                      "## FinancialFilings connection check\n\n"
+                      "Authentication succeeded (HTTP 200).\n\n"
+                      f"Credits charged by this request: {number(charged)}\n\n"
+                      f"Monthly remaining: {number(remaining)} "
+                      f"({unit if unit in ('credits', 'requests') else 'unit not supplied'}).\n\n"
+                      "No financial reports fetched, committed, cached, or uploaded.\n"
+                  )
+          except urllib.error.HTTPError as error:
+              sys.exit(f"FinancialFilings rejected the request (HTTP {error.code}). Response body withheld.")
+          except (urllib.error.URLError, TimeoutError):
+              sys.exit("FinancialFilings connection failed. No automatic retry was made.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write(summary)
+          print("FinancialFilings authentication succeeded. See the job summary for quota headers.")
+          PY
