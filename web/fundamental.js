@@ -441,7 +441,17 @@ const financialFilings = {
   "KREN": "https://financialfilings.com/filings/pt-quantum-clovera-investama-tbk/annual-report/2026/57430199/",
   "BIRD": "https://financialfilings.com/companies/pt-blue-bird-tbk/financials/",
   "CMPP": "https://financialfilings.com/filings/pt-airasia-indonesia-tbk/annual-report/2026/57427551/",
-  "CMNP": "https://financialfilings.com/filings/citra-marga-nusaphala-persada-tbk/annual-report/2026/57427540/"
+  "CMNP": "https://financialfilings.com/filings/citra-marga-nusaphala-persada-tbk/annual-report/2026/57427540/",
+  "WEHA": "https://financialfilings.com/companies/pt-weha-transportasi-indonesia-tbk/financials/",
+  "HAIS": "https://financialfilings.com/companies/pt-hasnur-internasional-shipping-tbk/financials/",
+  "JAYA": "https://financialfilings.com/companies/pt-armada-berjaya-trans-tbk/financials/",
+  "LRNA": "https://financialfilings.com/companies/pt-eka-sari-lorena-transport-tbk/financials/",
+  "BLTA": "https://financialfilings.com/filings/berlian-laju-tanker-tbk/annual-report/2026/57426633/",
+  "GTRA": "https://financialfilings.com/filings/pt-grahaprima-suksesmandiri-tbk/annual-report/2026/57422220/",
+  "NELY": "https://financialfilings.com/filings/pelayaran-nelly-dwi-putri-tbk/annual-report/2026/57423469/",
+  "PJHB": "https://financialfilings.com/filings/pt-pelayaran-jaya-hidup-baru-tbk/annual-report/2026/57423714/",
+  "SMDR": "https://financialfilings.com/filings/samudera-indonesia-tbk/annual-report/2026/57434447/",
+  "TMAS": "https://financialfilings.com/filings/pt-temas-tbk/annual-report/2026/57435207/"
 };
 const issuerDirectory = "https://financialfilings.com/companies/countries/indonesia/";
 const knownGroups = new Map([["BRPT","prajogo-pangestu"],["TPIA","prajogo-pangestu"],["BREN","prajogo-pangestu"],["CUAN","prajogo-pangestu"],["PTRO","prajogo-pangestu"],["CDIA","prajogo-pangestu"],["BNBR","bakrie"],["BUMI","bakrie"],["BRMS","bakrie"],["ENRG","bakrie"],["UNSP","bakrie"],["VKTR","bakrie"],["VIVA","bakrie"],["MDIA","bakrie"],["ALII","bakrie"],["JGLE","bakrie"],["ELTY","bakrie"],["DEWA","bakrie"],["BTEL","bakrie"],["JARR","haji-isam"],["PGUN","haji-isam"],["TEBE","haji-isam"],["PACK","haji-isam"],["BYAN","haji-isam"],["RANS","haji-isam"]]);
